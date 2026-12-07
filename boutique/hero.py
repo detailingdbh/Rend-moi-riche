@@ -24,7 +24,7 @@ OBS_T = back("o", "#17171a", "#0a0a0c", "#8a8d94", "#0c0c0e", SILVER, 1.0)
 GREY_T = back("g", "#3a3d44", "#2a2c31", "#a7abb2", "#2c2e33", SILVER, 1.0)
 IVO_T = back("i", "#efe9de", "#d9d0c1", "#9c9483", "#ddd4c4", OBS, .45)
 
-BG = ("radial-gradient(55% 60% at 50% 38%,#26272d 0%,#141418 55%,#09090b 100%)")
+BG = ("radial-gradient(50% 55% at 50% 34%,#26272d 0%,#141418 55%,#09090b 100%)")
 EMBER = ("radial-gradient(70% 38% at 50% 108%,rgba(176,72,26,.30) 0%,rgba(120,40,16,.12) 45%,rgba(0,0,0,0) 75%)")
 
 def page(w, h, shirts_css):
@@ -43,16 +43,16 @@ body{{width:{w}px;height:{h}px;overflow:hidden;background:{EMBER},{BG};position:
 
 # Bureau 1440 x 800 : t-shirts dans les 70 % du haut, centre libre en bas pour le titre
 desk = """
-.o{width:470px;left:485px;top:28px;z-index:3}
-.g{width:390px;left:200px;top:70px;z-index:2;transform:rotate(-4deg)}
-.i{width:390px;left:850px;top:70px;z-index:2;transform:rotate(4deg)}
+.o{width:354px;left:543px;top:72px;z-index:3}
+.g{width:300px;left:318px;top:100px;z-index:2;transform:rotate(-4deg)}
+.i{width:300px;left:822px;top:100px;z-index:2;transform:rotate(4deg)}
 """
 # Mobile 720 x 960
 mob = """
-.o{width:470px;left:125px;top:40px;z-index:3}
-.g{width:330px;left:-60px;top:110px;z-index:2;transform:rotate(-5deg)}
-.i{width:330px;left:450px;top:110px;z-index:2;transform:rotate(5deg)}
+.o{width:395px;left:163px;top:118px;z-index:3}
+.g{width:300px;left:-10px;top:150px;z-index:2;transform:rotate(-5deg)}
+.i{width:300px;left:430px;top:150px;z-index:2;transform:rotate(5deg)}
 """
-(DEST / "olave-hero-bureau.html").write_text(page(1440, 800, desk), encoding="utf-8")
-(DEST / "olave-hero-mobile.html").write_text(page(720, 960, mob), encoding="utf-8")
+(DEST / "olave-hero-bureau-v2.html").write_text(page(1440, 800, desk), encoding="utf-8")
+(DEST / "olave-hero-mobile-v2.html").write_text(page(720, 960, mob), encoding="utf-8")
 print("ok")
