@@ -1,0 +1,75 @@
+# Monter la boutique OLAVE sur Shopify (depuis l'iPhone)
+
+Tout se fait dans l'app **Shopify** (App Store) ou sur shopify.com/fr dans Safari.
+
+> Ton ancienne boutique Shopify est **désactivée** (essai terminé). Crée-en une
+> nouvelle pour OLAVE avec le même compte, plutôt que de payer pour réactiver l'ancienne.
+
+---
+
+## 1. Créer la boutique
+1. Ouvre **shopify.com/fr** puis **Commencer l'essai gratuit**. Vérifie l'offre du moment (elle était de 1 $ par mois pendant 3 mois).
+2. Nom de la boutique : **OLAVE**. Pays : **France**. Devise : **euro**.
+3. **Paramètres → Boutique** : ajoute ton e-mail et l'adresse de ta micro-entreprise.
+
+## 2. Ajouter le t-shirt (Produits → Ajouter un produit)
+
+**Titre**
+```
+T-shirt Signature OLAVE — Précommande Drop 01
+```
+
+**Description** (remplace ce qui est entre crochets)
+```
+PRÉCOMMANDE — DROP 01
+
+Le t-shirt Signature OLAVE. Le monogramme sur le cœur, le grand logo « Né de la lave » dans le dos.
+
+• Coupe oversize
+• Coton [grammage donné par l'atelier]
+• Impression sérigraphie par un atelier français [nom de l'atelier]
+
+Précommande ouverte jusqu'au [date de fin].
+La fabrication démarre à la fin de la précommande : expédition au plus tard le [date limite].
+
+Livraison 4,90 € en point relais, offerte dès 40 € d'achat.
+Visuels non contractuels : photos du produit réel à venir.
+```
+
+**Prix** : `25,00 €`
+
+**Variantes** : ajoute deux options
+- Couleur : `Obsidienne`, `Gris volcan`, `Ivoire`
+- Taille : `S`, `M`, `L`, `XL`, `XXL`
+
+**Précommande** : dans l'inventaire de chaque variante, **décoche « Suivre la quantité »**
+(ou coche **« Continuer à vendre en cas de rupture de stock »**).
+
+**Images** : dans le dossier `boutique/olave/produits/` (enregistre-les dans tes Photos) :
+face et dos pour chaque couleur. Associe chaque image à sa couleur.
+
+## 3. Livraison (Paramètres → Expédition et livraison)
+- Crée un tarif **« Point relais » à 4,90 €** pour la France.
+- Ajoute un tarif **« Livraison offerte » à 0 €** sous condition : **commande dès 40 €**.
+
+## 4. Paiements (Paramètres → Paiements)
+- Active **Shopify Payments**. Il faut ton **SIRET**, ton **IBAN** et une **pièce d'identité**.
+
+## 5. Taxes (Paramètres → Taxes et droits)
+- En micro-entreprise avec franchise de TVA : **ne facture pas la TVA**.
+- Ajoute sur tes factures : **« TVA non applicable, art. 293 B du CGI »**.
+
+## 6. Pages obligatoires (Paramètres → Politiques)
+- Génère les modèles Shopify : **remboursement** (droit de rétractation de 14 jours), **confidentialité**, **conditions générales de vente**, **expédition**.
+- Crée une page **Mentions légales** (Boutique en ligne → Pages) : ton nom, ton adresse, ton SIRET, ton e-mail, l'hébergeur (Shopify).
+- Indique un **médiateur de la consommation** dans les conditions de vente (obligatoire).
+
+## 7. Le look (Boutique en ligne → Thèmes → Personnaliser)
+- **Logo** : `olave-logo-horizontal-argent.png` sur fond sombre (ou `-noir` sur fond clair), dans `boutique/olave/logo/png/`.
+- **Couleurs** : fond `#17171A` (obsidienne), texte `#CFD2D7` (argent), accent `#3A3D44` (gris volcan).
+- **Bannière d'accueil** : `boutique/olave/collection/00-collection-01.png`, titre « Né de la lave. », bouton « Précommander le Drop 01 ».
+
+## 8. Avant d'ouvrir
+- Passe **une commande test** (Paramètres → Paiements → mode test).
+- Vérifie le texte, les prix et la date de livraison sur ton iPhone.
+- Remplace les visuels par **les photos du vrai t-shirt** dès que tu as l'échantillon.
