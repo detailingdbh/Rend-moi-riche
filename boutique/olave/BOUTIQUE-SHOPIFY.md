@@ -64,10 +64,13 @@ face et dos pour chaque couleur. Associe chaque image à sa couleur.
 - Crée une page **Mentions légales** (Boutique en ligne → Pages) : ton nom, ton adresse, ton SIRET, ton e-mail, l'hébergeur (Shopify).
 - Indique un **médiateur de la consommation** dans les conditions de vente (obligatoire).
 
-## 7. Le look (Boutique en ligne → Thèmes → Personnaliser)
-- **Logo** : `olave-logo-horizontal-argent.png` sur fond sombre (ou `-noir` sur fond clair), dans `boutique/olave/logo/png/`.
-- **Couleurs** : fond `#17171A` (obsidienne), texte `#CFD2D7` (argent), accent `#3A3D44` (gris volcan).
-- **Bannière d'accueil** : `boutique/olave/collection/00-collection-01.png`, titre « Né de la lave. », bouton « Précommander le Drop 01 ».
+## 7. Le look : fait par Claude sur le thème Horizon
+- **Logo** argent centré dans l'en-tête, monogramme en icône d'onglet.
+- **Couleurs** : fond `#17171A` (obsidienne), texte `#CFD2D7` (argent), bordures `#3A3D44` (gris volcan). Coins carrés partout.
+- **Polices** : Syne ExtraBold pour les titres, Inter pour le texte.
+- **Accueil** : bannière « Né de la lave. » + bouton « Précommander », les 3 coloris, un gros plan du monogramme, « Comment ça marche » en 3 étapes, inscription e-mail en bas.
+- Les images de la bannière sont dans `boutique/olave/site/`. Les règles du design sont dans le fichier `DESIGN.md` du thème.
+- Pour changer un texte ou une image : **Boutique en ligne → Thèmes → Personnaliser**, puis touche la section.
 
 ## 8. Avant d'ouvrir
 - Passe **une commande test** (Paramètres → Paiements → mode test).
