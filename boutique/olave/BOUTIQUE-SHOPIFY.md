@@ -12,48 +12,37 @@ Tout se fait dans l'app **Shopify** (App Store) ou sur shopify.com/fr dans Safar
 2. Nom de la boutique : **OLAVE**. Pays : **France**. Devise : **euro**.
 3. **Paramètres → Boutique** : ajoute ton e-mail et l'adresse de ta micro-entreprise.
 
-## 2. Ajouter le t-shirt (Produits → Ajouter un produit)
+## 2. Le t-shirt : impression à la demande avec Printful
 
-**Titre**
-```
-T-shirt Signature OLAVE — Précommande Drop 01
-```
+Plus de précommande : chaque t-shirt est imprimé par **Printful** après la commande
+et envoyé directement au client. Tu n'as ni stock ni colis à faire.
 
-**Description** (remplace ce qui est entre crochets)
-```
-PRÉCOMMANDE — DROP 01
+**Produit Printful** : Comfort Colors 1717 (Garment-Dyed Heavyweight), 206,8 g/m²,
+coupe ample, teint après confection. Impression DTG devant + dos.
+Fichiers d'impression : `boutique/olave/impression/` (voir le `LISEZ-MOI.md` du dossier).
 
-Le t-shirt Signature OLAVE. Le monogramme sur le cœur, le grand logo « Né de la lave » dans le dos.
+**Sur Shopify** (créé par Printful, retouché par Claude) :
+- Titre : `T-shirt Signature OLAVE`. Marque : `OLAVE`. Type : `T-shirt`.
+- Prix : **39 €** pour toutes les tailles.
+- Options : **Couleur** (`Obsidienne` = Black, `Gris volcan` = Pepper) et **Taille** (S à 4XL).
+- Description en français, avec le bloc « Sécurité des produits » (GPSR) en bas.
 
-• Coupe oversize
-• Coton [grammage donné par l'atelier]
-• Impression sérigraphie par un atelier français [nom de l'atelier]
+**Ce qu'il te reste vraiment en poche** (TVA non récupérable, envoi Printful, frais Shopify, URSSAF 12,3 %) :
+environ **7,90 €** par t-shirt en S–XL, moins en 2XL–4XL.
 
-Précommande ouverte jusqu'au [date de fin].
-La fabrication démarre à la fin de la précommande : expédition au plus tard le [date limite].
+**Ivoire** : à créer comme **produit Printful séparé**, avec les fichiers `olave-*-noir.png`
+(encre noire sur fond clair).
 
-Livraison en France : 4,90 €, offerte dès 40 € d'achat. Tous les détails sur la page Livraison.
-Visuels non contractuels : photos du produit réel à venir.
-```
-
-**Prix** : `25,00 €`
-
-**Variantes** : ajoute deux options
-- Couleur : `Obsidienne`, `Gris volcan`, `Ivoire`
-- Taille : `S`, `M`, `L`, `XL`, `XXL`
-
-**Précommande** : dans l'inventaire de chaque variante, **décoche « Suivre la quantité »**
-(ou coche **« Continuer à vendre en cas de rupture de stock »**).
-
-**Images** : dans le dossier `boutique/olave/produits/` (enregistre-les dans tes Photos) :
-face et dos pour chaque couleur. Associe chaque image à sa couleur.
+**Si tu modifies le produit dans Printful** et que tu le renvoies vers Shopify, Printful
+peut remettre ses textes anglais (Color, Black, Pepper…). Redemande alors la retouche.
 
 ## 3. Livraison (Paramètres → Expédition et livraison) : fait par Claude
 - **Standard 4,90 €** pour les commandes jusqu'à 39,99 €.
 - **Livraison offerte** (0 €) dès **40 €** d'achat.
 - **Express 10,99 €**.
-- Zone : France métropolitaine, à domicile. Pour proposer les points relais, il faudra une app (Mondial Relay, Boxtal…).
-- Vérifie le **vrai prix d'envoi** d'un t-shirt chez ton transporteur : un colis suivi coûte souvent plus de 4,90 €.
+- Zone : France métropolitaine, à domicile.
+- C'est Printful qui expédie, et qui te facture l'envoi (environ 5 € TTC pour un t-shirt). Avec la livraison offerte dès 40 €, c'est toi qui paies l'envoi.
+- Délais annoncés aux clients : fabrication 2 à 5 jours ouvrés, transport 3 à 5 jours, **5 à 10 jours ouvrés au total**, 30 jours maximum.
 
 ## 4. Paiements (Paramètres → Paiements)
 - Active **Shopify Payments**. Il faut ton **SIRET**, ton **IBAN** et une **pièce d'identité**.
@@ -70,7 +59,7 @@ La politique de confidentialité Shopify existe déjà (Paramètres → Politiqu
 Remplace tout ce qui est entre crochets :
 - **Mentions légales** : ton nom, ton adresse, ton SIRET, ton e-mail, ton téléphone, le médiateur. L'hébergeur (Shopify) est déjà rempli.
 - **CGV** : la date de mise en ligne, ton nom, ton SIRET, ton adresse, ton e-mail, l'**adresse de retour**, le **médiateur** (nom et site).
-- **Livraison** : la date de mise en ligne et les délais (expédition et transport) de ton transporteur.
+- **Livraison** : la date de mise en ligne (les délais Printful sont déjà écrits).
 
 Le **médiateur de la consommation** est obligatoire : choisis-en un (beaucoup proposent une adhésion pour les petites entreprises) avant d'ouvrir.
 
@@ -80,11 +69,13 @@ Le **bouton de rétractation en ligne** est obligatoire depuis le 19 juin 2026 p
 - **Logo** argent centré dans l'en-tête, monogramme en icône d'onglet.
 - **Couleurs** : fond `#17171A` (obsidienne), texte `#CFD2D7` (argent), bordures `#3A3D44` (gris volcan). Coins carrés partout.
 - **Polices** : Syne ExtraBold pour les titres, Inter pour le texte.
-- **Accueil** : bannière « Né de la lave. » + bouton « Précommander », les 3 coloris, un gros plan du monogramme, « Comment ça marche » en 3 étapes, inscription e-mail en bas.
+- **Bandeau du haut** : « Livraison offerte dès 40 € ».
+- **Accueil** : bannière « Né de la lave. » (39 €) + bouton « Commander », les 3 coloris, un gros plan du monogramme, « Comment ça marche » en 3 étapes (Tu commandes / On l'imprime / Tu le reçois), inscription e-mail en bas.
 - Les images de la bannière sont dans `boutique/olave/site/`. Les règles du design sont dans le fichier `DESIGN.md` du thème.
 - Pour changer un texte ou une image : **Boutique en ligne → Thèmes → Personnaliser**, puis touche la section.
 
 ## 8. Avant d'ouvrir
 - Passe **une commande test** (Paramètres → Paiements → mode test).
 - Vérifie le texte, les prix et la date de livraison sur ton iPhone.
+- **Commande un échantillon** dans Printful (Commandes → Nouvelle → Échantillon) pour voir l'impression en vrai.
 - Remplace les visuels par **les photos du vrai t-shirt** dès que tu as l'échantillon.
