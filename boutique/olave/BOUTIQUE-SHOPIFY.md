@@ -26,6 +26,8 @@ Fichiers d'impression : `boutique/olave/impression/` (voir le `LISEZ-MOI.md` du 
 - Prix : **39 €** pour toutes les tailles.
 - Options : **Couleur** (`Obsidienne` = Black, `Gris volcan` = Pepper) et **Taille** (S à 4XL).
 - Description en français, avec le bloc « Sécurité des produits » (GPSR) en bas.
+- Photos : 5 par couleur (à plat devant et dos, gros plan du dos, portées), textes alternatifs en français.
+- Adresse de la fiche : `/products/t-shirt-signature-olave` (les boutons de l'accueil y mènent).
 
 **Ce qu'il te reste vraiment en poche** (TVA non récupérable, envoi Printful, frais Shopify, URSSAF 12,3 %) :
 environ **7,90 €** par t-shirt en S–XL, moins en 2XL–4XL.
@@ -39,7 +41,7 @@ peut remettre ses textes anglais (Color, Black, Pepper…). Redemande alors la r
 ## 3. Livraison (Paramètres → Expédition et livraison) : fait par Claude
 - **Standard 4,90 €** pour les commandes jusqu'à 39,99 €.
 - **Livraison offerte** (0 €) dès **40 €** d'achat.
-- **Express 10,99 €**.
+- Pas d'Express : chaque t-shirt est fabriqué après la commande, un envoi rapide n'est pas garanti.
 - Zone : France métropolitaine, à domicile.
 - C'est Printful qui expédie, et qui te facture l'envoi (environ 5 € TTC pour un t-shirt). Avec la livraison offerte dès 40 €, c'est toi qui paies l'envoi.
 - Délais annoncés aux clients : fabrication 2 à 5 jours ouvrés, transport 3 à 5 jours, **5 à 10 jours ouvrés au total**, 30 jours maximum.
