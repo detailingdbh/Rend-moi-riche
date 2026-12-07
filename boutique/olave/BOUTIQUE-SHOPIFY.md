@@ -32,7 +32,7 @@ Le t-shirt Signature OLAVE. Le monogramme sur le cœur, le grand logo « Né de 
 Précommande ouverte jusqu'au [date de fin].
 La fabrication démarre à la fin de la précommande : expédition au plus tard le [date limite].
 
-Livraison 4,90 € en point relais, offerte dès 40 € d'achat.
+Livraison en France : 4,90 €, offerte dès 40 € d'achat. Tous les détails sur la page Livraison.
 Visuels non contractuels : photos du produit réel à venir.
 ```
 
@@ -48,9 +48,12 @@ Visuels non contractuels : photos du produit réel à venir.
 **Images** : dans le dossier `boutique/olave/produits/` (enregistre-les dans tes Photos) :
 face et dos pour chaque couleur. Associe chaque image à sa couleur.
 
-## 3. Livraison (Paramètres → Expédition et livraison)
-- Crée un tarif **« Point relais » à 4,90 €** pour la France.
-- Ajoute un tarif **« Livraison offerte » à 0 €** sous condition : **commande dès 40 €**.
+## 3. Livraison (Paramètres → Expédition et livraison) : fait par Claude
+- **Standard 4,90 €** pour les commandes jusqu'à 39,99 €.
+- **Livraison offerte** (0 €) dès **40 €** d'achat.
+- **Express 10,99 €**.
+- Zone : France métropolitaine, à domicile. Pour proposer les points relais, il faudra une app (Mondial Relay, Boxtal…).
+- Vérifie le **vrai prix d'envoi** d'un t-shirt chez ton transporteur : un colis suivi coûte souvent plus de 4,90 €.
 
 ## 4. Paiements (Paramètres → Paiements)
 - Active **Shopify Payments**. Il faut ton **SIRET**, ton **IBAN** et une **pièce d'identité**.
@@ -59,11 +62,19 @@ face et dos pour chaque couleur. Associe chaque image à sa couleur.
 - En micro-entreprise avec franchise de TVA : **ne facture pas la TVA**.
 - Ajoute sur tes factures : **« TVA non applicable, art. 293 B du CGI »**.
 
-## 6. Pages obligatoires (Paramètres → Politiques)
-- Génère les modèles Shopify : **remboursement** (droit de rétractation de 14 jours), **confidentialité**, **conditions générales de vente**, **expédition**.
-- La page **Mentions légales** est créée (Boutique en ligne → Pages → Mentions légales). Remplace tout ce qui est entre crochets : ton nom, ton adresse, ton SIRET, ton e-mail, ton téléphone, le médiateur. L'hébergeur (Shopify) est déjà rempli.
-- La page **À propos** est créée aussi, avec l'histoire de la marque. Les deux sont dans le menu du pied de page.
-- Indique un **médiateur de la consommation** dans les conditions de vente (obligatoire).
+## 6. Pages obligatoires (Boutique en ligne → Pages)
+Toutes ces pages sont créées et dans le menu du pied de page :
+**À propos, Contact, Livraison, CGV, Mentions légales**.
+La politique de confidentialité Shopify existe déjà (Paramètres → Politiques).
+
+Remplace tout ce qui est entre crochets :
+- **Mentions légales** : ton nom, ton adresse, ton SIRET, ton e-mail, ton téléphone, le médiateur. L'hébergeur (Shopify) est déjà rempli.
+- **CGV** : la date de mise en ligne, ton nom, ton SIRET, ton adresse, ton e-mail, l'**adresse de retour**, le **médiateur** (nom et site).
+- **Livraison** : la date de mise en ligne et les délais (expédition et transport) de ton transporteur.
+
+Le **médiateur de la consommation** est obligatoire : choisis-en un (beaucoup proposent une adhésion pour les petites entreprises) avant d'ouvrir.
+
+Le **bouton de rétractation en ligne** est obligatoire depuis le 19 juin 2026 pour la vente en ligne dans l'UE. Vois l'aide Shopify « Droit de rétractation dans l'UE » pour l'activer.
 
 ## 7. Le look : fait par Claude sur le thème Horizon
 - **Logo** argent centré dans l'en-tête, monogramme en icône d'onglet.
