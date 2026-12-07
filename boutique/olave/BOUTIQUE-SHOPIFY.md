@@ -61,7 +61,8 @@ face et dos pour chaque couleur. Associe chaque image à sa couleur.
 
 ## 6. Pages obligatoires (Paramètres → Politiques)
 - Génère les modèles Shopify : **remboursement** (droit de rétractation de 14 jours), **confidentialité**, **conditions générales de vente**, **expédition**.
-- Crée une page **Mentions légales** (Boutique en ligne → Pages) : ton nom, ton adresse, ton SIRET, ton e-mail, l'hébergeur (Shopify).
+- La page **Mentions légales** est créée (Boutique en ligne → Pages → Mentions légales). Remplace tout ce qui est entre crochets : ton nom, ton adresse, ton SIRET, ton e-mail, ton téléphone, le médiateur. L'hébergeur (Shopify) est déjà rempli.
+- La page **À propos** est créée aussi, avec l'histoire de la marque. Les deux sont dans le menu du pied de page.
 - Indique un **médiateur de la consommation** dans les conditions de vente (obligatoire).
 
 ## 7. Le look : fait par Claude sur le thème Horizon
