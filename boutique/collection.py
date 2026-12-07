@@ -312,13 +312,13 @@ boards["04-sac-emballage"] = page("OLAVE · COLLECTION 01", "SAC & EMBALLAGE",
 
 # ligne de produits (vue d'ensemble avec prix)
 items = [
-    ("T-shirt signature", "39 €", tshirt("ot", OBS, "#0a0a0c", "#8a8d94", "#0c0c0e", "front",
+    ("T-shirt signature", "25 €", tshirt("ot", OBS, "#0a0a0c", "#8a8d94", "#0c0c0e", "front",
                                          f'<g opacity=".95">{mark(SILVER, 236, 124, 28, False)}{word(SILVER, 250, 160, 64, False)}</g>')),
-    ("Sweat à capuche", "69 €", hoodie("oh", OBS, SILVER, "front")),
-    ("Casquette", "29 €", cap("oc", OBS, SILVER)),
-    ("Bonnet", "25 €", beanie("ob", OBS, SILVER)),
-    ("Sac en toile", "22 €", tote("oo")),
-    ("T-shirt ivoire", "39 €", tees[2][1]),
+    ("Sweat à capuche", "45 €", hoodie("oh", OBS, SILVER, "front")),
+    ("Casquette", "22 €", cap("oc", OBS, SILVER)),
+    ("Bonnet", "19 €", beanie("ob", OBS, SILVER)),
+    ("Sac en toile", "15 €", tote("oo")),
+    ("T-shirt ivoire", "25 €", tees[2][1]),
 ]
 grid = "".join(f'<div style="display:flex;flex-direction:column;justify-content:flex-end;align-items:center">'
                f'<div class="art" style="width:100%;height:{h}px;display:flex;align-items:flex-end;justify-content:center">'
@@ -331,7 +331,7 @@ boards["00-collection-01"] = page("COLLECTION 01", "NÉ DE LA LAVE",
     f"""<div style="position:absolute;top:96px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px">{logo_svg}
 <div style="font:italic 500 24px Cormorant;opacity:.8">Collection 01 — six pièces, une seule couleur de caractère.</div></div>
 <div style="position:absolute;top:250px;left:40px;right:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:70px 20px;align-items:end">{grid}</div>
-<div class="meta" style="font-size:13px;opacity:.6">Prix conseillés, à ajuster selon le coût de fabrication exact.</div>""")
+<div class="meta" style="font-size:13px;opacity:.6">Prix accessibles, possibles en précommande avec un atelier français. Livraison en plus.</div>""")
 
 for name, html in boards.items():
     (DEST / f"{name}.html").write_text(html, encoding="utf-8")
