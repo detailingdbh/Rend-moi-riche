@@ -1,0 +1,184 @@
+{%- comment -%}
+  Bannière OLAVE : trois t-shirts en 3D qu'on fait tourner au doigt (assets/olave-3d.js).
+  Un appui sur les t-shirts ne mène nulle part. Sans WebGL, l'image fixe reste affichée.
+  Chaque texture : la face à gauche, le dos à droite, sur fond transparent.
+{%- endcomment -%}
+{%- liquid
+  assign t_left = section.settings.tex_gauche
+  assign t_center = section.settings.tex_centre
+  assign t_right = section.settings.tex_droite
+  assign has_3d = false
+  if t_left != blank and t_center != blank and t_right != blank
+    assign has_3d = true
+  endif
+  assign fb_mobile = section.settings.fallback_mobile | default: section.settings.fallback_desktop
+-%}
+<div class="olave-hero3d">
+  <div
+    class="olave-hero3d__stage"
+    {% if has_3d %}
+      data-olave-3d role="img" aria-label="{{ section.settings.label | escape }}"
+    {% endif %}
+  >
+    {%- if fb_mobile != blank -%}
+      <picture class="olave-hero3d__picture">
+        {%- if section.settings.fallback_desktop != blank -%}
+          <source
+            media="(min-width: 750px)"
+            srcset="{{ section.settings.fallback_desktop | image_url: width: 1440 }} 1440w, {{ section.settings.fallback_desktop | image_url: width: 2880 }} 2880w"
+            sizes="100vw"
+          >
+        {%- endif -%}
+        <img
+          src="{{ fb_mobile | image_url: width: 900 }}"
+          srcset="{{ fb_mobile | image_url: width: 720 }} 720w, {{ fb_mobile | image_url: width: 1440 }} 1440w"
+          sizes="100vw"
+          alt="{% unless has_3d %}{{ section.settings.label | escape }}{% endunless %}"
+          width="{{ fb_mobile.width }}"
+          height="{{ fb_mobile.height }}"
+          fetchpriority="high"
+        >
+      </picture>
+    {%- endif -%}
+    {%- if has_3d -%}
+      <canvas class="olave-hero3d__canvas" aria-hidden="true"></canvas>
+      {%- if section.settings.hint != blank -%}
+        <p class="olave-hero3d__hint" aria-hidden="true">{{ section.settings.hint | escape }}</p>
+      {%- endif -%}
+      <script type="application/json">
+        {"shirts":[
+          {"src":{{ t_left | image_url: width: 1100 | json }},"src_large":{{ t_left | image_url: width: 1736 | json }}},
+          {"src":{{ t_center | image_url: width: 1100 | json }},"src_large":{{ t_center | image_url: width: 1736 | json }}},
+          {"src":{{ t_right | image_url: width: 1100 | json }},"src_large":{{ t_right | image_url: width: 1736 | json }}}
+        ]}
+      </script>
+    {%- endif -%}
+  </div>
+  <div class="olave-hero3d__content">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+{%- if has_3d -%}
+  <script src="{{ 'olave-3d.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+<style>
+  .olave-hero3d {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: min(88svh, 980px);
+    padding-top: 56px;
+    overflow: hidden;
+    background:
+      radial-gradient(70% 38% at 50% 108%, rgb(176 72 26 / 0.3) 0%, rgb(120 40 16 / 0.12) 45%, rgb(0 0 0 / 0) 75%),
+      radial-gradient(50% 55% at 50% 34%, #26272d 0%, #141418 55%, #09090b 100%);
+  }
+  .olave-hero3d__stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: clamp(340px, 96vw, 560px);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media screen and (min-width: 750px) {
+    .olave-hero3d { padding-top: 72px; }
+    .olave-hero3d__stage {
+      min-height: clamp(420px, 58vh, 640px);
+    }
+  }
+  .olave-hero3d__picture,
+  .olave-hero3d__picture img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+  }
+  .olave-hero3d__picture {
+    transition: opacity 0.6s ease;
+  }
+  .olave-hero3d__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: grab;
+    touch-action: pan-y;
+    transition: opacity 0.6s ease;
+  }
+  .olave-hero3d__canvas:active {
+    cursor: grabbing;
+  }
+  .is-3d .olave-hero3d__canvas {
+    opacity: 1;
+  }
+  .is-3d .olave-hero3d__picture {
+    opacity: 0;
+  }
+  .olave-hero3d__hint {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 4px;
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-body--family);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #cfd2d7;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+  .is-3d .olave-hero3d__hint {
+    opacity: 0.6;
+  }
+  .is-3d.is-touched .olave-hero3d__hint {
+    opacity: 0;
+  }
+  .olave-hero3d__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    padding: 12px 16px 56px;
+    --text-align: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .olave-hero3d__picture,
+    .olave-hero3d__canvas,
+    .olave-hero3d__hint {
+      transition: none;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Bannière 3D OLAVE",
+  "tag": "section",
+  "class": "olave-hero3d-section",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [
+    { "type": "header", "content": "T-shirts en 3D" },
+    { "type": "paragraph", "content": "Chaque texture : la face à gauche, le dos à droite, sur fond transparent." },
+    { "type": "image_picker", "id": "tex_gauche", "label": "T-shirt de gauche" },
+    { "type": "image_picker", "id": "tex_centre", "label": "T-shirt du centre" },
+    { "type": "image_picker", "id": "tex_droite", "label": "T-shirt de droite" },
+    { "type": "text", "id": "hint", "label": "Petit texte sous les t-shirts", "default": "↔ Fais-les tourner" },
+    { "type": "text", "id": "label", "label": "Description pour les lecteurs d'écran", "default": "Les trois t-shirts OLAVE en 3D : obsidienne, gris volcan et ivoire. Fais-les tourner du doigt." },
+    { "type": "header", "content": "Image fixe (avant le chargement, ou sans 3D)" },
+    { "type": "image_picker", "id": "fallback_desktop", "label": "Ordinateur" },
+    { "type": "image_picker", "id": "fallback_mobile", "label": "Mobile" }
+  ],
+  "presets": [{ "name": "Bannière 3D OLAVE" }]
+}
+{% endschema %}

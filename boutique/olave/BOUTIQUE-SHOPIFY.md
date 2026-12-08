@@ -72,6 +72,7 @@ Le **bouton de rétractation en ligne** est obligatoire depuis le 19 juin 2026 p
 - **Couleurs** : fond `#17171A` (obsidienne), texte `#CFD2D7` (argent), bordures `#3A3D44` (gris volcan). Coins carrés partout.
 - **Polices** : Syne ExtraBold pour les titres, Inter pour le texte.
 - **Bandeau du haut** : « Livraison offerte dès 40 € ».
+- **Bannière 3D** : les trois t-shirts tournent au doigt (glisser à gauche ou à droite), sans lien quand on tape dessus. Section « Bannière 3D OLAVE » : textures dans `boutique/olave/site/3d/` (face à gauche, dos à droite), code dans `olave-3d.js`. Sans 3D, l'image fixe s'affiche. L'ancienne bannière reste dans le thème, masquée.
 - **Accueil** : bannière « Né de la lave. » (39 €) + bouton « Commander », les 3 coloris, un gros plan du monogramme, « Comment ça marche » en 3 étapes (Tu commandes / On l'imprime / Tu le reçois), inscription e-mail en bas.
 - Les images de la bannière sont dans `boutique/olave/site/`. Les règles du design sont dans le fichier `DESIGN.md` du thème.
 - Pour changer un texte ou une image : **Boutique en ligne → Thèmes → Personnaliser**, puis touche la section.
