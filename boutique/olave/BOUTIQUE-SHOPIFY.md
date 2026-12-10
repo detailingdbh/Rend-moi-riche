@@ -32,8 +32,10 @@ Fichiers d'impression : `boutique/olave/impression/` (voir le `LISEZ-MOI.md` du 
 **Ce qu'il te reste vraiment en poche** (TVA non récupérable, envoi Printful, frais Shopify, URSSAF 12,3 %) :
 environ **7,90 €** par t-shirt en S–XL, moins en 2XL–4XL.
 
-**Ivoire** : à créer comme **produit Printful séparé**, avec les fichiers `olave-*-noir.png`
-(encre noire sur fond clair).
+**Ivoire** : produit Printful séparé (Comfort Colors 1717 **Ivory**), avec les fichiers
+`olave-*-noir.png` (encre noire). Sur Shopify : `T-shirt Signature OLAVE Ivoire`, 39 €,
+adresse `/products/t-shirt-signature-olave-ivoire`. Les deux fiches se renvoient l'une à l'autre
+(« Existe aussi en… »), et chaque case coloris de l'accueil mène au bon t-shirt.
 
 **Si tu modifies le produit dans Printful** et que tu le renvoies vers Shopify, Printful
 peut remettre ses textes anglais (Color, Black, Pepper…). Redemande alors la retouche.
