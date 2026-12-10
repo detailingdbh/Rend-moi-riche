@@ -37,6 +37,12 @@ environ **7,90 €** par t-shirt en S–XL, moins en 2XL–4XL.
 adresse `/products/t-shirt-signature-olave-ivoire`. Les deux fiches se renvoient l'une à l'autre
 (« Existe aussi en… »), et chaque case coloris de l'accueil mène au bon t-shirt.
 
+**Hoodie** : produit Printful (Gildan 18500, 271 g/m²), petit logo sur la poitrine et grand logo « Né de la lave »
+dans le dos. Sur Shopify : `Hoodie Signature OLAVE`, adresse `/products/hoodie-signature-olave`, Couleur
+(Obsidienne, Bleu nuit, Vert forêt) et Taille (S à 5XL). Coût Printful 27,75 € (S à XL) à 35 € (5XL), hors TVA
+et hors envoi : **à 45 € il ne rapporte presque rien (ou fait perdre de l'argent) ; viser 59 €**.
+Section « Le hoodie. Même lave, plus chaud. » sur l'accueil, sous les coloris du t-shirt.
+
 **Si tu modifies le produit dans Printful** et que tu le renvoies vers Shopify, Printful
 peut remettre ses textes anglais (Color, Black, Pepper…). Redemande alors la retouche.
 
