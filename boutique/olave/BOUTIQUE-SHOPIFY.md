@@ -60,14 +60,19 @@ Toutes ces pages sont créées et dans le menu du pied de page :
 **À propos, Contact, Livraison, CGV, Mentions légales**.
 La politique de confidentialité Shopify existe déjà (Paramètres → Politiques).
 
-Remplace tout ce qui est entre crochets :
-- **Mentions légales** : ton nom, ton adresse, ton SIRET, ton e-mail, ton téléphone, le médiateur. L'hébergeur (Shopify) est déjà rempli.
-- **CGV** : la date de mise en ligne, ton nom, ton SIRET, ton adresse, ton e-mail, l'**adresse de retour**, le **médiateur** (nom et site).
-- **Livraison** : la date de mise en ligne (les délais Printful sont déjà écrits).
+Rempli par Claude le 10 décembre 2026 : nom (Kevin Debuiche, EI), adresse, SIRET, e-mail, téléphone,
+adresse de retour et dates, dans les **Mentions légales**, les **CGV** et la page **Livraison**, plus la ligne
+« Sécurité des produits » des deux fiches t-shirt.
 
-Le **médiateur de la consommation** est obligatoire : choisis-en un (beaucoup proposent une adhésion pour les petites entreprises) avant d'ouvrir.
+**Il reste le médiateur de la consommation** (obligatoire avant d'ouvrir) : CGV article 11 et Mentions légales.
+Pistes pas chères : SMP – Société de la Médiation Professionnelle (mediateur-consommation-smp.fr), CM2C (cm2c.net).
+Une fois inscrit, il faut son nom, son adresse et son site.
 
-Le **bouton de rétractation en ligne** est obligatoire depuis le 19 juin 2026 pour la vente en ligne dans l'UE. Vois l'aide Shopify « Droit de rétractation dans l'UE » pour l'activer.
+**Bouton de rétractation en ligne** (obligatoire depuis le 19 juin 2026) : page **Rétractation**
+(`/pages/retractation`, modèle `page.retractation.json`, section `olave-retractation.liquid`, copies dans
+`site/retractation/`). Bouton « Se rétracter du contrat ici », puis « Confirmer la rétractation ici ». Pas besoin de compte client.
+La déclaration arrive par e-mail comme un message de contact (objet « RÉTRACTATION ») : **réponds le jour même**
+(c'est l'accusé de réception obligatoire), avec l'adresse de retour.
 
 ## 7. Le look : fait par Claude sur le thème Horizon
 - **Logo** argent centré dans l'en-tête, monogramme en icône d'onglet.

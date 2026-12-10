@@ -1,0 +1,107 @@
+{%- comment -%}
+  Fonction de rétractation en ligne (directive UE 2023/2673, en vigueur depuis le 19 juin 2026).
+  Étape 1 : bouton « Se rétracter du contrat ici » qui ouvre le formulaire (marche sans JavaScript).
+  Étape 2 : bouton « Confirmer la rétractation ici » qui envoie la déclaration par le formulaire de contact.
+  La demande arrive par e-mail à l'adresse de la boutique : y répondre le jour même (accusé de réception).
+{%- endcomment -%}
+{%- assign form_id = 'Retractation-' | append: section.id -%}
+<div class="olave-retract">
+  <style>
+    .olave-retract { max-width: 640px; margin: 0 auto; padding: 0 20px 80px; }
+    .olave-retract details > summary { list-style: none; }
+    .olave-retract details > summary::-webkit-details-marker { display: none; }
+    .olave-retract__open { display: flex; width: 100%; justify-content: center; cursor: pointer; }
+    .olave-retract details[open] > .olave-retract__open { display: none; }
+    .olave-retract__form { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+    .olave-retract__label { display: flex; flex-direction: column; gap: 6px; font-size: 0.95em; }
+    .olave-retract__input {
+      width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; color: inherit;
+      background: transparent; border: 1px solid rgb(var(--color-foreground-rgb, 255 255 255) / 0.35);
+      border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+      border-radius: var(--style-border-radius-inputs, 4px);
+    }
+    .olave-retract__statement {
+      margin: 0; padding: 14px 16px; font-size: 0.95em;
+      border-left: 3px solid color-mix(in srgb, currentColor 50%, transparent);
+      background: color-mix(in srgb, currentColor 6%, transparent);
+    }
+    .olave-retract__note { font-size: 0.85em; opacity: 0.75; margin: 0; }
+    .olave-retract__msg { padding: 16px 18px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); margin-bottom: 20px; }
+    .olave-retract__msg p { margin: 0 0 8px; }
+    .olave-retract__msg p:last-child { margin: 0; }
+    .olave-retract .button { width: 100%; justify-content: center; }
+  </style>
+
+  {%- form 'contact', id: form_id, class: 'olave-retract__form-wrap' -%}
+    {%- liquid
+      assign mine = false
+      if form.id == form_id
+        assign mine = true
+      endif
+    -%}
+    {%- if form.posted_successfully? and mine -%}
+      <div class="olave-retract__msg" role="status" tabindex="-1" autofocus>
+        <p><strong>{{ section.settings.success_title | escape }}</strong></p>
+        <p>Envoyée le <span data-olave-now></span>.</p>
+        <p>{{ section.settings.success_text | escape }}</p>
+      </div>
+      <script>
+        (function () {
+          var el = document.querySelector('[data-olave-now]');
+          if (el) el.textContent = new Date().toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
+        })();
+      </script>
+    {%- else -%}
+      {%- if form.errors and mine -%}
+        <div class="olave-retract__msg" role="alert" tabindex="-1" autofocus>
+          <p>{{ form.errors | default_errors }}</p>
+        </div>
+      {%- endif -%}
+      <input type="hidden" name="contact[id]" value="{{ form_id }}">
+      <input type="hidden" name="contact[Objet]" value="RÉTRACTATION – déclaration envoyée depuis /pages/retractation">
+      <details {% if form.errors and mine %}open{% endif %}>
+        <summary class="button olave-retract__open">{{ section.settings.open_label | escape }}</summary>
+        <div class="olave-retract__form">
+          <p class="olave-retract__statement">
+            Je vous notifie par la présente ma rétractation du contrat portant sur la commande indiquée ci-dessous.
+          </p>
+          <input type="hidden" name="contact[body]" value="Je vous notifie par la présente ma rétractation du contrat portant sur la commande indiquée.">
+          <label class="olave-retract__label">
+            Nom et prénom *
+            <input class="olave-retract__input" type="text" name="contact[name]" autocomplete="name" required
+              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+          </label>
+          <label class="olave-retract__label">
+            E-mail (pour recevoir l'accusé de réception) *
+            <input class="olave-retract__input" type="email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" required
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+          </label>
+          <label class="olave-retract__label">
+            Numéro de commande *
+            <input class="olave-retract__input" type="text" name="contact[Numéro de commande]" placeholder="ex. #1001" required>
+          </label>
+          <label class="olave-retract__label">
+            Articles concernés
+            <input class="olave-retract__input" type="text" name="contact[Articles concernés]" value="Toute la commande">
+          </label>
+          <button type="submit" class="button">{{ section.settings.confirm_label | escape }}</button>
+          <p class="olave-retract__note">{{ section.settings.note | escape }}</p>
+        </div>
+      </details>
+    {%- endif -%}
+  {%- endform -%}
+</div>
+
+{% schema %}
+{
+  "name": "Rétractation en ligne",
+  "settings": [
+    { "type": "text", "id": "open_label", "label": "Bouton 1", "default": "Se rétracter du contrat ici" },
+    { "type": "text", "id": "confirm_label", "label": "Bouton 2", "default": "Confirmer la rétractation ici" },
+    { "type": "text", "id": "note", "label": "Note sous le formulaire", "default": "En confirmant, ta déclaration de rétractation nous est envoyée. Tu reçois un accusé de réception par e-mail." },
+    { "type": "text", "id": "success_title", "label": "Titre après envoi", "default": "Ta rétractation est bien enregistrée." },
+    { "type": "text", "id": "success_text", "label": "Texte après envoi", "default": "Tu vas recevoir un accusé de réception par e-mail, avec l'adresse de retour. Renvoie les articles sous 14 jours : on te rembourse sous 14 jours." }
+  ],
+  "presets": [{ "name": "Rétractation en ligne" }]
+}
+{% endschema %}
