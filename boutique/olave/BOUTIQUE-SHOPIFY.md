@@ -43,6 +43,20 @@ dans le dos. Sur Shopify : `Hoodie Signature OLAVE`, adresse `/products/hoodie-s
 et hors envoi. **Prix : 59 €** (à 45 €, il faisait perdre de l'argent une fois l'envoi offert et la TVA Printful payés).
 Section « Le hoodie. Même lave, plus chaud. » sur l'accueil, sous les coloris du t-shirt.
 
+**Hoodie clair** : même hoodie, logo imprimé en noir. Sur Shopify : `Hoodie Signature OLAVE Clair`,
+adresse `/products/hoodie-signature-olave-clair` (l'ancienne adresse `-1` redirige), Couleur (Gris chiné,
+Sable, Cendre, Blanc ; Sable s'arrête au 3XL) et Taille. Coût 26,25 € (S à XL) à 33,75 € (5XL). Prix : 59 €.
+Les deux fiches hoodie se renvoient l'une à l'autre.
+
+**Sweat** : `Sweat Signature OLAVE`, `/products/sweat-signature-olave`, col rond 50/50, petit logo
+poitrine + grand logo dos. Couleur (Obsidienne, Bleu nuit, Chocolat) et Taille (S à 5XL). Coût 24,45 € (S à XL)
+à 31,75 € (5XL). Prix : 49 € (marge faible : environ 5 € par vente, perte en 5XL).
+
+**Coupe-vent** : `Coupe-vent Signature OLAVE`, `/products/coupe-vent-signature-olave`, impression sur toute
+la surface, XS à 3XL. Coût 37,50 € (XS à XL) à 41,25 € (3XL). Prix : 59 €, **à perte** une fois l'envoi
+(≈ 8,50 €), la TVA Printful, les frais et l'URSSAF payés. Attention : dans Printful, « Black » = la couleur
+du zip. Le tissu est blanc tant que le fond du dessin n'est pas mis en noir dans l'éditeur Printful.
+
 **Si tu modifies le produit dans Printful** et que tu le renvoies vers Shopify, Printful
 peut remettre ses textes anglais (Color, Black, Pepper…). Redemande alors la retouche.
 
