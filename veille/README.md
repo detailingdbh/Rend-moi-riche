@@ -8,6 +8,7 @@ Toutes les 4 heures :
 | `veilleur-memecoins` | Memecoins connus, et nouveaux de moins de 7 jours sur Solana | `veille.py` et `nouveaux.py` |
 | `alerteur-crypto` | Écrit l'alerte | |
 | `noteur-crypto` | Mesure ce que chaque alerte aurait donné | `noteur.py` |
+| `directeur-crypto` | Gère 100 € fictifs, embauche et vire ses traders | `directeur.py` |
 
 **Règle d'un signal (cryptos et memecoins connus) :** hausse de 5 à 40 % sur 7 jours, positive
 sur 30 jours et meilleure que Bitcoin, moins de 20 % en 24 h, plus de 50 M$ de volume,
@@ -44,3 +45,32 @@ de volume et de solidité, et le tri fait par les veilleurs, ne sont pas testés
 signaux se chevauchent : l'écart avec le hasard peut être de la chance.
 
 Refaire le test : `python3 veille/backtest.py` (une dizaine de minutes).
+
+## Le directeur et ses 100 € fictifs
+
+Il ne suit pas les alertes : il a ses propres traders, chacun avec une règle fixe (voir `TRADERS` dans
+`directeur.py`). Trois places au maximum, un tiers de l'argent chacune. Les traders à l'essai s'entraînent à côté.
+« Hasard » achète au hasard : il sert de témoin et ne peut pas être embauché.
+
+- **Embauche :** place libre, 20 opérations terminées à l'essai, moyenne positive, meilleure que Bitcoin aux mêmes dates et que Hasard.
+- **Renvoi :** 25 % de perte, ou 20 opérations nettement moins bonnes que Bitcoin. Il peut revenir à l'essai après 30 jours.
+
+Une année rejouée (`python3 veille/test_directeur.py cache.json`), frais compris, pendant que 100 € en Bitcoin tombaient à 54 € :
+
+| Équipe | 100 € deviennent |
+|---|---|
+| Tendance et Prudent dès le départ (l'équipe choisie) | 117 € |
+| Personne au départ, embauches au mérite | 111 € |
+| Mauvaise équipe, avec renvois | 90 € |
+| Mauvaise équipe, sans renvoi | 87 € |
+
+**À lire avec prudence :** l'équipe choisie l'a été en connaissant ces prix, son 117 € est donc trop flatteur. Le 111 € l'est moins,
+mais les règles et les seuils ont été réglés sur la même année, avec 29 cryptos qui ont survécu. Virer aide peu : une première
+version qui virait dès que la moyenne passait sous zéro faisait tomber une bonne équipe de 123 € à 92 €. « Nouveaux » n'a jamais été testé.
+
+**« Acheter au plus bas, vendre au plus haut » (trader Bas-Haut) :** sur la même année, 100 € deviennent 39 € sur les cryptos et 54 € sur
+les memecoins (35 € avec les deux). Il gagne une fois sur deux, mais ses pertes sont plus grosses que ses gains, car un prix bas continue souvent de
+baisser. Cinq variantes testées (attendre le rebond, bas du mois, vendre après 10 ou 15 % de baisse depuis le sommet) : aucune ne
+fait mieux que Tendance. Il reste à l'essai.
+
+Il faut environ trois mois à un trader pour finir 20 opérations.

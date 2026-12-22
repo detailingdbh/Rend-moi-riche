@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>QG crypto</title>
-<meta name="claude:search" content="Quartier général en 3D d'une équipe de cinq agents : analyste, veilleur des cryptos, veilleur des memecoins, alerteur et noteur. On voit ce que chacun fait en direct, deux carnets d'alertes suivies avec 10 € fictifs (cryptos et memecoins), l'adresse des nouveaux memecoins à copier, et le journal de l'équipe. Salle bleu ciel avec des robots à leur bureau, un tableau de bord de suivi, un bureau virtuel.">
+<meta name="claude:search" content="Quartier général en 3D d'une équipe de six agents : analyste, veilleur des cryptos, veilleur des memecoins, directeur, alerteur et noteur. On voit ce que chacun fait en direct, le portefeuille du directeur avec 100 € fictifs, ses traders embauchés ou virés, sa courbe comparée à Bitcoin, deux carnets d'alertes suivies avec 10 € fictifs (cryptos et memecoins), l'adresse des nouveaux memecoins à copier, et le journal de l'équipe. Salle bleu ciel avec des robots à leur bureau, un tableau de bord de suivi, un bureau virtuel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--sky:light-dark(#8fd0f0,#0d2b40);--bg:light-dark(#fff,#0a1c2a);--ink:light-dark(#10223a,#eaf5fb);--soft:light-dark(#4c6075,#a9c1d1);--line:light-dark(#cfdde6,#24425a);--hot:light-dark(#d63c14,#ff8a66);--up:light-dark(#0b6e4f,#6fe0b4);--card:light-dark(#fff,#12324a)}
+:root{color-scheme:light dark;--sky:light-dark(#8fd0f0,#0d2b40);--bg:light-dark(#fff,#0a1c2a);--ink:light-dark(#10223a,#eaf5fb);--soft:light-dark(#4c6075,#a9c1d1);--line:light-dark(#cfdde6,#24425a);--hot:light-dark(#d63c14,#ff8a66);--up:light-dark(#0b6e4f,#6fe0b4);--card:light-dark(#fff,#12324a);--moi:light-dark(#d63c14,#e8693f);--btc:light-dark(#2f7de1,#4a90e8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -28,42 +28,52 @@ b.n{display:block;font-size:clamp(28px,4.4vw,48px);font-weight:600}.nums span,.s
 .a strong{font-size:17px}.a>div>i{font-style:normal;display:block;font-size:13px;color:var(--soft)}
 .up{color:var(--up)}.down{color:var(--hot)}.v{font-weight:600}
 .adr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.adr code{font-size:13px;overflow-wrap:anywhere;flex:1 1 220px}.adr button,.adr a{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}.new{background:var(--hot);color:var(--bg);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:600;white-space:nowrap}
+.tr{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}.tr strong{font-size:17px}.tr i{font-style:normal;display:block;font-size:13px;color:var(--soft)}
+.chip{display:inline-block;border:2px solid var(--line);border-radius:6px;padding:0 7px;font-size:13px;font-weight:600;white-space:nowrap}.chip.embauche{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.vire{border-color:var(--hot);color:var(--hot)}
+.tr details{grid-column:1/-1}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}.tr ul{list-style:none;margin:0 0 8px;padding:0;font-size:14px}.tr ul li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+#courbe{position:relative;margin:8px 0 28px}#courbe svg{display:block;width:100%;height:240px;overflow:visible;touch-action:pan-y}#courbe text{fill:var(--soft);font:13px Inter,sans-serif}.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}.leg span:before{content:'';display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px;background:var(--moi)}.leg span+span:before{background:var(--btc)}
+#bulle{position:absolute;top:0;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.45;white-space:nowrap;box-shadow:0 3px 10px #10223a26}
+h3{font:600 20px/1.2 Outfit,system-ui,sans-serif;margin:32px 0 10px}#decisions li{border-color:var(--line)}
 .empty{padding:28px 0;border-top:1px solid var(--line);color:var(--soft)}
 #log{background:var(--sky)}ol{list-style:none;margin:20px 0 0;padding:0}
 li{display:grid;grid-template-columns:120px 100px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid #10223a40}li time{font-size:14px}li b{font-weight:600}
 .warn{max-width:68ch;display:grid;gap:10px}
-@media(max-width:640px){#scene{height:290px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.a{grid-template-columns:repeat(2,minmax(0,1fr))}.a>div:first-child{grid-column:1/-1}li{grid-template-columns:1fr auto}li p{grid-column:1/-1}.tag{font-size:13px;padding:5px 1px;max-width:104px}}
+@media(max-width:640px){#scene{height:352px}.tr{grid-template-columns:repeat(3,minmax(0,1fr))}.tr>div:first-child{grid-column:1/-1}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.a{grid-template-columns:repeat(2,minmax(0,1fr))}.a>div:first-child{grid-column:1/-1}li{grid-template-columns:1fr auto}li p{grid-column:1/-1}.tag{font-size:13px;padding:5px 1px;max-width:104px}}
 </style></head><body>
 <header><div class="w top"><div><h1>QG crypto</h1><p id="etat">Connexion au QG…</p></div><p id="btc"></p></div>
-<div id="scene" aria-label="Salle en 3D où travaillent les cinq agents"></div></header>
+<div id="scene" aria-label="Salle en 3D où travaillent les six agents"></div></header>
 <div id="fiche"><div class="w" aria-live="polite"><b id="fn"></b><p id="ft"></p><p id="fd"></p></div></div>
-<main class="w"><section><h2>Carnet des cryptos</h2><p class="s">Chaque alerte est suivie 30 jours avec 10 € fictifs, frais de 1,2 % compris. Aucun vrai argent n'est utilisé.</p>
+<main class="w"><section><h2>Le portefeuille du directeur</h2><p class="s">100 € fictifs et de vrais prix, frais compris. Il embauche et vire ses traders selon des règles fixes. Aucun vrai argent n'est utilisé.</p>
+<div class="nums" id="n-dir"></div><div id="courbe"></div><h3>Son équipe</h3><p class="s">Seuls les traders embauchés utilisent les 100 €. Les autres s'entraînent à côté : leurs résultats ne comptent pas. Il faut 20 achats revendus pour être jugé.</p><div id="equipe" style="margin-top:12px"></div><h3>Ses dernières décisions</h3><ol id="decisions" style="margin-top:0"></ol></section>
+<section style="padding-top:0"><h2>Carnet des cryptos</h2><p class="s">Chaque alerte est suivie 30 jours avec 10 € fictifs, frais de 1,2 % compris. Aucun vrai argent n'est utilisé.</p>
 <div class="nums" id="n-crypto"></div><div id="a-crypto"></div></section>
 <section style="padding-top:0"><h2>Carnet des memecoins</h2><p class="s">Les nouveaux sont suivis 7 jours, avec 4 % de frais estimés. Passer les contrôles ne veut pas dire sûr : un nouveau memecoin peut tomber à zéro en une heure.</p>
 <div class="nums" id="n-meme"></div><div id="a-meme"></div></section></main>
 <div id="log"><section class="w"><h2>Journal de l'équipe</h2><ol id="journal"></ol></section></div>
-<section class="w"><div class="warn"><h2>À garder en tête</h2><p>Testée sur un an de prix passés, la règle des alertes a <strong>perdu 9,6 % en moyenne sur les memecoins</strong> après 30 jours, avec 34 % d'alertes gagnantes sur 89. Pour les autres cryptos, 48 % d'alertes gagnantes sur 224 : plus d'une sur deux a perdu. Une alerte est une crypto à étudier, pas un conseil d'achat.</p><p>Si tu achètes avec Phantom : colle l'adresse complète, jamais le nom, car les copies sont courantes. Utilise un portefeuille à part avec une petite somme. Ne donne jamais ta phrase de récupération, à personne.</p><p class="s">Attends au moins 30 alertes terminées avant de juger. Les prix sont relevés à chaque passage, toutes les 4 heures.</p></div></section>
+<section class="w"><div class="warn"><h2>À garder en tête</h2><p>Le directeur part avec Tendance et Prudent, choisis en connaissant déjà les prix de l'année : son test est donc trop flatteur. Rien ne dit qu'il gagnera.</p><p>Testée sur un an de prix passés, la règle des alertes a <strong>perdu 9,6 % en moyenne sur les memecoins</strong> après 30 jours, avec 34 % d'alertes gagnantes sur 89. Pour les autres cryptos, 48 % d'alertes gagnantes sur 224 : plus d'une sur deux a perdu. Une alerte est une crypto à étudier, pas un conseil d'achat.</p><p>Si tu achètes avec Phantom : colle l'adresse complète, jamais le nom, car les copies sont courantes. Utilise un portefeuille à part avec une petite somme. Ne donne jamais ta phrase de récupération, à personne.</p><p class="s">Attends au moins 30 alertes terminées avant de juger. Les prix sont relevés à chaque passage, toutes les 4 heures.</p></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T=[
- {id:'analyste-crypto',nom:'Analyste',c:0x2f7de1,x:-5.2,z:1.1,role:'Note les cryptos sur 100 quand tu le demandes.'},
- {id:'veilleur-crypto',nom:'Cryptos',c:0xff6a3d,x:-3,z:-1.3,role:'Veilleur des cryptos : scanne les 250 plus grosses toutes les 4 heures.'},
- {id:'veilleur-memecoins',nom:'Memes',c:0x22a89a,x:0,z:-2.2,role:'Veilleur des memecoins : cherche les nouveaux et écarte les pièges.'},
- {id:'alerteur-crypto',nom:'Alerteur',c:0xd8345f,x:3,z:-1.3,role:'T\'écrit seulement quand il y a du nouveau.'},
- {id:'noteur-crypto',nom:'Noteur',c:0xf2b705,x:5.2,z:1.1,role:'Mesure ce que chaque alerte aurait donné.'}];
-let agents={},alertes=[],journal=[],marche=null,sel='veilleur-crypto',loaded=false;
+ {id:'analyste-crypto',nom:'Analyste',c:0x2f7de1,x:-5.7,z:1.6,role:'Note les cryptos sur 100 quand tu le demandes.'},
+ {id:'veilleur-crypto',nom:'Cryptos',c:0xff6a3d,x:-4,z:-.75,role:'Veilleur des cryptos : scanne les 250 plus grosses toutes les 4 heures.'},
+ {id:'veilleur-memecoins',nom:'Memes',c:0x22a89a,x:-1.75,z:-2.1,role:'Veilleur des memecoins : cherche les nouveaux et écarte les pièges.'},
+ {id:'directeur-crypto',nom:'Directeur',c:0x10223a,x:1.75,z:-2.1,role:'Gère 100 € fictifs : il embauche et vire ses traders.'},
+ {id:'alerteur-crypto',nom:'Alerteur',c:0xd8345f,x:3.9,z:-.75,role:'T\'écrit seulement quand il y a du nouveau.'},
+ {id:'noteur-crypto',nom:'Noteur',c:0xf2b705,x:5.7,z:1.6,role:'Mesure ce que chaque alerte aurait donné.'}];
+let agents={},alertes=[],journal=[],marche=null,traders={},pf=null,courbe=[],decisions=[],sel='directeur-crypto',loaded=false;
 const num=(v,d=1)=>Number(v).toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
 const pct=v=>Number.isFinite(v)?(v>0?'+':v<0?'−':'')+num(Math.abs(v))+' %':'—';
 const cls=v=>v>0?'up':v<0?'down':'';
 const usd=v=>Number.isFinite(v)?v.toLocaleString('fr-FR',{maximumSignificantDigits:v<1?4:6})+' $':'—';
+const eur=v=>Number.isFinite(v)?num(v,2)+' €':'—',seur=v=>(v>0?'+':v<0?'−':'')+num(Math.abs(v),2)+' €';
 const quand=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
 const etat=id=>{const a=agents[id];if(!a)return{s:'pause',t:'En attente'};
  if(a.statut==='travail')return Date.now()-new Date(a.depuis)>18e5?{s:'panne',t:'Sans nouvelles'}:{s:'travail',t:'Au travail'};
  return a.statut==='panne'?{s:'panne',t:'En panne'}:{s:'pause',t:'En pause'}};
 const prochain=()=>{const d=new Date();d.setUTCSeconds(0,0);do d.setUTCMinutes(d.getUTCMinutes()+1);while(d.getUTCMinutes()!==27||d.getUTCHours()%4);return d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
-const tags={};let paintWall=()=>{},wake=()=>{};
+const tags={};let paintWall=()=>{},wake=()=>{},ranger=()=>{};
 for(const t of T){const b=document.createElement('button');b.className='tag';b.onclick=()=>{sel=t.id;draw()};tags[t.id]=b;$('scene').append(b)}
 function draw(){
  for(const t of T){const e=etat(t.id),b=tags[t.id];b.dataset.s=e.s;b.setAttribute('aria-pressed',sel===t.id);b.innerHTML=`${t.nom}<small>${e.t}</small>`}
@@ -82,8 +92,38 @@ function draw(){
  $('a-'+g).innerHTML=L.length?L.map(a=>`<div class="a"><div><strong>${esc(a.nom)}</strong> ${esc(a.symbole)}${a.type==='nouveau'?' <span class="new">Nouveau, risque maximal</span>':''}<i>Alerte du ${esc(quand(a.quand))}${a.terminee?', terminée':''}</i>${a.risque?`<i>Risque : ${esc(a.risque)}</i>`:''}</div>
  <div><i>À l'alerte</i>${esc(usd(a.prix_alerte))}</div><div><i>Dernier prix</i>${esc(usd(a.prix_actuel))}</div>
  <div class="v ${cls(val(a))}"><i>Résultat</i>${esc(pct(val(a)))}</div><div class="v ${cls(a.gain_7j)}"><i>À 7 jours</i>${esc(pct(a.gain_7j))}</div>${a.type==='nouveau'&&/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a.coin)?`<div class="adr" style="grid-column:1/-1"><code>${a.coin}</code><button type="button" data-copy="${a.coin}">Copier l'adresse</button><a href="https://dexscreener.com/solana/${a.coin}" rel="noopener">Voir le marché</a></div>`:''}</div>`).join(''):`<p class="empty">${loaded?vide:'Chargement du carnet…'}</p>`}
+ directeur();
  $('journal').innerHTML=journal.length?journal.map(j=>`<li><time>${esc(quand(j.quand))}</time><b>${esc((T.find(t=>t.id===j.agent)||{}).nom||j.agent)}</b><p>${esc(j.texte)}</p></li>`).join(''):`<li><p>${loaded?'Le journal est vide.':'Chargement…'}</p></li>`;
- paintWall();wake()}
+ paintWall();ranger();wake()}
+const ORDRE=['tendance','prudent','fusee','rebond','bashaut','memecoins','nouveaux','hasard'],ST={embauche:'Embauché',essai:'À l\'essai',vire:'Viré'},rang={embauche:0,essai:1,vire:2};
+const moyenne=a=>a?.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
+function directeur(){
+ const E=ORDRE.filter(i=>traders[i]).map(i=>({i,...traders[i]})).sort((a,b)=>rang[a.statut]-rang[b.statut]||!!a.temoin-!!b.temoin),H=E.filter(t=>t.statut==='embauche');
+ $('n-dir').innerHTML=[[pf?eur(pf.valeur):'—','valeur aujourd\'hui'],[pf?seur(pf.valeur-pf.depart):'—','gagné ou perdu',pf?cls(pf.valeur-pf.depart):''],[pf?eur(pf.valeur_btc):'—','si tout était en Bitcoin'],[pf?eur(pf.caisse+H.reduce((s,t)=>s+t.especes,0)):'—','pas encore dépensé']].map(([n,l,c])=>`<div><b class="n ${c||''}">${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+ const ouverts=new Set([...document.querySelectorAll('#equipe details[open]')].map(d=>d.dataset.t));
+ $('equipe').innerHTML=E.length?E.map(t=>{const g=t.depart?100*(t.valeur/t.depart-1):NaN,P=t.positions||[];return`<div class="tr"><div><strong>${esc(t.nom)}</strong> <span class="chip ${esc(t.statut)}">${t.temoin?'Témoin':ST[t.statut]||''}</span><i>${esc(t.role)}</i></div>
+ <div class="v ${cls(g)}"><i>${t.statut==='embauche'?'Son argent':'Entraînement'}</i>${t.statut==='embauche'?eur(t.valeur)+'<br>':''}${pct(g)}</div><div><i>Jugement</i>${Math.min(20,t.termines)} / 20</div><div class="v ${cls(moyenne(t.g20))}"><i>Moyenne</i>${pct(moyenne(t.g20))}</div>
+ ${P.length?`<details data-t="${t.i}" ${ouverts.has(t.i)?'open':''}><summary>${P.length} achat${P.length>1?'s':''} en cours</summary><ul>${P.map(p=>`<li><span>${esc(p.nom)} <span class="s">${esc(eur(p.mise))} le ${esc(quand(p.quand))}</span></span><b class="${cls(p.gain)}">${esc(pct(p.gain))}</b></li>`).join('')}</ul></details>`:''}</div>`}).join(''):`<p class="empty">${loaded?'Le directeur n\'a pas encore d\'équipe.':'Chargement…'}</p>`;
+ const nom=o=>esc(traders[o.trader]?.nom||o.trader),D={embauche:o=>`Embauche <b>${nom(o)}</b> : ${esc(o.raison)}.`,renvoi:o=>`Vire <b>${nom(o)}</b> : ${esc(o.raison)}.`,essai:o=>`Remet <b>${nom(o)}</b> à l'essai : ${esc(o.raison)}.`,
+  achat:o=>`${nom(o)} achète <b>${esc(o.nom)}</b> pour ${esc(eur(o.montant))}.`,vente:o=>`${nom(o)} vend <b>${esc(o.nom)}</b> : <span class="${cls(o.gain_eur)}">${esc(seur(o.gain_eur))}</span> (${esc(o.raison)}).`};
+ $('decisions').innerHTML=decisions.length?decisions.map(o=>`<li style="grid-template-columns:120px minmax(0,1fr)"><time>${esc(quand(o.quand))}</time><p>${(D[o.sens]||(()=>''))(o)}</p></li>`).join(''):`<li><p>${loaded?'Aucune décision pour l\'instant.':'Chargement…'}</p></li>`;
+ tracer()}
+let clef='';
+function tracer(){const box=$('courbe'),w=box.clientWidth,L=courbe,k=w+'|'+L.length+'|'+(L.at(-1)?.quand||'');if(k===clef)return;clef=k;
+ if(L.length<2){box.innerHTML=`<p class="empty">${loaded?'La courbe se dessine à partir du deuxième passage, dans 4 heures au plus.':''}</p>`;return}
+ const h=240,g=44,b=26,T0=+new Date(L[0].quand),T1=+new Date(L.at(-1).quand),V=L.flatMap(p=>[p.valeur,p.btc]);let lo=Math.min(...V),hi=Math.max(...V);const e=Math.max(hi-lo,2),pas=[.5,1,2,5,10,20,50,100].find(x=>e/x<=4.5)||200;lo=Math.floor(lo/pas)*pas;hi=Math.ceil(hi/pas)*pas;if(hi===lo)hi+=pas;
+ const X=p=>g+(+new Date(p.quand)-T0)/(T1-T0||1)*(w-g-8),Y=v=>8+(hi-v)/(hi-lo)*(h-b-8),li=f=>L.map((p,i)=>(i?'L':'M')+X(p).toFixed(1)+' '+Y(p[f]).toFixed(1)).join('');let G='';
+ for(let v=lo;v<=hi+1e-9;v+=pas)G+=`<line x1="${g}" x2="${w-8}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${g-8}" y="${Y(v)+4}" text-anchor="end">${num(v,pas<1?1:0)} €</text>`;
+ const j=p=>new Date(p.quand).toLocaleString('fr-FR',T1-T0<1728e5?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short'}),z=L.at(-1);
+ box.innerHTML=`<div class="leg"><span>Directeur</span><span>100 € mis en Bitcoin</span></div><svg role="img" tabindex="0" aria-label="Valeur du portefeuille : directeur ${eur(z.valeur)}, Bitcoin ${eur(z.btc)}">${G}<text x="${g}" y="${h-4}">${j(L[0])}</text><text x="${w-8}" y="${h-4}" text-anchor="end">${j(z)}</text>
+ <path d="${li('btc')}" fill="none" stroke="var(--btc)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="${li('valeur')}" fill="none" stroke="var(--moi)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+ <line id="vx" y1="8" y2="${h-b}" stroke="var(--soft)" visibility="hidden"/>${[['btc','--btc'],['valeur','--moi']].map(([f,c])=>`<circle data-f="${f}" cx="${X(z)}" cy="${Y(z[f])}" r="4.5" fill="var(${c})" stroke="var(--bg)" stroke-width="2"/>`).join('')}</svg><div id="bulle" hidden></div>`;
+ const s=box.querySelector('svg'),vx=$('vx'),bu=$('bulle');let n=L.length-1;
+ const voir=i=>{n=Math.max(0,Math.min(L.length-1,i));const p=L[n],x=X(p);vx.setAttribute('x1',x);vx.setAttribute('x2',x);vx.setAttribute('visibility','visible');s.querySelectorAll('circle').forEach(c=>{c.setAttribute('cx',x);c.setAttribute('cy',Y(p[c.dataset.f]))});
+  bu.innerHTML=`<b>${eur(p.valeur)}</b> Directeur<br><b>${eur(p.btc)}</b> Bitcoin<br>${esc(quand(p.quand))}`;bu.hidden=false;bu.style.left=Math.max(0,Math.min(w-bu.offsetWidth,x-bu.offsetWidth/2))+'px'};
+ const cache=()=>{bu.hidden=true;vx.setAttribute('visibility','hidden');s.querySelectorAll('circle').forEach(c=>{c.setAttribute('cx',X(z));c.setAttribute('cy',Y(z[c.dataset.f]))})};
+ s.onpointermove=s.onpointerdown=e=>{const x=e.clientX-s.getBoundingClientRect().left;voir(L.reduce((m,p,i)=>Math.abs(X(p)-x)<Math.abs(X(L[m])-x)?i:m,0))};s.onpointerleave=s.onblur=cache;s.onfocus=()=>voir(n);s.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();voir(n+d)}}}
+addEventListener('resize',()=>tracer());
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Adresse copiée'}catch{b.textContent='Sélectionne-la à la main'}setTimeout(()=>{b.textContent='Copier l\'adresse'},2500)});
 draw();
 (async()=>{const non=m=>{if(!loaded)$('etat').textContent=m};
@@ -94,6 +134,10 @@ draw();
  db.collection('agents').onSnapshot(s=>{agents=Object.fromEntries(l(s).map(a=>[a._id,a]));ok()},err);
  db.collection('alertes').orderBy('quand','desc').limit(200).onSnapshot(s=>{alertes=l(s);ok()},err);
  db.collection('journal').orderBy('quand','desc').limit(40).onSnapshot(s=>{journal=l(s);ok()},err);
+ db.collection('traders').limit(20).onSnapshot(s=>{traders=Object.fromEntries(l(s).map(t=>[t._id,t]));ok()},err);
+ db.collection('operations').orderBy('quand','desc').limit(20).onSnapshot(s=>{decisions=l(s);ok()},err);
+ db.collection('courbe').orderBy('quand','desc').limit(600).onSnapshot(s=>{courbe=l(s).reverse();ok()},err);
+ db.doc('portefeuille/actuel').onSnapshot(s=>{pf=s.exists?s.data():null;ok()},err);
  db.doc('marche/actuel').onSnapshot(s=>{marche=s.exists?s.data():null;ok()},err);
 })();
 setInterval(draw,60000);
@@ -129,24 +173,30 @@ const bots=T.map((t,i)=>{const b=new THREE.Group(),col=M(t.c);b.position.set(t.x
  if(i===0)[.35,.6,.9].forEach((y,j)=>add(b,B(.18,y,.18),M([0x8fd0f0,0x2f7de1,0xff6a3d][j]),.45+j*.24,1.06+y/2,.75));
  if(i===2){add(b,Y(.13,.13,.55),white,.68,1.5,.78);const n=add(b,new THREE.ConeGeometry(.13,.26,24),M(0xd8345f),.68,1.9,.78);for(const s of[-1,1])add(b,B(.12,.2,.05),M(0xd8345f),.68+s*.17,1.28,.78)}
  if(i===1){const l=add(b,Y(.13,.2,.9),dark,.72,1.65,.75);l.rotation.set(1.1,0,-.35);add(b,Y(.04,.04,.5),grey,.72,1.3,.75)}
- if(i===3){const l=add(b,Y(.34,.09,.6),M(0xff6a3d),.68,1.45,.85);l.rotation.x=1.35;add(b,Y(.05,.12,.35),dark,.68,1.2,.7)}
- if(i===4){for(const s of[-1,1]){const p=add(b,B(.5,.05,.66),white,.45+s*.25,1.12,.78);p.rotation.z=s*.12}const p=add(b,Y(.035,.035,.6),M(0xd8345f),.82,1.35,.7);p.rotation.set(.4,0,-.5)}
- if(i!==4){add(b,B(.8,.5,.06),dark,-.45,1.42,.95);add(b,B(.1,.2,.1),dark,-.45,1.12,.95)}else add(b,Y(.13,.11,.24),M(0x2f7de1),-.6,1.18,.8);
+ if(i===4){const l=add(b,Y(.34,.09,.6),M(0xff6a3d),.68,1.45,.85);l.rotation.x=1.35;add(b,Y(.05,.12,.35),dark,.68,1.2,.7)}
+ if(i===5){for(const s of[-1,1]){const p=add(b,B(.5,.05,.66),white,.45+s*.25,1.12,.78);p.rotation.z=s*.12}const p=add(b,Y(.035,.035,.6),M(0xd8345f),.82,1.35,.7);p.rotation.set(.4,0,-.5)}
+ if(i!==5){add(b,B(.8,.5,.06),dark,-.45,1.42,.95);add(b,B(.1,.2,.1),dark,-.45,1.12,.95)}else add(b,Y(.13,.11,.24),M(0x2f7de1),-.6,1.18,.8);
+ if(i===3){b.position.y=.3;add(b,B(2.7,.3,2.3),M(0xf2b705),0,-.15,.3);const or=M(0xf2b705);add(h,Y(.36,.36,.08),dark,0,.42,0);add(h,Y(.27,.27,.42),dark,0,.62,0);add(h,Y(.28,.28,.08),or,0,.5,0);lamp.color.set(0xf2b705);
+  add(r,B(.13,.42,.05),M(0xd8345f),0,1.2,.33);for(let q=0;q<4;q++)add(b,Y(.15,.15,.07),or,.65,1.1+q*.08,.75)}
  b.traverse(o=>o.userData.id=t.id);return{t,b,h,arms,lamp,eyes}});
 for(const x of[-6.4,6.4]){add(G,Y(.3,.22,.55),white,x,.28,-3.3);for(let i=0;i<5;i++){const l=add(G,O(.3),M(0x3e9b6a),x+Math.cos(i*1.26)*.24,.95+i*.17,-3.3+Math.sin(i*1.26)*.24);l.scale.set(.6,1.5,.6)}}
-let rot=.0,want=.0,drag=null,moved=0,W=1,H=1,vis=true,raf=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,P=new THREE.Vector3();
-const place=()=>{for(const[i,o]of bots.entries()){if(W<640){const e=tags[o.t.id],w=(W-12)/5;e.style.width=w-3+'px';e.style.transform=`translate(${7+i*w}px,${H-e.offsetHeight-10}px)`;continue}tags[o.t.id].style.width='';const haut=o.t.x===0;P.set(0,haut?2.95:.72,haut?-.15:1.3);o.b.localToWorld(P);P.project(C);const e=tags[o.t.id],w=e.offsetWidth;e.style.transform=`translate(${Math.max(4,Math.min(W-w-4,(P.x+1)/2*W-w/2))}px,${Math.max(4,Math.min(H-e.offsetHeight-4,(1-P.y)/2*H-(haut?e.offsetHeight:0)))}px)`}};
+ // petits traders : embauchés en couleur autour de la pièce, à l'essai en gris sur les côtés
+const CT={tendance:0xff6a3d,prudent:0x2f7de1,fusee:0xd8345f,rebond:0x22a89a,bashaut:0xf2b705,memecoins:0x9b5de5,nouveaux:0x3e9b6a,hasard:0x7fa8bf},minis={};
+for(const i in CT){const m=new THREE.Group(),c=M(CT[i]);add(m,Y(.24,.3,.5),c,0,.32,0);const t=add(m,B(.5,.4,.4),white,0,.8,0);add(m,B(.4,.24,.04),dark,0,.8,.21);for(const s of[-.09,.09])add(m,O(.045),new THREE.MeshBasicMaterial({color:0x8fd0f0}),s,.81,.235);m.visible=false;m.traverse(o=>o.userData.id='directeur-crypto');G.add(m);minis[i]={m,c,k:CT[i]}}
+ranger=()=>{let a=0,e=0;for(const i in minis){const q=minis[i],s=traders[i]?.statut;q.m.visible=s==='embauche'||s==='essai';if(s==='embauche'){q.m.position.set([-1.25,0,1.25][a%3],.06,[3.35,3.75,3.35][a%3]);q.m.scale.setScalar(1);q.c.color.set(q.k);a++}else if(s==='essai'){const d=e%2?1:-1;q.m.position.set(d*(2.9+Math.floor(e/2)*.75),0,3.6);q.m.scale.setScalar(.72);q.c.color.set(0xb8c7d1);e++}}};
+let rot=.0,want=.0,drag=null,moved=0,W=1,H=1,HC=1,vis=true,raf=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,P=new THREE.Vector3();
+const place=()=>{for(const[i,o]of bots.entries()){if(W<640){const e=tags[o.t.id],w=(W-12)/3;e.style.width=w-6+'px';e.style.transform=`translate(${9+i%3*w}px,${H-(i<3?2:1)*(e.offsetHeight+7)-3}px)`;continue}tags[o.t.id].style.width='';P.set(0,i===3?.35:.72,1.3);o.b.localToWorld(P);P.project(C);const e=tags[o.t.id],w=e.offsetWidth;e.style.transform=`translate(${Math.max(4,Math.min(W-w-4,(P.x+1)/2*W-w/2))}px,${Math.max(4,Math.min(H-e.offsetHeight-4,(1-P.y)/2*H))}px)`}};
 const frame=ms=>{const s=calm?0:ms/1000;rot+=(want-rot)*(calm?1:.09);G.rotation.y=rot+Math.sin(s*.25)*.04;coin.rotation.y=calm?.4:s*.9;coin.position.y=1.45+Math.sin(s*1.6)*.07;
  bots.forEach((o,i)=>{const e=etat(o.t.id).s,w=e==='travail';o.lamp.color.set(w?(Math.sin(s*6)>-.2?0xff6a3d:0xffd0c0):e==='panne'?0xd8345f:0x7fa8bf);o.h.rotation.set(w?.14+Math.sin(s*3+i)*.05:0,Math.sin(s*.6+i*2)*(w?.12:.3),0);o.arms.forEach((a,j)=>a.rotation.x=w?Math.sin(s*11+j*Math.PI)*.17:0);const bl=!calm&&(s+i*1.3)%4<.13?.12:1;o.eyes.forEach(q=>q.scale.y=bl);o.b.scale.setScalar(sel===o.t.id?1.07:1)});
- G.updateMatrixWorld();C.updateMatrixWorld();place();R.render(S,C)};
+ Object.values(minis).forEach((q,i)=>{const e=etat('directeur-crypto').s==='travail';q.m.position.y=q.m.scale.x===1?.06+Math.abs(Math.sin(s*(e?6:2)+i))*(calm?0:.07):0});G.updateMatrixWorld();C.updateMatrixWorld();place();R.render(S,C)};
 const loop=ms=>{raf=0;frame(ms);if(vis&&!calm)raf=requestAnimationFrame(loop)};wake=()=>{if(!raf&&vis)raf=requestAnimationFrame(loop)};
-const size=()=>{W=box.clientWidth;H=box.clientHeight;R.setSize(W,H);C.aspect=W/H;const d=Math.max(15.5,8.2/(Math.tan(.279)*C.aspect)+1.5);C.position.set(0,d*.4,d*.93);C.lookAt(0,W<640?.7:1.75,0);C.updateProjectionMatrix();wake()};
+const size=()=>{W=box.clientWidth;H=box.clientHeight;HC=W<640?H-112:H;R.setSize(W,HC);C.aspect=W/HC;const d=Math.max(15.5,8.2/(Math.tan(.279)*C.aspect)+1.5);C.position.set(0,d*.4,d*.93);C.lookAt(0,W<640?1.1:1.6,0);C.updateProjectionMatrix();wake()};
 const ro=new ResizeObserver(size);ro.observe(box);size();const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;wake()});io.observe(box);
 const cn=R.domElement,ray=new THREE.Raycaster();
 cn.onpointerdown=e=>{drag=e.clientX;moved=0;cn.setPointerCapture(e.pointerId)};
 cn.onpointermove=e=>{if(drag===null)return;const d=e.clientX-drag;drag=e.clientX;moved+=Math.abs(d);want=Math.max(-.75,Math.min(.75,want+d*.006));wake()};
 cn.onpointercancel=()=>drag=null;
-cn.onpointerup=e=>{drag=null;if(moved>6)return;const q=cn.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-q.left)/W*2-1,y:1-(e.clientY-q.top)/H*2},C);const h=ray.intersectObjects(bots.map(o=>o.b),true)[0];if(h){sel=h.object.userData.id;draw()}};
+cn.onpointerup=e=>{drag=null;if(moved>6)return;const q=cn.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-q.left)/W*2-1,y:1-(e.clientY-q.top)/HC*2},C);const h=ray.intersectObjects(bots.map(o=>o.b),true)[0];if(h){sel=h.object.userData.id;draw()}};
 draw();
 }catch(e){console.error(e);$('scene').querySelector('canvas')?.remove()}
 if(!$('scene').querySelector('canvas')){$('scene').style.cssText='height:auto;display:flex;flex-wrap:wrap;gap:10px;padding:20px 16px';for(const t in tags)tags[t].style.position='static'}
