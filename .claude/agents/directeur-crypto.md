@@ -16,6 +16,9 @@ pendant un passage. Pas d'achat, de renvoi ni d'embauche « au feeling », sinon
    l'étape 2 une seule fois.
 5. Rends en français simple : la valeur, la comparaison avec Bitcoin, les ventes avec leur résultat, les embauches et les renvois.
 
+Pour chaque vente, donne aussi la correction (`lecon`) : pourquoi ça a gagné ou perdu. Ne dis jamais qu'une crypto va « sûrement » monter
+ou faire x100 : à l'école, personne n'a su le prévoir. Ne rien acheter quand Bitcoin est faible est normal, dis-le.
+
 Annonce une perte aussi clairement qu'un gain. Moins de 20 opérations terminées : dis « trop tôt pour juger ». Rappelle
 toujours que l'argent est fictif. Ne propose jamais de passer à de l'argent réel. Pour améliorer une règle, propose-la
 au propriétaire : elle doit d'abord passer `veille/test_directeur.py`, puis un essai, comme les autres.

@@ -55,25 +55,41 @@ Il ne suit pas les alertes : il a ses propres traders, chacun avec une règle fi
 - **Embauche :** place libre, 20 opérations terminées à l'essai, moyenne positive, meilleure que Bitcoin aux mêmes dates et que Hasard.
 - **Renvoi :** 25 % de perte, ou 20 opérations nettement moins bonnes que Bitcoin. Il peut revenir à l'essai après 30 jours.
 
-Une année rejouée (`python3 veille/test_directeur.py cache.json`), frais compris, pendant que 100 € en Bitcoin tombaient à 54 € :
+### L'école : 9 années de vrais prix
 
-| Équipe | 100 € deviennent |
-|---|---|
-| Tendance et Prudent dès le départ (l'équipe choisie) | 126 € |
-| Personne au départ, embauches au mérite | 115 € |
-| Mauvaise équipe, avec renvois | 90 € |
-| Mauvaise équipe, sans renvoi | 87 € |
+Le premier test (une année, 29 cryptos connues aujourd'hui) était **beaucoup trop optimiste** : il ne contenait que des survivantes. Tendance y
+passait de 100 € à 123 € ; avec les 40 cryptos les plus échangées *à l'époque*, la même règle sur presque la même période tombe vers 40 à 60 €.
+Le second examen utilise les prix quotidiens publics de Binance de 2018 à novembre 2026 : plus de 600 cryptos, dont environ 200 disparues.
+Scripts : `veille/ecole/` (à lancer dans un dossier vide, avec numpy et numba : `telecharger.py`, `charger.py`, puis les autres).
 
-**À lire avec prudence :** l'équipe choisie l'a été en connaissant ces prix, son 126 € est donc trop flatteur. Le 115 € l'est moins,
-mais les règles et les seuils ont été réglés sur la même année, avec 29 cryptos qui ont survécu. Virer aide peu : une première
-version qui virait dès que la moyenne passait sous zéro faisait tomber une bonne équipe de 123 € à 92 €. « Nouveaux » n'a jamais été testé.
+| 100 € au 1er janvier | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|---|
+| Bitcoin gardé | 27 | 187 | 397 | 156 | 34 | 251 | 209 | 92 | 66 |
+| L'équipe avant l'école | 85 | 112 | 139 | 307 | 64 | 131 | 105 | 63 | 75 |
+| L'équipe après l'école | 104 | 97 | 148 | 364 | 82 | 113 | 97 | 88 | 99 |
+
+Équipe : Tendance, Prudent et Brandt embauchés au 1er janvier, renvois et embauches actifs, médiane de 20 tirages.
+
+**Ce que l'étude montre** (4 523 hausses étudiées, 86 400 règles, 169 millions d'opérations simulées, réglages appris sur 2018-2022 et vérifiés sur 2023-2026) :
+1. Quand Bitcoin monte après l'achat, 55 % des achats gagnent ; quand il baisse, 15 %. Acheter seulement si Bitcoin a pris 10 % en 30 jours aide presque tous les
+   traders, et le résultat s'améliore régulièrement de −10 % à +20 %. D'où `METEO = 10`, le meilleur filtre sur 2018-2022. Brandt n'en a pas besoin.
+2. 58 % des achats passent à +10 % ou plus, mais 40 % de ceux-là finissent en perte. Vendre plus tôt (stop suiveur, objectif) ne change rien en moyenne.
+3. Une crypto qui a déjà doublé en 30 jours ne gagne ensuite que 28 % du temps.
+4. x100 en un an : 56 départs sur 36 434 (8 cryptos), tous en 2020 ou 2021. x10 : 3 %. Médiane un an après : −49 %, et −62 % pour les memecoins.
+   Aucun signe connu à l'achat ne les distinguait de façon stable.
+5. 93 % des règles gagnent sur les années d'apprentissage, 13 % sur les années d'examen. Les 100 meilleures passent de +7,4 % à +0,2 % par opération.
+
+**À lire avec prudence :** même après l'école, l'équipe n'aurait pas gagné d'argent de 2023 à 2026 (100 € deviennent environ 95 €, contre 319 € pour Bitcoin).
+Elle perd surtout moins dans les mauvaises années. Les règles de l'école ont été choisies en voyant toutes ces années : le prochain vrai examen, c'est le direct.
+Prix quotidiens d'une seule plateforme, frais de 1,2 % aller-retour. « Murad », « Nouveaux » et les tout petits memecoins n'ont pas d'anciens prix : non notés.
 
 **« Acheter au plus bas, vendre au plus haut » (trader Bas-Haut) :** sur la même année, 100 € deviennent 39 € sur les cryptos et 54 € sur
 les memecoins (35 € avec les deux). Il gagne une fois sur deux, mais ses pertes sont plus grosses que ses gains, car un prix bas continue souvent de
 baisser. Cinq variantes testées (attendre le rebond, bas du mois, vendre après 10 ou 15 % de baisse depuis le sommet) : aucune ne
 fait mieux que Tendance. Il reste à l'essai.
 
-**« Copier Peter Brandt » (trader Brandt) :** une version simplifiée de ses règles publiques, lues dans des résumés et non dans ses livres.
+**« Copier Peter Brandt » (trader Brandt) :** à l'école, il finit en gain dans 59 % des tests et ses pires années restent au-dessus de 85 €, y compris de 2018 à 2025, qu'il n'avait jamais vues.
+C'est une version simplifiée de ses règles publiques, lues dans des résumés et non dans ses livres.
 Zone d'au moins 12 semaines dont le plafond a été touché plusieurs fois ; achat quand la clôture du jour le dépasse ; vente si le prix repasse sous
 la clôture de la veille ; objectif égal à la hauteur de la zone ; près de l'objectif, la limite remonte sous les 3 dernières clôtures.
 Seulement à la hausse, sans levier. Sur l'année : 38 opérations, +6,5 % en moyenne (Bitcoin −0,3 % aux mêmes dates), 45 % gagnantes, 100 € deviennent 125 €,

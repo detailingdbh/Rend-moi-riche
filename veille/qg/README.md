@@ -12,6 +12,7 @@ La page lit sa base en direct : dès qu'un agent écrit, le robot bouge. Heures 
 | `traders/<id>` | un trader du directeur : `statut` (`embauche`, `essai`, `vire`), argent, achats en cours, résultats. Écrit par `directeur.py` seulement |
 | `portefeuille/actuel` | `valeur`, `valeur_btc`, `caisse`, `depart`, `debut`, `maj`. Écrit par `directeur.py` seulement |
 | `operations/…`, `courbe/…` | décisions du directeur, et valeur à chaque passage. Écrits par `directeur.py` seulement |
+| `ecole/bulletin` | leçons et notes des traders, d'après `veille/ecole/`. Mis à jour seulement après une nouvelle session d'école |
 | `marche/actuel` | `quand`, `btc_prix`, `btc_24h`, `btc_30j`, `scannees` |
 
 Identifiants : `analyste-crypto`, `veilleur-crypto`, `veilleur-memecoins`, `alerteur-crypto`, `noteur-crypto`, `directeur-crypto`.

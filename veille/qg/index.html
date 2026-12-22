@@ -32,6 +32,7 @@ b.n{display:block;font-size:clamp(28px,4.4vw,48px);font-weight:600}.nums span,.s
 .chip{display:inline-block;border:2px solid var(--line);border-radius:6px;padding:0 7px;font-size:13px;font-weight:600;white-space:nowrap}.chip.embauche{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.vire{border-color:var(--hot);color:var(--hot)}
 .tr details{grid-column:1/-1}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}.tr ul{list-style:none;margin:0 0 8px;padding:0;font-size:14px}.tr ul li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
 #courbe{position:relative;margin:8px 0 28px}#courbe svg{display:block;width:100%;height:240px;overflow:visible;touch-action:pan-y}#courbe text{fill:var(--soft);font:13px Inter,sans-serif}.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}.leg span:before{content:'';display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px;background:var(--moi)}.leg span+span:before{background:var(--btc)}
+#lecons{counter-reset:l;margin:0}#lecons li{counter-increment:l;display:grid!important;grid-template-columns:32px minmax(0,68ch)!important;border-color:var(--line)}#lecons li p{grid-column:auto!important}#lecons li::before{content:counter(l);font:600 20px/1.2 Outfit,sans-serif}
 #bulle{position:absolute;top:0;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.45;white-space:nowrap;box-shadow:0 3px 10px #10223a26}
 h3{font:600 20px/1.2 Outfit,system-ui,sans-serif;margin:32px 0 10px}#decisions li{border-color:var(--line)}
 .empty{padding:28px 0;border-top:1px solid var(--line);color:var(--soft)}
@@ -45,12 +46,13 @@ li{display:grid;grid-template-columns:120px 100px minmax(0,1fr);gap:4px 16px;pad
 <div id="fiche"><div class="w" aria-live="polite"><b id="fn"></b><p id="ft"></p><p id="fd"></p></div></div>
 <main class="w"><section><h2>Le portefeuille du directeur</h2><p class="s">100 € fictifs et de vrais prix, frais compris. Il embauche et vire ses traders selon des règles fixes. Aucun vrai argent n'est utilisé.</p>
 <div class="nums" id="n-dir"></div><div id="courbe"></div><h3>Son équipe</h3><p class="s">Seuls les traders embauchés utilisent les 100 €. Les autres s'entraînent à côté : leurs résultats ne comptent pas. Il faut 20 achats revendus pour être jugé.</p><div id="equipe" style="margin-top:12px"></div><h3>Ses dernières décisions</h3><ol id="decisions" style="margin-top:0"></ol></section>
+<section style="padding-top:0"><h2>L'école des traders</h2><p class="s" id="ec-intro"></p><h3>Les leçons apprises</h3><ol id="lecons"></ol><h3>Bulletin de notes</h3><div id="bulletin"></div></section>
 <section style="padding-top:0"><h2>Carnet des cryptos</h2><p class="s">Chaque alerte est suivie 30 jours avec 10 € fictifs, frais de 1,2 % compris. Aucun vrai argent n'est utilisé.</p>
 <div class="nums" id="n-crypto"></div><div id="a-crypto"></div></section>
 <section style="padding-top:0"><h2>Carnet des memecoins</h2><p class="s">Les nouveaux sont suivis 7 jours, avec 4 % de frais estimés. Passer les contrôles ne veut pas dire sûr : un nouveau memecoin peut tomber à zéro en une heure.</p>
 <div class="nums" id="n-meme"></div><div id="a-meme"></div></section></main>
 <div id="log"><section class="w"><h2>Journal de l'équipe</h2><ol id="journal"></ol></section></div>
-<section class="w"><div class="warn"><h2>À garder en tête</h2><p>Le directeur part avec Tendance et Prudent, choisis en connaissant déjà les prix de l'année : son test est donc trop flatteur. Rien ne dit qu'il gagnera.</p><p>Testée sur un an de prix passés, la règle des alertes a <strong>perdu 9,6 % en moyenne sur les memecoins</strong> après 30 jours, avec 34 % d'alertes gagnantes sur 89. Pour les autres cryptos, 48 % d'alertes gagnantes sur 224 : plus d'une sur deux a perdu. Une alerte est une crypto à étudier, pas un conseil d'achat.</p><p>Si tu achètes avec Phantom : colle l'adresse complète, jamais le nom, car les copies sont courantes. Utilise un portefeuille à part avec une petite somme. Ne donne jamais ta phrase de récupération, à personne.</p><p class="s">Attends au moins 30 alertes terminées avant de juger. Les prix sont relevés à chaque passage, toutes les 4 heures.</p></div></section>
+<section class="w"><div class="warn"><h2>À garder en tête</h2><p>Même après l'école, l'équipe du directeur n'aurait pas gagné d'argent de 2023 à 2026 : 100 € seraient devenus environ 95 €, contre 319 € en gardant simplement Bitcoin. Rien ne dit qu'elle gagnera.</p><p>Testée sur un an de prix passés, la règle des alertes a <strong>perdu 9,6 % en moyenne sur les memecoins</strong> après 30 jours, avec 34 % d'alertes gagnantes sur 89. Pour les autres cryptos, 48 % d'alertes gagnantes sur 224 : plus d'une sur deux a perdu. Une alerte est une crypto à étudier, pas un conseil d'achat.</p><p>Si tu achètes avec Phantom : colle l'adresse complète, jamais le nom, car les copies sont courantes. Utilise un portefeuille à part avec une petite somme. Ne donne jamais ta phrase de récupération, à personne.</p><p class="s">Attends au moins 30 alertes terminées avant de juger. Les prix sont relevés à chaque passage, toutes les 4 heures.</p></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -62,7 +64,7 @@ const T=[
  {id:'directeur-crypto',nom:'Directeur',c:0x10223a,x:1.75,z:-2.1,role:'Gère 100 € fictifs : il embauche et vire ses traders.'},
  {id:'alerteur-crypto',nom:'Alerteur',c:0xd8345f,x:3.9,z:-.75,role:'T\'écrit seulement quand il y a du nouveau.'},
  {id:'noteur-crypto',nom:'Noteur',c:0xf2b705,x:5.7,z:1.6,role:'Mesure ce que chaque alerte aurait donné.'}];
-let agents={},alertes=[],journal=[],marche=null,traders={},pf=null,courbe=[],decisions=[],sel='directeur-crypto',loaded=false;
+let agents={},alertes=[],journal=[],marche=null,traders={},pf=null,courbe=[],decisions=[],ecole=null,sel='directeur-crypto',loaded=false;
 const num=(v,d=1)=>Number(v).toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
 const pct=v=>Number.isFinite(v)?(v>0?'+':v<0?'−':'')+num(Math.abs(v))+' %':'—';
 const cls=v=>v>0?'up':v<0?'down':'';
@@ -93,6 +95,8 @@ function draw(){
  <div><i>À l'alerte</i>${esc(usd(a.prix_alerte))}</div><div><i>Dernier prix</i>${esc(usd(a.prix_actuel))}</div>
  <div class="v ${cls(val(a))}"><i>Résultat</i>${esc(pct(val(a)))}</div><div class="v ${cls(a.gain_7j)}"><i>À 7 jours</i>${esc(pct(a.gain_7j))}</div>${a.type==='nouveau'&&/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a.coin)?`<div class="adr" style="grid-column:1/-1"><code>${a.coin}</code><button type="button" data-copy="${a.coin}">Copier l'adresse</button><a href="https://dexscreener.com/solana/${a.coin}" rel="noopener">Voir le marché</a></div>`:''}</div>`).join(''):`<p class="empty">${loaded?vide:'Chargement du carnet…'}</p>`}
  directeur();
+ $('ec-intro').textContent=ecole?ecole.intro:'';$('lecons').innerHTML=(ecole?.lecons||[]).map(x=>`<li><p>${esc(x)}</p></li>`).join('');
+ $('bulletin').innerHTML=ecole?ecole.eleves.map(e=>`<div class="tr"><div><strong>${esc(e.nom)}</strong><i>${esc(e.mot)}</i></div>${Number.isFinite(e.note)?`<div class="v"><i>Note</i>${e.note} / 20</div><div class="v ${cls(e.pire-100)}"><i>Pire année</i>${num(e.pire,0)} €</div><div class="v ${cls(e.recent-100)}"><i>Depuis 2023</i>${num(e.recent,0)} €</div>`:''}</div>`).join(''):`<p class="empty">${loaded?'Pas encore de bulletin.':'Chargement…'}</p>`;
  $('journal').innerHTML=journal.length?journal.map(j=>`<li><time>${esc(quand(j.quand))}</time><b>${esc((T.find(t=>t.id===j.agent)||{}).nom||j.agent)}</b><p>${esc(j.texte)}</p></li>`).join(''):`<li><p>${loaded?'Le journal est vide.':'Chargement…'}</p></li>`;
  paintWall();ranger();wake()}
 const ORDRE=['tendance','prudent','fusee','rebond','bashaut','brandt','memecoins','murad','nouveaux','hasard'],ST={embauche:'Embauché',essai:'À l\'essai',vire:'Viré'},rang={embauche:0,essai:1,vire:2};
@@ -105,7 +109,7 @@ function directeur(){
  <div class="v ${cls(g)}"><i>${t.statut==='embauche'?'Son argent':'Entraînement'}</i>${t.statut==='embauche'?eur(t.valeur)+'<br>':''}${pct(g)}</div><div><i>Jugement</i>${Math.min(20,t.termines)} / 20</div><div class="v ${cls(moyenne(t.g20))}"><i>Moyenne</i>${pct(moyenne(t.g20))}</div>
  ${P.length?`<details data-t="${t.i}" ${ouverts.has(t.i)?'open':''}><summary>${P.length} achat${P.length>1?'s':''} en cours</summary><ul>${P.map(p=>`<li><span>${esc(p.nom)} <span class="s">${esc(eur(p.mise))} le ${esc(quand(p.quand))}</span></span><b class="${cls(p.gain)}">${esc(pct(p.gain))}</b></li>`).join('')}</ul></details>`:''}</div>`}).join(''):`<p class="empty">${loaded?'Le directeur n\'a pas encore d\'équipe.':'Chargement…'}</p>`;
  const nom=o=>esc(traders[o.trader]?.nom||o.trader),D={embauche:o=>`Embauche <b>${nom(o)}</b> : ${esc(o.raison)}.`,renvoi:o=>`Vire <b>${nom(o)}</b> : ${esc(o.raison)}.`,essai:o=>`Remet <b>${nom(o)}</b> à l'essai : ${esc(o.raison)}.`,
-  achat:o=>`${nom(o)} achète <b>${esc(o.nom)}</b> pour ${esc(eur(o.montant))}.`,vente:o=>`${nom(o)} vend <b>${esc(o.nom)}</b> : <span class="${cls(o.gain_eur)}">${esc(seur(o.gain_eur))}</span> (${esc(o.raison)}).`};
+  achat:o=>`${nom(o)} achète <b>${esc(o.nom)}</b> pour ${esc(eur(o.montant))}.`,vente:o=>`${nom(o)} vend <b>${esc(o.nom)}</b> : <span class="${cls(o.gain_eur)}">${esc(seur(o.gain_eur))}</span> (${esc(o.raison)}).${o.lecon?`<br><span class="s">Correction : ${esc(o.lecon)}</span>`:''}`};
  $('decisions').innerHTML=decisions.length?decisions.map(o=>`<li style="grid-template-columns:120px minmax(0,1fr)"><time>${esc(quand(o.quand))}</time><p>${(D[o.sens]||(()=>''))(o)}</p></li>`).join(''):`<li><p>${loaded?'Aucune décision pour l\'instant.':'Chargement…'}</p></li>`;
  tracer()}
 let clef='';
@@ -138,6 +142,7 @@ draw();
  db.collection('operations').orderBy('quand','desc').limit(20).onSnapshot(s=>{decisions=l(s);ok()},err);
  db.collection('courbe').orderBy('quand','desc').limit(600).onSnapshot(s=>{courbe=l(s).reverse();ok()},err);
  db.doc('portefeuille/actuel').onSnapshot(s=>{pf=s.exists?s.data():null;ok()},err);
+ db.doc('ecole/bulletin').onSnapshot(s=>{ecole=s.exists?s.data():null;ok()},err);
  db.doc('marche/actuel').onSnapshot(s=>{marche=s.exists?s.data():null;ok()},err);
 })();
 setInterval(draw,60000);

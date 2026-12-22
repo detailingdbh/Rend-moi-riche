@@ -21,13 +21,13 @@ from nouveaux import marches
 from veille import get, regle
 
 DEPART = 100.0  # € fictifs
-EQUIPE = ("prudent", "tendance")  # embauchés le premier jour : les deux seuls meilleurs que Bitcoin et que le hasard sur les
-# deux moitiés de l'année testée. La 3e place reste libre.
+EQUIPE = ("prudent", "tendance")  # embauchés le premier jour, le 22/12/2026, avant l'école. Brandt les a rejoints le même jour.
 PLACES = 3  # traders embauchés au maximum : chacun reçoit un tiers de l'argent
 LIGNES = 10  # achats en même temps par trader : chaque achat vaut un dixième de son argent
 ACHATS_JOUR = 2  # par trader et par 24 h, pour ne pas tout miser au même moment
 BILAN = 20  # opérations terminées avant de juger quelqu'un
 PERTE_MAX = -25  # % : renvoi immédiat
+METEO = 10  # % : leçon n° 1 de l'école (veille/ecole.py). Ces traders n'achètent que si Bitcoin a pris au moins 10 % en 30 jours
 RETOUR_J = 30  # un trader viré peut refaire un essai après 30 jours
 
 
@@ -39,20 +39,20 @@ def hasard(coin, jour):
 # `si(c, btc30)` dit quand acheter. c : h, w, m (variations 24 h, 7 j, 30 j), meme, neuf, coin, jour,
 # usd, cassure (voir veille.py), pos (0 = plus bas des 7 jours, 1 = plus haut), ampl (écart entre les deux, en %)
 TRADERS = {
-    "tendance": {"nom": "Tendance", "role": "Achète ce qui monte régulièrement, plus vite que Bitcoin.", "jours": 30, "perte": -20,
+    "tendance": {"nom": "Tendance", "role": "Achète ce qui monte régulièrement, plus vite que Bitcoin.", "jours": 30, "perte": -20, "meteo": METEO,
                  "si": lambda c, b: not c["meme"] and regle(c["h"], c["w"], c["m"], b)},
-    "prudent": {"nom": "Prudent", "role": "Comme Tendance, mais seulement quand Bitcoin monte aussi.", "jours": 30, "perte": -20,
-                "si": lambda c, b: not c["meme"] and b > 0 and regle(c["h"], c["w"], c["m"], b)},
-    "fusee": {"nom": "Fusée", "role": "Achète les fortes hausses : 30 % ou plus en un mois.", "jours": 30, "perte": -20,
+    "prudent": {"nom": "Prudent", "role": "Comme Tendance, mais revend au bout de 14 jours.", "jours": 14, "perte": -20, "meteo": METEO,
+                "si": lambda c, b: not c["meme"] and regle(c["h"], c["w"], c["m"], b)},
+    "fusee": {"nom": "Fusée", "role": "Achète les fortes hausses : 30 % ou plus en un mois.", "jours": 30, "perte": -20, "meteo": METEO,
               "si": lambda c, b: not c["meme"] and c["m"] >= 30 and c["w"] >= 10 and c["h"] < 20},
-    "rebond": {"nom": "Rebond", "role": "Achète après une grosse baisse, quand le prix repart.", "jours": 14, "perte": -20,
+    "rebond": {"nom": "Rebond", "role": "Achète après une grosse baisse, quand le prix repart.", "jours": 14, "perte": -20, "meteo": METEO,
                "si": lambda c, b: not c["meme"] and c["w"] <= -15 and c["h"] > 0},
-    "bashaut": {"nom": "Bas-Haut", "role": "Achète au plus bas de la semaine et vend au plus haut.", "jours": 30, "perte": -20, "sommet": True,
+    "bashaut": {"nom": "Bas-Haut", "role": "Achète au plus bas de la semaine et vend au plus haut.", "jours": 30, "perte": -20, "meteo": METEO, "sommet": True,
                 "si": lambda c, b: c.get("pos", 1) <= .1 and c["ampl"] >= 10},
     "brandt": {"nom": "Brandt", "role": "Copie Peter Brandt : achète quand le prix sort d'une longue zone calme, et coupe vite si ça retombe.",
                "jours": 90, "perte": -20, "figure": True,
                "si": lambda c, b: (g := c.get("cassure")) and g["plafond"] < c["usd"] < 2 * g["plafond"] - g["fond"]},
-    "memecoins": {"nom": "Memecoins", "role": "Suit la tendance des memecoins connus.", "jours": 30, "perte": -20,
+    "memecoins": {"nom": "Memecoins", "role": "Suit la tendance des memecoins connus.", "jours": 30, "perte": -20, "meteo": METEO,
                   "si": lambda c, b: c["meme"] and regle(c["h"], c["w"], c["m"], b)},
     "murad": {"nom": "Murad", "role": "Copie Murad : achète des memecoins de plus de 6 mois, déjà tombés de 70 %, et les garde sans paniquer.",
               "jours": 90, "perte": -100, "petit": True, "si": lambda c, b: c.get("murad")},
@@ -84,6 +84,20 @@ def nouveau_trader(i, statut, t):
             "depuis": iso(t), **compte(DEPART / PLACES), "termines": 0, "gagnants": 0, "g20": [], "b20": [], "achats": []}
 
 
+def lecon(p, btc):
+    """La correction après une vente : pourquoi ça a gagné ou perdu, avec seulement des faits mesurés."""
+    haut, b = 100 * (p.get("prix_haut", p["prix"]) / p["prix_achat"] - 1), 100 * (btc / p["btc"] - 1)
+    if p["gain"] > 0:
+        a = f"Sommet à +{haut:.0f} %" if haut > p["gain"] + 5 else "Vendu près du sommet"
+    else:
+        a = f"Il était monté à +{haut:.0f} % avant de retomber" if haut >= 5 else "Il n'est presque jamais monté"
+    if abs(b) < 3:
+        return a + ", Bitcoin n'a presque pas bougé."
+    if b < 0:
+        return a + f", Bitcoin a perdu {-b:.0f} % pendant ce temps."
+    return a + f", alors que Bitcoin prenait {b:.0f} %."
+
+
 def vendre(i, tr, p, btc, t, raison):
     f = frais(i)
     gain_btc = 100 * (btc / p["btc"] * (1 - FRAIS / 200) ** 2 - 1)
@@ -92,7 +106,7 @@ def vendre(i, tr, p, btc, t, raison):
     tr["gagnants"] += p["valeur"] > p["mise"]
     tr["g20"], tr["b20"] = (tr["g20"] + [p["gain"]])[-BILAN:], (tr["b20"] + [gain_btc])[-BILAN:]
     return {"sens": "vente", "trader": i, "montant": p["valeur"], "gain_eur": p["valeur"] - p["mise"], "gain": p["gain"],
-            "raison": raison, "nom": p["nom"], "symbole": p["symbole"], "coin": p["coin"], "prix": p["prix"]}
+            "raison": raison, "lecon": lecon(p, btc), "nom": p["nom"], "symbole": p["symbole"], "coin": p["coin"], "prix": p["prix"]}
 
 
 def figure(p, x, t):
@@ -122,6 +136,7 @@ def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
             continue
         p["prix"], p["valeur"] = x, p["quantite"] * x * (1 - f)
         p["gain"] = 100 * (p["valeur"] / p["mise"] - 1)
+        p["prix_haut"] = max(x, p.get("prix_haut", p["prix_achat"]))
         raison = (f"perte de {-r['perte']} % ou plus" if p["gain"] <= r["perte"] else
                   s if r.get("figure") and (s := figure(p, x, t)) else
                   "au plus haut de la semaine" if r.get("sommet") and (pos.get(p["coin"]) or 0) >= .9 else
@@ -134,7 +149,7 @@ def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
     tr["positions"] = garde
     tr["achats"] = [a for a in tr["achats"] if age_h(a["quand"], t) < 7 * 24]  # pas deux fois la même en 7 jours
     libres = ACHATS_JOUR - sum(age_h(a["quand"], t) < 23.5 for a in tr["achats"])
-    voulus = [c for c in marche if acheter and (c.get("achetable", True) or r.get("figure") or r.get("petit")) and prix.get(c["coin"]) and (c.get("neuf") if i == "nouveaux" else not c.get("neuf") and r["si"](c, b30))]
+    voulus = [c for c in marche if acheter and b30 >= r.get("meteo", -100) and (c.get("achetable", True) or r.get("figure") or r.get("petit")) and prix.get(c["coin"]) and (c.get("neuf") if i == "nouveaux" else not c.get("neuf") and r["si"](c, b30))]
     for c in sorted(voulus, key=lambda c: hashlib.sha256((c["coin"] + c["jour"]).encode()).digest()):
         mise = tr["depart"] / LIGNES
         if libres <= 0 or tr["especes"] < mise - 1e-9:
@@ -209,6 +224,7 @@ def creer(btc, t, embauches=()):
 def passer(equipe, pf, marche, prix, b30, t, juger=True, acheter=True):
     btc, ops = prix["bitcoin"], []
     for i, tr in equipe.items():
+        tr |= {k: TRADERS[i][k] for k in ("nom", "role")}  # une règle qui change se voit tout de suite dans le QG
         if tr["statut"] != "vire":
             o = trader_passe(i, tr, marche, prix, btc, b30, t, acheter)
             ops += o if tr["statut"] == "embauche" else []

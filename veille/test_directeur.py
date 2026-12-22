@@ -25,23 +25,24 @@ def verifier():
     eq, pf = d.creer(100, T0, d.EQUIPE)
     total = lambda: pf["caisse"] + sum(x["valeur"] for x in eq.values() if x["statut"] == "embauche")
     assert proche(total(), 100) and [i for i in eq if eq[i]["statut"] == "embauche"] == ["tendance", "prudent"]
-    # Bitcoin baisse : Tendance achète (2 par jour au plus), Prudent attend ; les frais sont comptés
+    # leçon n° 1 : sans Bitcoin à +10 % sur 30 jours, personne n'achète ; sinon 2 achats par jour au plus, frais comptés
     prix = {"bitcoin": 100, "a": 1, "b": 1, "x": 1, "neuf": 1}
     mk = [c("a"), c("b"), c("x"), {"coin": "neuf", "nom": "n", "symbole": "n", "neuf": True, "jour": "j"}]
-    ops, dec = d.passer(eq, pf, mk, prix, -5, T0)
-    assert [o["trader"] for o in ops] == ["tendance"] * 2 and not eq["prudent"]["positions"] and not dec
-    assert len(eq["nouveaux"]["positions"]) == 1 and proche(pf["valeur"], 100 - 2 * MISE * (1 - .994**2)) and proche(pf["valeur"], total())
-    assert not [o for o in d.passer(eq, pf, mk, prix, -5, T0 + timedelta(hours=4))[0]]
-    # sans prix : rien n'est vendu ; −20 % : vendu ; Prudent achète quand Bitcoin monte
+    assert not d.passer(eq, pf, mk[:3], prix, 9.9, T0 - timedelta(hours=4))[0]
+    ops, dec = d.passer(eq, pf, mk, prix, 12, T0)
+    assert [o["trader"] for o in ops] == ["tendance"] * 2 + ["prudent"] * 2 and not dec
+    assert len(eq["nouveaux"]["positions"]) == 1 and proche(pf["valeur"], 100 - 4 * MISE * (1 - .994**2)) and proche(pf["valeur"], total())
+    assert not [o for o in d.passer(eq, pf, mk, prix, 12, T0 + timedelta(hours=4))[0]]
+    # sans prix : rien n'est vendu ; −20 % : vendu, avec sa correction
     tenus = [p["coin"] for p in eq["tendance"]["positions"]]
     assert not d.passer(eq, pf, [], {"bitcoin": 100}, -5, j(40))[0]
     ops, _ = d.passer(eq, pf, [], {**prix, tenus[0]: .8}, -5, j(2))
-    assert [(o["sens"], o["coin"], o["raison"]) for o in ops] == [("vente", tenus[0], "perte de 20 % ou plus")]
+    assert [(o["sens"], o["coin"], o["raison"]) for o in ops] == [("vente", tenus[0], "perte de 20 % ou plus")] * 2 and ops[0]["lecon"] == "Il n'est presque jamais monté, Bitcoin n'a presque pas bougé."
     assert proche(ops[0]["montant"], MISE * .994**2 * .8) and proche(pf["valeur"], total())
-    assert {o["trader"] for o in d.passer(eq, pf, [c("z")], {**prix, "z": 1}, 5, j(3))[0]} == {"tendance", "prudent"}
+    assert {o["trader"] for o in d.passer(eq, pf, [c("z")], {**prix, "z": 1}, 12, j(3))[0]} == {"tendance", "prudent"}
     # Bas-Haut : achète au plus bas de la semaine, vend au plus haut
     bas = {**c("bas", w=-8), "pos": .05, "ampl": 20}
-    d.passer(eq, pf, [bas], {**prix, "bas": 1}, -5, j(3.1))
+    d.passer(eq, pf, [bas], {**prix, "bas": 1}, 12, j(3.1))
     assert [p["coin"] for p in eq["bashaut"]["positions"]] == ["bas"]
     d.passer(eq, pf, [{**bas, "pos": .95}], {**prix, "bas": 1.2}, -5, j(3.2))
     assert not eq["bashaut"]["positions"] and proche(eq["bashaut"]["g20"][-1], 100 * (1.2 * .994**2 - 1))
@@ -75,7 +76,12 @@ def verifier():
     ops, _ = d.passer(e2, p2, [], {"bitcoin": 100, "m": 2}, 0, j(90), juger=False)
     assert ops[0]["raison"] == "90 jours écoulés" and proche(ops[0]["gain"], 100 * (2 * .98**2 - 1))
     # Bitcoin chute : aucun achat
-    assert not d.passer(eq, pf, [c("y")], {**prix, "y": 1}, -5, j(3.3), acheter=False)[0]
+    assert not d.passer(eq, pf, [c("y")], {**prix, "y": 1}, 12, j(3.3), acheter=False)[0]
+    # la correction après une vente
+    q = {"prix_achat": 1.0, "prix": .8, "prix_haut": 1.12, "btc": 100, "gain": -21.0}
+    assert d.lecon(q, 90) == "Il était monté à +12 % avant de retomber, Bitcoin a perdu 10 % pendant ce temps."
+    assert d.lecon({**q, "gain": 2.0}, 108) == "Sommet à +12 %, alors que Bitcoin prenait 8 %."
+    assert d.lecon({"prix_achat": 1.0, "prix": 1.3, "btc": 100, "gain": 28.0}, 101) == "Vendu près du sommet, Bitcoin n'a presque pas bougé."
     # nouveau memecoin devenu invendable : perte totale, jamais négative
     d.passer(eq, pf, [], {**prix, "neuf": 0.0}, 5, j(3.4))
     assert proche(eq["nouveaux"]["g20"][-1], -100) and eq["nouveaux"]["especes"] >= 0
