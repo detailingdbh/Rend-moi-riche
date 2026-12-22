@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 import directeur as d
-from veille import ZONE, cassure
+from veille import ZONE, cassure, murad
 
 T0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
 MEMES = {"dogecoin", "shiba-inu", "pepe", "bonk", "dogwifcoin", "pudgy-penguins", "official-trump", "floki"}
@@ -63,6 +63,17 @@ def verifier():
             ops, _ = d.passer(e2, p2, [], {"bitcoin": 100, "z": x / 2}, 0, j(k))
             assert bool(ops) == (k == len(prix_zone)), (prix_zone, k, ops)
         assert ops[0]["raison"] == attendu
+    # Murad : ses critères, puis il garde 90 jours même en forte baisse, frais des petits jetons
+    ok = {"name": "Chat", "market_cap": 5e7, "price_change_percentage_200d_in_currency": -10.0, "ath_change_percentage": -80, "total_volume": 1e6}
+    assert murad(ok) and not any(murad({**ok, **x}) for x in ({"market_cap": 3e8}, {"market_cap": None}, {"price_change_percentage_200d_in_currency": None},
+                                                             {"ath_change_percentage": -50}, {"total_volume": 1e5}, {"name": "OFFICIAL TRUMP"}))
+    e2, p2 = d.creer(100, T0, ["murad"])
+    petit = {**c("m", meme=True), "murad": True, "achetable": False}
+    ops, _ = d.passer(e2, p2, [petit, {**petit, "coin": "n", "murad": False}], {"bitcoin": 100, "m": 1, "n": 1}, 0, T0)
+    assert [(o["trader"], o["coin"]) for o in ops] == [("murad", "m")]
+    assert not d.passer(e2, p2, [], {"bitcoin": 100, "m": .3}, 0, j(60), juger=False)[0]
+    ops, _ = d.passer(e2, p2, [], {"bitcoin": 100, "m": 2}, 0, j(90), juger=False)
+    assert ops[0]["raison"] == "90 jours écoulés" and proche(ops[0]["gain"], 100 * (2 * .98**2 - 1))
     # Bitcoin chute : aucun achat
     assert not d.passer(eq, pf, [c("y")], {**prix, "y": 1}, -5, j(3.3), acheter=False)[0]
     # nouveau memecoin devenu invendable : perte totale, jamais négative

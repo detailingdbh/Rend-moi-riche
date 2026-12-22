@@ -14,10 +14,12 @@ import urllib.error
 import urllib.request
 
 API = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc" \
-      "&sparkline=true&price_change_percentage=24h,7d,30d"
+      "&sparkline=true"
+VAR = "&price_change_percentage=24h,7d,30d"
 
 
 HISTORIQUE = "https://api.coingecko.com/api/v3/coins/{}/market_chart?vs_currency=usd&days=95&interval=daily"
+POLITIQUE = re.compile(r"trump|melania|milei|\bmaga\b", re.I)  # Murad écarte les jetons politiques et de célébrités
 ZONE = 84  # jours : une zone d'au moins 12 semaines
 COPIES = re.compile(r"wrapped|staked|bridged|restaked|\bBTC\b", re.I)  # jetons qui copient une autre crypto
 
@@ -87,6 +89,13 @@ def cassure(s):
     return {"plafond": haut, "fond": bas, "veille": s[-2]}
 
 
+def murad(c):
+    """Règles publiques de Murad Mahmudov, celles qui se vérifient : 5 à 200 M$, plus de 6 mois, déjà tombé de 70 %, et assez échangé pour vendre."""
+    return (5e6 <= (c["market_cap"] or 0) <= 2e8 and c.get("price_change_percentage_200d_in_currency") is not None
+            and (c["ath_change_percentage"] or 0) <= -70 and (c["total_volume"] or 0) >= 5e5
+            and not POLITIQUE.search(c["name"]))
+
+
 def cassures(marche):
     """Ajoute `cassure` aux cryptos sorties de leur zone à la clôture de cette nuit (0 h UTC). Rend (vérifiées, pas vérifiées)."""
     # au-dessus du plafond, le prix est forcément plus haut qu'il y a 7 et 30 jours : inutile de demander les autres
@@ -111,9 +120,9 @@ def cassures(marche):
 
 def main():
     heures = int(sys.argv[1]) if len(sys.argv) > 1 else 4
-    top = get(API + "&per_page=250&page=1")
+    top = get(API + VAR + "&per_page=250&page=1")
     time.sleep(3)
-    memes = {c["id"]: c for c in get(API + "&per_page=100&page=1&category=meme-token")}
+    memes = {c["id"]: c for c in get(API + "&per_page=250&page=1&category=meme-token&price_change_percentage=24h,7d,30d,200d")}
     btc = next(c for c in top if c["id"] == "bitcoin")
     btc_var = variations(btc)
     nouveaux, actifs, vus, marche = [], [], 0, []
@@ -127,6 +136,7 @@ def main():
         marche.append({"coin": c["id"], "nom": c["name"], "symbole": c["symbol"].upper(), "meme": c["id"] in memes, "usd": c["current_price"],
                        "h": round(h, 2), "w": round(w, 2), "m": round(m, 2),
                        **({"pos": round((c["current_price"] - min(s7)) / (max(s7) - min(s7)), 3), "ampl": round(100 * (max(s7) / min(s7) - 1), 1)} if s else {}),
+                       **({"murad": True} if c["id"] in memes and murad(c) else {}),
                        "achetable": (c["total_volume"] or 0) >= 5e7 and not COPIES.search(c["name"])})
         note = solidite(c, btc_var[2])
         if not regle(h, w, m, btc_var[2]) or note < 45 or (c["total_volume"] or 0) < 5e7:

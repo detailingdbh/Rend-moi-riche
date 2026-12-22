@@ -82,4 +82,11 @@ et mieux que Bitcoin et Hasard sur les deux moitiés. La médiane est négative 
 8 à 10 semaines, le gain disparaît sans les 3 meilleures opérations. Sur les memecoins, les résultats partent dans tous les sens (−12 % à +5 %) : il n'en achète pas.
 Il lui faut environ 5 mois pour finir 20 opérations.
 
+**« Copier Murad » (trader Murad, memecoins) :** Murad Mahmudov est le seul trader de memecoins connu dont les règles sont publiques : jeton de
+5 à 200 M$, plus de 6 mois, déjà tombé de 70 %, pas de politique ni de célébrité, et on garde. Mesure du 22/12/2026 : les 138 memecoins de cette taille
+et de cet âge il y a 200 jours ont fait −40 % en moyenne (médiane −43 %, 9 % gagnants, frais compris), pendant que Bitcoin faisait −21 %. Les jetons
+tombés sous 70 000 $ n'y sont pas : le vrai résultat est donc pire. Une seule période, et le critère des 70 % n'a pas pu être vérifié dans le passé.
+Il reste à l'essai, garde 90 jours, avec 4 % de frais aller-retour. L'esprit de sa communauté, son critère principal, ne se mesure pas ici.
+Cented, premier des classements de gains, n'est pas copiable : il revend en quelques secondes.
+
 Il faut environ trois mois à un trader comme Tendance pour finir 20 opérations.

@@ -95,7 +95,7 @@ function draw(){
  directeur();
  $('journal').innerHTML=journal.length?journal.map(j=>`<li><time>${esc(quand(j.quand))}</time><b>${esc((T.find(t=>t.id===j.agent)||{}).nom||j.agent)}</b><p>${esc(j.texte)}</p></li>`).join(''):`<li><p>${loaded?'Le journal est vide.':'Chargement…'}</p></li>`;
  paintWall();ranger();wake()}
-const ORDRE=['tendance','prudent','fusee','rebond','bashaut','brandt','memecoins','nouveaux','hasard'],ST={embauche:'Embauché',essai:'À l\'essai',vire:'Viré'},rang={embauche:0,essai:1,vire:2};
+const ORDRE=['tendance','prudent','fusee','rebond','bashaut','brandt','memecoins','murad','nouveaux','hasard'],ST={embauche:'Embauché',essai:'À l\'essai',vire:'Viré'},rang={embauche:0,essai:1,vire:2};
 const moyenne=a=>a?.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
 function directeur(){
  const E=ORDRE.filter(i=>traders[i]).map(i=>({i,...traders[i]})).sort((a,b)=>rang[a.statut]-rang[b.statut]||!!a.temoin-!!b.temoin),H=E.filter(t=>t.statut==='embauche');
@@ -181,7 +181,7 @@ const bots=T.map((t,i)=>{const b=new THREE.Group(),col=M(t.c);b.position.set(t.x
  b.traverse(o=>o.userData.id=t.id);return{t,b,h,arms,lamp,eyes}});
 for(const x of[-6.4,6.4]){add(G,Y(.3,.22,.55),white,x,.28,-3.3);for(let i=0;i<5;i++){const l=add(G,O(.3),M(0x3e9b6a),x+Math.cos(i*1.26)*.24,.95+i*.17,-3.3+Math.sin(i*1.26)*.24);l.scale.set(.6,1.5,.6)}}
  // petits traders : embauchés en couleur autour de la pièce, à l'essai en gris sur les côtés
-const CT={tendance:0xff6a3d,prudent:0x2f7de1,fusee:0xd8345f,rebond:0x22a89a,bashaut:0xf2b705,brandt:0x8a5a2b,memecoins:0x9b5de5,nouveaux:0x3e9b6a,hasard:0x7fa8bf},minis={};
+const CT={tendance:0xff6a3d,prudent:0x2f7de1,fusee:0xd8345f,rebond:0x22a89a,bashaut:0xf2b705,brandt:0x8a5a2b,memecoins:0x9b5de5,murad:0xe06fae,nouveaux:0x3e9b6a,hasard:0x7fa8bf},minis={};
 for(const i in CT){const m=new THREE.Group(),c=M(CT[i]);add(m,Y(.24,.3,.5),c,0,.32,0);const t=add(m,B(.5,.4,.4),white,0,.8,0);add(m,B(.4,.24,.04),dark,0,.8,.21);for(const s of[-.09,.09])add(m,O(.045),new THREE.MeshBasicMaterial({color:0x8fd0f0}),s,.81,.235);m.visible=false;m.traverse(o=>o.userData.id='directeur-crypto');G.add(m);minis[i]={m,c,k:CT[i]}}
 ranger=()=>{let a=0,e=0;for(const i in minis){const q=minis[i],s=traders[i]?.statut;q.m.visible=s==='embauche'||s==='essai';if(s==='embauche'){q.m.position.set([-1.25,0,1.25][a%3],.06,[3.35,3.75,3.35][a%3]);q.m.scale.setScalar(1);q.c.color.set(q.k);a++}else if(s==='essai'){const d=e%2?1:-1;q.m.position.set(d*(2.9+Math.floor(e/2)*.75),0,3.6);q.m.scale.setScalar(.72);q.c.color.set(0xb8c7d1);e++}}};
 let rot=.0,want=.0,drag=null,moved=0,W=1,H=1,HC=1,vis=true,raf=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,P=new THREE.Vector3();

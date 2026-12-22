@@ -54,6 +54,8 @@ TRADERS = {
                "si": lambda c, b: (g := c.get("cassure")) and g["plafond"] < c["usd"] < 2 * g["plafond"] - g["fond"]},
     "memecoins": {"nom": "Memecoins", "role": "Suit la tendance des memecoins connus.", "jours": 30, "perte": -20,
                   "si": lambda c, b: c["meme"] and regle(c["h"], c["w"], c["m"], b)},
+    "murad": {"nom": "Murad", "role": "Copie Murad : achète des memecoins de plus de 6 mois, déjà tombés de 70 %, et les garde sans paniquer.",
+              "jours": 90, "perte": -100, "petit": True, "si": lambda c, b: c.get("murad")},
     "nouveaux": {"nom": "Nouveaux", "role": "Achète les nouveaux memecoins Solana qui passent les contrôles.", "jours": 7, "perte": -50, "gain": 100},
     "hasard": {"nom": "Hasard", "role": "Achète au hasard. Un bon trader doit faire mieux que lui.", "jours": 30, "perte": -20, "temoin": True,
                "si": lambda c, b: hasard(c["coin"], c["jour"])},
@@ -70,7 +72,7 @@ def age_h(quand, t):
 
 
 def frais(i):
-    return (FRAIS_NOUVEAU if i == "nouveaux" else FRAIS) / 200  # par ordre
+    return (FRAIS_NOUVEAU if i in ("nouveaux", "murad") else FRAIS) / 200  # par ordre
 
 
 def compte(argent):
@@ -132,7 +134,7 @@ def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
     tr["positions"] = garde
     tr["achats"] = [a for a in tr["achats"] if age_h(a["quand"], t) < 7 * 24]  # pas deux fois la même en 7 jours
     libres = ACHATS_JOUR - sum(age_h(a["quand"], t) < 23.5 for a in tr["achats"])
-    voulus = [c for c in marche if acheter and (c.get("achetable", True) or r.get("figure")) and prix.get(c["coin"]) and (c.get("neuf") if i == "nouveaux" else not c.get("neuf") and r["si"](c, b30))]
+    voulus = [c for c in marche if acheter and (c.get("achetable", True) or r.get("figure") or r.get("petit")) and prix.get(c["coin"]) and (c.get("neuf") if i == "nouveaux" else not c.get("neuf") and r["si"](c, b30))]
     for c in sorted(voulus, key=lambda c: hashlib.sha256((c["coin"] + c["jour"]).encode()).digest()):
         mise = tr["depart"] / LIGNES
         if libres <= 0 or tr["especes"] < mise - 1e-9:
