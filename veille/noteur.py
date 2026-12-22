@@ -1,4 +1,4 @@
-"""Mesure les alertes du QG : prix actuel, résultat à 7 et 30 jours, frais compris.
+"""Mesure les alertes du QG, frais compris : cryptos sur 30 jours, nouveaux memecoins sur 7 jours.
 
 Usage : python3 veille/noteur.py alertes.json
 Le fichier contient les documents de la collection « alertes » (JSON ou une ligne par document).
@@ -9,9 +9,12 @@ import sys
 import time
 from datetime import datetime, timezone
 
+from nouveaux import ADRESSE, marches
 from veille import get
 
 FRAIS = 1.2  # % aller-retour
+FRAIS_NOUVEAU = 4.0  # % estimés : Phantom 0,85 % par échange, frais du pool et glissement
+SOL = "So11111111111111111111111111111111111111112"
 
 
 def documents(o):
@@ -25,6 +28,11 @@ def documents(o):
     elif isinstance(o, list):
         for v in o:
             yield from documents(v)
+
+
+def est_nouveau(d):
+    """Les nouveaux memecoins ont pour `coin` leur adresse Solana, les autres un identifiant CoinGecko."""
+    return bool(ADRESSE.fullmatch(d["coin"])) and d["coin"] != d["coin"].lower()
 
 
 def lire(chemin):
@@ -45,13 +53,18 @@ def lire(chemin):
 def mesurer(d, prix, btc, maintenant):
     """Champs à mettre à jour pour une alerte ouverte."""
     age = (maintenant - datetime.fromisoformat(d["quand"].replace("Z", "+00:00"))).total_seconds() / 86400
-    gain = round(100 * (prix / d["prix_alerte"] - 1) - FRAIS, 2)
+    nouveau = est_nouveau(d)
+    gain = round(max(-100, 100 * (prix / d["prix_alerte"] - 1) - (FRAIS_NOUVEAU if nouveau else FRAIS)), 2)
     gain_btc = round(100 * (btc / d["btc_alerte"] - 1) - FRAIS, 2)
     maj = {"prix_actuel": prix, "gain": gain, "gain_btc": gain_btc,
            "maj": maintenant.strftime("%Y-%m-%dT%H:%M:%SZ")}
+    if nouveau and age >= 1 and d.get("gain_1j") is None:
+        maj["gain_1j"] = gain
     if age >= 7 and d.get("gain_7j") is None:
         maj["gain_7j"] = gain
-    if age >= 30:
+    if nouveau and age >= 7:
+        maj["terminee"] = True
+    elif age >= 30:
         maj |= {"gain_30j": gain, "terminee": True}
     return maj
 
@@ -62,15 +75,23 @@ def main():
     if not ouvertes:
         print(json.dumps({"lues": len(docs), "ops": []}))
         return
-    ids = sorted({d["data"]["coin"] for d in ouvertes} | {"bitcoin"})
+    neufs = {d["data"]["coin"] for d in ouvertes if est_nouveau(d["data"])}
+    ids = sorted({d["data"]["coin"] for d in ouvertes} - neufs | {"bitcoin"})
     prix = {}
     for i in range(0, len(ids), 100):
         prix |= get("https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&precision=full&ids=" + ",".join(ids[i:i + 100]))
         time.sleep(2)
+    if neufs:
+        m = marches(neufs | {SOL})
+        for a in neufs:
+            if a in m:
+                prix[a] = {"usd": m[a]["prix_usd"]}
+            elif SOL in m:  # DexScreener répond, mais plus aucun marché : invendable
+                prix[a] = {"usd": 0}
     maintenant, ops, absents = datetime.now(timezone.utc), [], []
     for d in ouvertes:
         p = prix.get(d["data"]["coin"], {}).get("usd")
-        if not p:
+        if p is None:
             absents.append(d["id"])
             continue
         ops.append({"op": "update", "path": "alertes/" + d["id"].split("/")[-1], "ifVersion": d["version"],

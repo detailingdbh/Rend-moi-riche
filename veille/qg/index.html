@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>QG crypto</title>
-<meta name="claude:search" content="Quartier général en 3D d'une équipe de quatre agents crypto : analyste, veilleur, alerteur et noteur. On voit ce que chacun fait en direct, le carnet des alertes suivies avec 10 € fictifs, et le journal de l'équipe. Salle bleu ciel avec des robots à leur bureau, un tableau de bord de suivi, un bureau virtuel.">
+<meta name="claude:search" content="Quartier général en 3D d'une équipe de cinq agents : analyste, veilleur des cryptos, veilleur des memecoins, alerteur et noteur. On voit ce que chacun fait en direct, deux carnets d'alertes suivies avec 10 € fictifs (cryptos et memecoins), l'adresse des nouveaux memecoins à copier, et le journal de l'équipe. Salle bleu ciel avec des robots à leur bureau, un tableau de bord de suivi, un bureau virtuel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -27,28 +27,32 @@ b.n{display:block;font-size:clamp(28px,4.4vw,48px);font-weight:600}.nums span,.s
 .a{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(4,minmax(0,1fr));gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
 .a strong{font-size:17px}.a>div>i{font-style:normal;display:block;font-size:13px;color:var(--soft)}
 .up{color:var(--up)}.down{color:var(--hot)}.v{font-weight:600}
+.adr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.adr code{font-size:13px;overflow-wrap:anywhere;flex:1 1 220px}.adr button,.adr a{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}.new{background:var(--hot);color:var(--bg);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:600;white-space:nowrap}
 .empty{padding:28px 0;border-top:1px solid var(--line);color:var(--soft)}
 #log{background:var(--sky)}ol{list-style:none;margin:20px 0 0;padding:0}
 li{display:grid;grid-template-columns:120px 100px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid #10223a40}li time{font-size:14px}li b{font-weight:600}
 .warn{max-width:68ch;display:grid;gap:10px}
-@media(max-width:640px){#scene{height:290px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.a{grid-template-columns:repeat(2,minmax(0,1fr))}.a>div:first-child{grid-column:1/-1}li{grid-template-columns:1fr auto}li p{grid-column:1/-1}.tag{font-size:13px;padding:5px 7px;max-width:104px}}
+@media(max-width:640px){#scene{height:290px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.a{grid-template-columns:repeat(2,minmax(0,1fr))}.a>div:first-child{grid-column:1/-1}li{grid-template-columns:1fr auto}li p{grid-column:1/-1}.tag{font-size:13px;padding:5px 1px;max-width:104px}}
 </style></head><body>
 <header><div class="w top"><div><h1>QG crypto</h1><p id="etat">Connexion au QG…</p></div><p id="btc"></p></div>
-<div id="scene" aria-label="Salle en 3D où travaillent les quatre agents"></div></header>
+<div id="scene" aria-label="Salle en 3D où travaillent les cinq agents"></div></header>
 <div id="fiche"><div class="w" aria-live="polite"><b id="fn"></b><p id="ft"></p><p id="fd"></p></div></div>
-<main class="w"><section><h2>Le carnet du noteur</h2><p class="s">Chaque alerte est suivie 30 jours avec 10 € fictifs, frais de 1,2 % compris. Aucun vrai argent n'est utilisé.</p>
-<div class="nums" id="nums"></div><div id="alertes"></div></section></main>
+<main class="w"><section><h2>Carnet des cryptos</h2><p class="s">Chaque alerte est suivie 30 jours avec 10 € fictifs, frais de 1,2 % compris. Aucun vrai argent n'est utilisé.</p>
+<div class="nums" id="n-crypto"></div><div id="a-crypto"></div></section>
+<section style="padding-top:0"><h2>Carnet des memecoins</h2><p class="s">Les nouveaux sont suivis 7 jours, avec 4 % de frais estimés. Passer les contrôles ne veut pas dire sûr : un nouveau memecoin peut tomber à zéro en une heure.</p>
+<div class="nums" id="n-meme"></div><div id="a-meme"></div></section></main>
 <div id="log"><section class="w"><h2>Journal de l'équipe</h2><ol id="journal"></ol></section></div>
-<section class="w"><div class="warn"><h2>À garder en tête</h2><p>Testée sur un an de prix passés, la règle des alertes a <strong>perdu 0,9 % en moyenne</strong> après 30 jours, avec 44 % d'alertes gagnantes sur 313. Une alerte est une crypto à étudier, pas un conseil d'achat.</p><p class="s">Attends au moins 30 alertes terminées avant de juger. Les prix sont relevés à chaque passage, toutes les 4 heures.</p></div></section>
+<section class="w"><div class="warn"><h2>À garder en tête</h2><p>Testée sur un an de prix passés, la règle des alertes a <strong>perdu 9,6 % en moyenne sur les memecoins</strong> après 30 jours, avec 34 % d'alertes gagnantes sur 89. Pour les autres cryptos, 48 % d'alertes gagnantes sur 224 : plus d'une sur deux a perdu. Une alerte est une crypto à étudier, pas un conseil d'achat.</p><p>Si tu achètes avec Phantom : colle l'adresse complète, jamais le nom, car les copies sont courantes. Utilise un portefeuille à part avec une petite somme. Ne donne jamais ta phrase de récupération, à personne.</p><p class="s">Attends au moins 30 alertes terminées avant de juger. Les prix sont relevés à chaque passage, toutes les 4 heures.</p></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T=[
- {id:'analyste-crypto',nom:'Analyste',c:0x2f7de1,x:-4.6,z:.6,role:'Note les cryptos sur 100 quand tu le demandes.'},
- {id:'veilleur-crypto',nom:'Veilleur',c:0xff6a3d,x:-1.75,z:-1.5,role:'Scanne environ 270 cryptos toutes les 4 heures.'},
- {id:'alerteur-crypto',nom:'Alerteur',c:0xd8345f,x:1.75,z:-1.5,role:'T\'écrit seulement quand il y a du nouveau.'},
- {id:'noteur-crypto',nom:'Noteur',c:0xf2b705,x:4.6,z:.6,role:'Mesure ce que chaque alerte aurait donné.'}];
+ {id:'analyste-crypto',nom:'Analyste',c:0x2f7de1,x:-5.2,z:1.1,role:'Note les cryptos sur 100 quand tu le demandes.'},
+ {id:'veilleur-crypto',nom:'Cryptos',c:0xff6a3d,x:-3,z:-1.3,role:'Veilleur des cryptos : scanne les 250 plus grosses toutes les 4 heures.'},
+ {id:'veilleur-memecoins',nom:'Memes',c:0x22a89a,x:0,z:-2.2,role:'Veilleur des memecoins : cherche les nouveaux et écarte les pièges.'},
+ {id:'alerteur-crypto',nom:'Alerteur',c:0xd8345f,x:3,z:-1.3,role:'T\'écrit seulement quand il y a du nouveau.'},
+ {id:'noteur-crypto',nom:'Noteur',c:0xf2b705,x:5.2,z:1.1,role:'Mesure ce que chaque alerte aurait donné.'}];
 let agents={},alertes=[],journal=[],marche=null,sel='veilleur-crypto',loaded=false;
 const num=(v,d=1)=>Number(v).toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
 const pct=v=>Number.isFinite(v)?(v>0?'+':v<0?'−':'')+num(Math.abs(v))+' %':'—';
@@ -68,17 +72,19 @@ function draw(){
  $('fd').textContent=a.dernier?'Dernier travail'+(a.dernierQuand?' ('+quand(a.dernierQuand)+')':'')+' : '+a.dernier:'Pas encore de travail noté.';
  if(loaded){const n=T.filter(t=>etat(t.id).s==='travail').length;$('etat').textContent=(n?n+(n>1?' agents':' agent')+' au travail. ':'Équipe en pause. ')+'Prochain passage à '+prochain()+'.'}
  $('btc').textContent=marche?'Bitcoin '+usd(marche.btc_prix)+', '+pct(marche.btc_30j)+' sur 30 jours (relevé '+quand(marche.quand)+')':'';
- const m=alertes.filter(a=>Number.isFinite(a.gain)),val=a=>a.gain_30j??a.gain,moy=f=>m.reduce((s,a)=>s+f(a),0)/m.length;
+ for(const[g,vide]of[['crypto','Aucune alerte crypto pour l\'instant.'],['meme','Aucun memecoin n\'a encore passé les contrôles. C\'est bon signe : l\'agent écarte beaucoup.']]){
+ const L=alertes.filter(a=>(a.memecoin||a.type==='nouveau'||a.type==='memecoin')===(g==='meme')),m=L.filter(a=>Number.isFinite(a.gain)),val=a=>a.gain_30j??a.gain,moy=f=>m.reduce((s,a)=>s+f(a),0)/m.length;
  const mise=m.length*10,vaut=m.reduce((s,a)=>s+10*(1+val(a)/100),0);
- $('nums').innerHTML=[[alertes.length,alertes.length>1?'alertes notées':'alerte notée'],
+ $('n-'+g).innerHTML=[[L.length,L.length>1?'alertes notées':'alerte notée'],
   [m.length?m.filter(a=>val(a)>0).length+' / '+m.length:'—','gagnantes pour l\'instant'],
   [m.length?num(vaut,2)+' €':'—',m.length?'pour '+mise+' € fictifs misés':'mise fictive'],
   [m.length?pct(moy(val)-moy(a=>a.gain_btc)):'—','écart moyen avec Bitcoin']].map(([n,l])=>`<div><b class="n">${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
- $('alertes').innerHTML=alertes.length?alertes.map(a=>`<div class="a"><div><strong>${esc(a.nom)}</strong> ${esc(a.symbole)}${a.memecoin?' (memecoin)':''}<i>Alerte du ${esc(quand(a.quand))}${a.terminee?', terminée':''}</i>${a.risque?`<i>Risque : ${esc(a.risque)}</i>`:''}</div>
+ $('a-'+g).innerHTML=L.length?L.map(a=>`<div class="a"><div><strong>${esc(a.nom)}</strong> ${esc(a.symbole)}${a.type==='nouveau'?' <span class="new">Nouveau, risque maximal</span>':''}<i>Alerte du ${esc(quand(a.quand))}${a.terminee?', terminée':''}</i>${a.risque?`<i>Risque : ${esc(a.risque)}</i>`:''}</div>
  <div><i>À l'alerte</i>${esc(usd(a.prix_alerte))}</div><div><i>Dernier prix</i>${esc(usd(a.prix_actuel))}</div>
- <div class="v ${cls(val(a))}"><i>Résultat</i>${esc(pct(val(a)))}</div><div class="v ${cls(a.gain_7j)}"><i>À 7 jours</i>${esc(pct(a.gain_7j))}</div></div>`).join(''):`<p class="empty">${loaded?'Aucune alerte pour l\'instant. La première s\'inscrira ici toute seule.':'Chargement du carnet…'}</p>`;
+ <div class="v ${cls(val(a))}"><i>Résultat</i>${esc(pct(val(a)))}</div><div class="v ${cls(a.gain_7j)}"><i>À 7 jours</i>${esc(pct(a.gain_7j))}</div>${a.type==='nouveau'&&/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a.coin)?`<div class="adr" style="grid-column:1/-1"><code>${a.coin}</code><button type="button" data-copy="${a.coin}">Copier l'adresse</button><a href="https://dexscreener.com/solana/${a.coin}" rel="noopener">Voir le marché</a></div>`:''}</div>`).join(''):`<p class="empty">${loaded?vide:'Chargement du carnet…'}</p>`}
  $('journal').innerHTML=journal.length?journal.map(j=>`<li><time>${esc(quand(j.quand))}</time><b>${esc((T.find(t=>t.id===j.agent)||{}).nom||j.agent)}</b><p>${esc(j.texte)}</p></li>`).join(''):`<li><p>${loaded?'Le journal est vide.':'Chargement…'}</p></li>`;
  paintWall();wake()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Adresse copiée'}catch{b.textContent='Sélectionne-la à la main'}setTimeout(()=>{b.textContent='Copier l\'adresse'},2500)});
 draw();
 (async()=>{const non=m=>{if(!loaded)$('etat').textContent=m};
  const timer=setTimeout(()=>non('Le QG ne répond pas. Ouvre la page depuis ton compte Claude.'),12000);
@@ -111,7 +117,7 @@ paintWall=()=>{g.fillStyle='#10223a';g.fillRect(0,0,1024,320);g.fillStyle='#fff'
 document.fonts?.ready.then(()=>{paintWall();wake()});
 // pièce centrale
 const ct=document.createElement('canvas');ct.width=ct.height=256;const k=ct.getContext('2d');k.fillStyle='#ffc83d';k.fillRect(0,0,256,256);k.strokeStyle='#e39a12';k.lineWidth=12;k.beginPath();k.arc(128,128,104,0,7);k.stroke();k.fillStyle='#b96f00';k.font='700 150px Outfit,Arial,sans-serif';k.textAlign='center';k.textBaseline='middle';k.fillText('₿',128,138);
-const ctx=new THREE.CanvasTexture(ct);ctx.center.set(.5,.5);ctx.rotation=Math.PI/2;const face=new THREE.MeshLambertMaterial({map:ctx}),coin=new THREE.Group(),disc=add(coin,Y(.95,.95,.2,56),[M(0xe39a12),face,face]);disc.rotation.set(Math.PI/2,Math.PI/2,0,'YXZ');coin.position.set(0,1.45,1.9);coin.scale.setScalar(.85);G.add(coin);add(G,Y(.5,.7,.3),dark,0,.2,1.9);
+const ctx=new THREE.CanvasTexture(ct);ctx.center.set(.5,.5);ctx.rotation=Math.PI/2;const face=new THREE.MeshLambertMaterial({map:ctx}),coin=new THREE.Group(),disc=add(coin,Y(.95,.95,.2,56),[M(0xe39a12),face,face]);disc.rotation.set(Math.PI/2,Math.PI/2,0,'YXZ');coin.position.set(0,1.45,2.3);coin.scale.setScalar(.85);G.add(coin);add(G,Y(.5,.7,.3),dark,0,.2,1.9);
 // robots
 const bots=T.map((t,i)=>{const b=new THREE.Group(),col=M(t.c);b.position.set(t.x,0,t.z);b.rotation.y=-t.x*.1;G.add(b);
  add(b,B(2.2,.12,1.05),wood,0,1,.75);for(const x of[-.95,.95])add(b,B(.12,1,.9),white,x,.5,.75);
@@ -121,14 +127,15 @@ const bots=T.map((t,i)=>{const b=new THREE.Group(),col=M(t.c);b.position.set(t.x
  for(const x of[-.54,.54])add(h,Y(.13,.13,.12),col,x,0,0).rotation.z=Math.PI/2;add(h,Y(.025,.025,.3),grey,0,.5,0);const lamp=new THREE.MeshBasicMaterial({color:0x7fa8bf});add(h,O(.1),lamp,0,.7,0);
  const arms=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(.52*s,1.38,-.1);add(a,Y(.1,.1,.62),col,0,-.2,.24).rotation.x=-.95;add(a,O(.13),white,0,-.38,.5);r.add(a);return a});
  if(i===0)[.35,.6,.9].forEach((y,j)=>add(b,B(.18,y,.18),M([0x8fd0f0,0x2f7de1,0xff6a3d][j]),.45+j*.24,1.06+y/2,.75));
+ if(i===2){add(b,Y(.13,.13,.55),white,.68,1.5,.78);const n=add(b,new THREE.ConeGeometry(.13,.26,24),M(0xd8345f),.68,1.9,.78);for(const s of[-1,1])add(b,B(.12,.2,.05),M(0xd8345f),.68+s*.17,1.28,.78)}
  if(i===1){const l=add(b,Y(.13,.2,.9),dark,.72,1.65,.75);l.rotation.set(1.1,0,-.35);add(b,Y(.04,.04,.5),grey,.72,1.3,.75)}
- if(i===2){const l=add(b,Y(.34,.09,.6),M(0xff6a3d),.68,1.45,.85);l.rotation.x=1.35;add(b,Y(.05,.12,.35),dark,.68,1.2,.7)}
- if(i===3){for(const s of[-1,1]){const p=add(b,B(.5,.05,.66),white,.45+s*.25,1.12,.78);p.rotation.z=s*.12}const p=add(b,Y(.035,.035,.6),M(0xd8345f),.82,1.35,.7);p.rotation.set(.4,0,-.5)}
- if(i!==3){add(b,B(.8,.5,.06),dark,-.45,1.42,.95);add(b,B(.1,.2,.1),dark,-.45,1.12,.95)}else add(b,Y(.13,.11,.24),M(0x2f7de1),-.6,1.18,.8);
+ if(i===3){const l=add(b,Y(.34,.09,.6),M(0xff6a3d),.68,1.45,.85);l.rotation.x=1.35;add(b,Y(.05,.12,.35),dark,.68,1.2,.7)}
+ if(i===4){for(const s of[-1,1]){const p=add(b,B(.5,.05,.66),white,.45+s*.25,1.12,.78);p.rotation.z=s*.12}const p=add(b,Y(.035,.035,.6),M(0xd8345f),.82,1.35,.7);p.rotation.set(.4,0,-.5)}
+ if(i!==4){add(b,B(.8,.5,.06),dark,-.45,1.42,.95);add(b,B(.1,.2,.1),dark,-.45,1.12,.95)}else add(b,Y(.13,.11,.24),M(0x2f7de1),-.6,1.18,.8);
  b.traverse(o=>o.userData.id=t.id);return{t,b,h,arms,lamp,eyes}});
 for(const x of[-6.4,6.4]){add(G,Y(.3,.22,.55),white,x,.28,-3.3);for(let i=0;i<5;i++){const l=add(G,O(.3),M(0x3e9b6a),x+Math.cos(i*1.26)*.24,.95+i*.17,-3.3+Math.sin(i*1.26)*.24);l.scale.set(.6,1.5,.6)}}
 let rot=.0,want=.0,drag=null,moved=0,W=1,H=1,vis=true,raf=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,P=new THREE.Vector3();
-const place=()=>{for(const[i,o]of bots.entries()){if(W<640){const e=tags[o.t.id],w=(W-16)/4;e.style.width=w-6+'px';e.style.transform=`translate(${11+i*w}px,${H-e.offsetHeight-10}px)`;continue}tags[o.t.id].style.width='';P.set(0,.72,1.3);o.b.localToWorld(P);P.project(C);const e=tags[o.t.id],w=e.offsetWidth;e.style.transform=`translate(${Math.max(4,Math.min(W-w-4,(P.x+1)/2*W-w/2))}px,${Math.max(4,Math.min(H-e.offsetHeight-4,(1-P.y)/2*H))}px)`}};
+const place=()=>{for(const[i,o]of bots.entries()){if(W<640){const e=tags[o.t.id],w=(W-12)/5;e.style.width=w-3+'px';e.style.transform=`translate(${7+i*w}px,${H-e.offsetHeight-10}px)`;continue}tags[o.t.id].style.width='';const haut=o.t.x===0;P.set(0,haut?2.95:.72,haut?-.15:1.3);o.b.localToWorld(P);P.project(C);const e=tags[o.t.id],w=e.offsetWidth;e.style.transform=`translate(${Math.max(4,Math.min(W-w-4,(P.x+1)/2*W-w/2))}px,${Math.max(4,Math.min(H-e.offsetHeight-4,(1-P.y)/2*H-(haut?e.offsetHeight:0)))}px)`}};
 const frame=ms=>{const s=calm?0:ms/1000;rot+=(want-rot)*(calm?1:.09);G.rotation.y=rot+Math.sin(s*.25)*.04;coin.rotation.y=calm?.4:s*.9;coin.position.y=1.45+Math.sin(s*1.6)*.07;
  bots.forEach((o,i)=>{const e=etat(o.t.id).s,w=e==='travail';o.lamp.color.set(w?(Math.sin(s*6)>-.2?0xff6a3d:0xffd0c0):e==='panne'?0xd8345f:0x7fa8bf);o.h.rotation.set(w?.14+Math.sin(s*3+i)*.05:0,Math.sin(s*.6+i*2)*(w?.12:.3),0);o.arms.forEach((a,j)=>a.rotation.x=w?Math.sin(s*11+j*Math.PI)*.17:0);const bl=!calm&&(s+i*1.3)%4<.13?.12:1;o.eyes.forEach(q=>q.scale.y=bl);o.b.scale.setScalar(sel===o.t.id?1.07:1)});
  G.updateMatrixWorld();C.updateMatrixWorld();place();R.render(S,C)};

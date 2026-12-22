@@ -31,20 +31,21 @@ n = min(len(v) for v in D.values())
 D = {k: v[-n:] for k, v in D.items()}
 var = lambda s, t, j: 100 * (s[t] / s[t - j] - 1)
 print(len(D), "cryptos,", n, "jours")
-for horizon in (7, 30):
-    sig, tous, btc = [], [], []
-    for k, s in D.items():
-        if k == "bitcoin":
-            continue
-        actif = lambda t: regle(var(s, t, 1), var(s, t, 7), var(s, t, 30), var(D["bitcoin"], t, 30))
-        for t in range(31, n - horizon):
-            g = var(s, t + horizon, horizon) - FRAIS
-            tous.append(g)
-            if actif(t) and not actif(t - 1):
-                sig.append(g)
-                btc.append(var(D["bitcoin"], t + horizon, horizon) - FRAIS)
-    f = lambda x: f"moyenne {st.mean(x):+.1f} %, médiane {st.median(x):+.1f} %, gagnants {100*sum(v > 0 for v in x)/len(x):.0f} %, pire {min(x):+.0f} %, meilleur {max(x):+.0f} %"
-    print(f"--- revente après {horizon} jours, frais inclus")
-    print(f"signaux ({len(sig)}) :", f(sig))
-    print(f"achat au hasard ({len(tous)}) :", f(tous))
-    print("Bitcoin aux mêmes dates :", f(btc))
+MEMES = {"dogecoin", "shiba-inu", "pepe", "bonk", "dogwifcoin", "pudgy-penguins", "official-trump", "floki"}
+f = lambda x: f"moyenne {st.mean(x):+.1f} %, médiane {st.median(x):+.1f} %, gagnants {100*sum(v > 0 for v in x)/len(x):.0f} %, pire {min(x):+.0f} %, meilleur {max(x):+.0f} %"
+for groupe, membres in (("tout", set(D)), ("cryptos sans memecoins", set(D) - MEMES), ("memecoins", MEMES & set(D))):
+    for horizon in (7, 30):
+        sig, tous, btc = [], [], []
+        for k in membres - {"bitcoin"}:
+            s = D[k]
+            actif = lambda t: regle(var(s, t, 1), var(s, t, 7), var(s, t, 30), var(D["bitcoin"], t, 30))
+            for t in range(31, n - horizon):
+                g = var(s, t + horizon, horizon) - FRAIS
+                tous.append(g)
+                if actif(t) and not actif(t - 1):
+                    sig.append(g)
+                    btc.append(var(D["bitcoin"], t + horizon, horizon) - FRAIS)
+        print(f"--- {groupe}, revente après {horizon} jours, frais inclus")
+        print(f"signaux ({len(sig)}) :", f(sig))
+        print(f"achat au hasard ({len(tous)}) :", f(tous))
+        print("Bitcoin aux mêmes dates :", f(btc))
