@@ -6,6 +6,7 @@ Aucune clé, aucun ordre d'achat : lecture de l'API publique CoinGecko.
 Un signal n'est pas une prévision : voir veille/README.md pour le test sur un an.
 """
 import json
+import random
 import re
 import sys
 import time
@@ -16,6 +17,8 @@ API = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=mark
       "&sparkline=true&price_change_percentage=24h,7d,30d"
 
 
+HISTORIQUE = "https://api.coingecko.com/api/v3/coins/{}/market_chart?vs_currency=usd&days=95&interval=daily"
+ZONE = 84  # jours : une zone d'au moins 12 semaines
 COPIES = re.compile(r"wrapped|staked|bridged|restaked|\bBTC\b", re.I)  # jetons qui copient une autre crypto
 
 
@@ -70,6 +73,42 @@ def etait_actif(c, heures, btc30):
                  100 * (avant / debut30 - 1), btc30)
 
 
+def cassure(s):
+    """Sortie de zone à la Peter Brandt (version simplifiée de ses règles publiques).
+
+    s : clôtures quotidiennes. La dernière dépasse-t-elle le plafond des ZONE jours d'avant, déjà touché plusieurs fois ?
+    """
+    zone = s[-ZONE - 1:-1]
+    if len(zone) < ZONE:
+        return None
+    haut, bas = max(zone), min(zone)
+    if s[-1] <= haut or not .1 <= haut / bas - 1 <= .8 or sum(x >= haut * .97 for x in zone[:-5]) < 2:
+        return None
+    return {"plafond": haut, "fond": bas, "veille": s[-2]}
+
+
+def cassures(marche):
+    """Ajoute `cassure` aux cryptos sorties de leur zone à la clôture de cette nuit (0 h UTC). Rend (vérifiées, pas vérifiées)."""
+    # au-dessus du plafond, le prix est forcément plus haut qu'il y a 7 et 30 jours : inutile de demander les autres
+    voulues = [c for c in marche if (c["achetable"] or c["coin"] == "bitcoin") and not c["meme"] and c["w"] > -2 and c["m"] > -2]
+    random.shuffle(voulues)  # le temps est compté : une crypto oubliée cette fois sera vérifiée à un autre passage du jour
+    debut, minuit, refus = time.time(), int(time.time()) // 86400 * 86400000, []
+    for c in voulues:
+        if time.time() - debut > 60:
+            refus.append(c["nom"])
+            continue
+        time.sleep(3)
+        try:
+            p = get(HISTORIQUE.format(c["coin"]), 2)["prices"]
+        except (urllib.error.URLError, TimeoutError):
+            refus.append(c["nom"])
+            continue
+        p = [(t, x) for t, x in p if t % 86400000 == 0]
+        if p and p[-1][0] == minuit and (g := cassure([x for _, x in p])):  # la clôture arrive environ 35 minutes après minuit
+            c["cassure"] = g
+    return [c["nom"] for c in voulues if c["nom"] not in refus], refus
+
+
 def main():
     heures = int(sys.argv[1]) if len(sys.argv) > 1 else 4
     top = get(API + "&per_page=250&page=1")
@@ -99,6 +138,10 @@ def main():
                "solidite_sur_80": note}
         (actifs if etait_actif(c, heures, btc_var[2]) else nouveaux).append(sig)
     if len(sys.argv) > 2:
+        marche.append({"coin": "bitcoin", "nom": "Bitcoin", "symbole": "BTC", "meme": False, "usd": btc["current_price"], "achetable": False,
+                       **{k: round(x, 2) for k, x in zip("hwm", btc_var)}})  # réservé au trader Brandt
+        verifiees, refus = cassures(marche)
+        print("Zones vérifiées :", ", ".join(verifiees) or "aucune", "| pas vérifiées :", ", ".join(refus) or "aucune", file=sys.stderr)
         with open(sys.argv[2], "w", encoding="utf-8") as f:
             json.dump({"quand": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "btc_24h": btc_var[0], "btc_30j": btc_var[2], "cryptos": marche}, f, ensure_ascii=False)
     cle = lambda s: -s["solidite_sur_80"]

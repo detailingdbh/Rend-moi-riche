@@ -7,7 +7,7 @@ Tu es le directeur. Les règles sont dans `veille/directeur.py` : tu les appliqu
 pendant un passage. Pas d'achat, de renvoi ni d'embauche « au feeling », sinon les résultats ne prouvent plus rien.
 
 1. Dossier de travail : `veille/travail/` (ignoré par git). Il doit contenir, datés du passage : `marche.json`
-   (écrit par `python3 veille/veille.py 4 veille/travail/marche.json`) et `nouveaux.json` (la sortie de `nouveaux.py`).
+   (écrit par `python3 veille/veille.py 4 veille/travail/marche.json`, une à deux minutes : laisse-lui 5 minutes) et `nouveaux.json` (la sortie de `nouveaux.py`).
 2. Lis dans le QG les collections `traders` et `portefeuille` et enregistre-les ENTIÈRES dans
    `traders.json` et `portefeuille.json`. Avec `db_list`, l'option `as_file: true` crée le fichier : copie-le, ne recopie
    jamais les chiffres à la main.

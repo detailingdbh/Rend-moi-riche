@@ -8,6 +8,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 import directeur as d
+from veille import ZONE, cassure
 
 T0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
 MEMES = {"dogecoin", "shiba-inu", "pepe", "bonk", "dogwifcoin", "pudgy-penguins", "official-trump", "floki"}
@@ -44,6 +45,24 @@ def verifier():
     assert [p["coin"] for p in eq["bashaut"]["positions"]] == ["bas"]
     d.passer(eq, pf, [{**bas, "pos": .95}], {**prix, "bas": 1.2}, -5, j(3.2))
     assert not eq["bashaut"]["positions"] and proche(eq["bashaut"]["g20"][-1], 100 * (1.2 * .994**2 - 1))
+    # Brandt : zone de 84 jours entre 0,8 et 1, sortie à 1,04 ; limite 0,95 (veille), objectif 1,2
+    zone = [.8, 1.0, .9, .99] * (ZONE // 4 - 1) + [.8, .9, .9, .95]
+    g = cassure(zone + [1.04])
+    assert g == {"plafond": 1.0, "fond": .8, "veille": .95} and not cassure(zone + [.99]) and not cassure(zone[1:] + [1.04])
+    assert not cassure([.8] * (ZONE - 1) + [1.0, 1.04]) and not cassure([1.0, 1.01] * (ZONE // 2) + [1.04])  # plafond touché une seule fois ; zone plate
+    for prix_zone, attendu in (([1.03, .94], "le prix est repassé sous sa limite"), ([1.1, 1.21], "objectif atteint"),
+                               ([1.1, 1.16, 1.18, 1.17, 1.09], "le prix est repassé sous sa limite")):
+        e2, p2 = d.creer(100, T0, ["brandt"])
+        z = {**c("z", w=3), "usd": 1.04, "cassure": g}
+        assert not d.trader_passe("brandt", e2["brandt"], [{**z, "usd": .99}], {"z": .495}, 100, 0, T0)  # retombé sous le plafond
+        d.passer(e2, p2, [z], {"bitcoin": 100, "z": .52}, 0, T0)  # prix en € = moitié du prix en $
+        q = e2["brandt"]["positions"][0]
+        assert proche(q["prix_stop"], .475) and proche(q["prix_objectif"], .6)
+        assert not d.passer(e2, p2, [], {"bitcoin": 100, "z": .45}, 0, T0 + timedelta(hours=4))[0]  # jugé une fois par jour
+        for k, x in enumerate(prix_zone, 1):
+            ops, _ = d.passer(e2, p2, [], {"bitcoin": 100, "z": x / 2}, 0, j(k))
+            assert bool(ops) == (k == len(prix_zone)), (prix_zone, k, ops)
+        assert ops[0]["raison"] == attendu
     # Bitcoin chute : aucun achat
     assert not d.passer(eq, pf, [c("y")], {**prix, "y": 1}, -5, j(3.3), acheter=False)[0]
     # nouveau memecoin devenu invendable : perte totale, jamais négative
@@ -79,7 +98,7 @@ def rejouer(chemin):
     D = {k: v[-n:] for k, v in D.items()}
     B, var = D["bitcoin"], lambda s, t, k: 100 * (s[t] / s[t - k] - 1)
     sem = lambda s, t: (lambda f: {"pos": (f[-1] - min(f)) / ((max(f) - min(f)) or 1), "ampl": 100 * (max(f) / min(f) - 1)})(s[t - 7:t + 1])
-    MK = [[c(k, var(s, t, 1), var(s, t, 7), var(s, t, 30), meme=k in MEMES, jour=str(t), **sem(s, t)) for k, s in D.items() if k != "bitcoin"] if t > 30 else [] for t in range(n)]
+    MK = [[c(k, var(s, t, 1), var(s, t, 7), var(s, t, 30), meme=k in MEMES, jour=str(t), usd=s[t], achetable=k != "bitcoin", cassure=None if k in MEMES else cassure(s[:t + 1]), **sem(s, t)) for k, s in D.items()] if t > 30 else [] for t in range(n)]
 
     def partie(a, b, equipe=(), juger=True):
         eq, pf = d.creer(B[a], T0 + timedelta(days=a), equipe)

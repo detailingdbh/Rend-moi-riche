@@ -59,12 +59,12 @@ Une année rejouée (`python3 veille/test_directeur.py cache.json`), frais compr
 
 | Équipe | 100 € deviennent |
 |---|---|
-| Tendance et Prudent dès le départ (l'équipe choisie) | 117 € |
-| Personne au départ, embauches au mérite | 111 € |
+| Tendance et Prudent dès le départ (l'équipe choisie) | 126 € |
+| Personne au départ, embauches au mérite | 115 € |
 | Mauvaise équipe, avec renvois | 90 € |
 | Mauvaise équipe, sans renvoi | 87 € |
 
-**À lire avec prudence :** l'équipe choisie l'a été en connaissant ces prix, son 117 € est donc trop flatteur. Le 111 € l'est moins,
+**À lire avec prudence :** l'équipe choisie l'a été en connaissant ces prix, son 126 € est donc trop flatteur. Le 115 € l'est moins,
 mais les règles et les seuils ont été réglés sur la même année, avec 29 cryptos qui ont survécu. Virer aide peu : une première
 version qui virait dès que la moyenne passait sous zéro faisait tomber une bonne équipe de 123 € à 92 €. « Nouveaux » n'a jamais été testé.
 
@@ -73,4 +73,13 @@ les memecoins (35 € avec les deux). Il gagne une fois sur deux, mais ses perte
 baisser. Cinq variantes testées (attendre le rebond, bas du mois, vendre après 10 ou 15 % de baisse depuis le sommet) : aucune ne
 fait mieux que Tendance. Il reste à l'essai.
 
-Il faut environ trois mois à un trader pour finir 20 opérations.
+**« Copier Peter Brandt » (trader Brandt) :** une version simplifiée de ses règles publiques, lues dans des résumés et non dans ses livres.
+Zone d'au moins 12 semaines dont le plafond a été touché plusieurs fois ; achat quand la clôture du jour le dépasse ; vente si le prix repasse sous
+la clôture de la veille ; objectif égal à la hauteur de la zone ; près de l'objectif, la limite remonte sous les 3 dernières clôtures.
+Seulement à la hausse, sans levier. Sur l'année : 38 opérations, +6,5 % en moyenne (Bitcoin −0,3 % aux mêmes dates), 45 % gagnantes, 100 € deviennent 125 €,
+et mieux que Bitcoin et Hasard sur les deux moitiés. La médiane est négative (−3 %) : beaucoup de petites pertes, quelques gros gains.
+**Prudence :** 8 réglages ont été essayés sur les cryptos (de +0,4 % à +6,8 %, tous mieux que Bitcoin) et c'est le meilleur qui est gardé. Avec des zones de
+8 à 10 semaines, le gain disparaît sans les 3 meilleures opérations. Sur les memecoins, les résultats partent dans tous les sens (−12 % à +5 %) : il n'en achète pas.
+Il lui faut environ 5 mois pour finir 20 opérations.
+
+Il faut environ trois mois à un trader comme Tendance pour finir 20 opérations.
