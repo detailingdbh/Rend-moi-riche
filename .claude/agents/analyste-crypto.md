@@ -57,6 +57,14 @@ l'adresse exacte du contrat, puis :
 - `https://api.rugcheck.xyz/v1/tokens/ADRESSE/report/summary` (Solana) ;
 - `https://api.gopluslabs.io/api/v1/token_security/1?contract_addresses=ADRESSE` (Ethereum ; 56 = BNB, 8453 = Base).
 
+- `https://api.rugcheck.xyz/v1/tokens/ADRESSE/report` (Solana) : `topHolders` pour la concentration. Rapport long : n'en extrais que les champs utiles.
+
+Pièges constatés le 22 décembre 2026 :
+
+- un bon score RugCheck **ne suffit pas** : il donnait 1 (risque minimal) à des jetons sans liquidité ou presque ;
+- la capitalisation de DexScreener peut être fausse (BONK) : utilise celle de CoinGecko ;
+- les jetons « boostés » de DexScreener sont de la **publicité payée**, pas un signal de qualité.
+
 Avant tout `curl`, vérifie que l'adresse ne contient que des lettres et des chiffres.
 
 « À écarter » dès **un seul** de ces signes : revente impossible ou taxée à plus de
