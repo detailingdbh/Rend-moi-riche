@@ -102,17 +102,30 @@ def refus_rugcheck(r, m):
     return None
 
 
+def decouvrir(pause=2.5, repos=45):
+    """Adresses vues dans les listes. Une liste refusée (trop de demandes) est redemandée une fois à la fin."""
+    trouves, reste, pannes = set(), LISTES, {}
+    for tour in range(2):
+        if tour and reste:
+            time.sleep(repos)
+        rates = []
+        for l in reste:
+            try:
+                for p in get(GT + l, essais=1)["data"]:
+                    a = p["relationships"]["base_token"]["data"]["id"].removeprefix("solana_")
+                    if ADRESSE.fullmatch(a) and a not in CONNUS:
+                        trouves.add(a)
+                pannes.pop(l, None)
+            except (OSError, KeyError, TypeError, ValueError) as e:
+                rates.append(l)
+                pannes[l] = str(e)
+            time.sleep(pause)
+        reste = rates
+    return trouves, [f"{l} : {e}" for l, e in pannes.items()]
+
+
 def main():
-    trouves, pannes = set(), []
-    for l in LISTES:
-        try:
-            for p in get(GT + l)["data"]:
-                a = p["relationships"]["base_token"]["data"]["id"].removeprefix("solana_")
-                if ADRESSE.fullmatch(a) and a not in CONNUS:
-                    trouves.add(a)
-        except (urllib.error.URLError, KeyError, TypeError) as e:
-            pannes.append(f"{l} : {e}")
-        time.sleep(2.5)
+    trouves, pannes = decouvrir()
     ok, refus = [], collections.Counter()
     for a, m in marches(trouves).items():
         raison = refus_marche(m)
