@@ -81,6 +81,7 @@ et mieux que Bitcoin et Hasard sur les deux moitiés. La médiane est négative 
 **Prudence :** 8 réglages ont été essayés sur les cryptos (de +0,4 % à +6,8 %, tous mieux que Bitcoin) et c'est le meilleur qui est gardé. Avec des zones de
 8 à 10 semaines, le gain disparaît sans les 3 meilleures opérations. Sur les memecoins, les résultats partent dans tous les sens (−12 % à +5 %) : il n'en achète pas.
 Il lui faut environ 5 mois pour finir 20 opérations.
+Embauché le 22/12/2026 par décision du propriétaire, sans attendre la fin de l'essai. Les règles de renvoi s'appliquent à lui comme aux autres.
 
 **« Copier Murad » (trader Murad, memecoins) :** Murad Mahmudov est le seul trader de memecoins connu dont les règles sont publiques : jeton de
 5 à 200 M$, plus de 6 mois, déjà tombé de 70 %, pas de politique ni de célébrité, et on garde. Mesure du 22/12/2026 : les 138 memecoins de cette taille
