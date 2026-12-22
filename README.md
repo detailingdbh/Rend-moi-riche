@@ -81,6 +81,8 @@ perdent de l'argent.
 
 👉 **Comparatif détaillé des bots crypto : [CRYPTO-BOTS.md](CRYPTO-BOTS.md)**
 
+👉 **Agent d'analyse crypto et memecoins : [analyste-crypto](.claude/agents/analyste-crypto.md)**. Dans Claude Code, demande : « Utilise l'agent analyste-crypto pour faire le point sur le marché ».
+
 | Dépôt | ⭐ | À quoi ça sert |
 |---|---|---|
 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | 56 k | Bot de trading crypto open source, avec mode simulation (*dry-run*) et backtests. |
