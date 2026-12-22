@@ -83,6 +83,19 @@ Scripts : `veille/ecole/` (à lancer dans un dossier vide, avec numpy et numba :
 Elle perd surtout moins dans les mauvaises années. Les règles de l'école ont été choisies en voyant toutes ces années : le prochain vrai examen, c'est le direct.
 Prix quotidiens d'une seule plateforme, frais de 1,2 % aller-retour. « Murad », « Nouveaux » et les tout petits memecoins n'ont pas d'anciens prix : non notés.
 
+### Le bas, le haut et le graphique
+
+Scripts : `completer.py`, puis `signes.py`, `bas_haut.py` et `creux.py`. Cryptos : les 40 plus échangées à l'époque. Memecoins : 25 noms connus, sur Binance.
+- **173 340 règles « acheter un creux, revendre plus haut » sur les cryptos** (762 millions d'opérations) : 53 % gagnent sur 2018-2022, 6 % sur 2023-2026. Memecoins, 33 840 règles
+  (115 millions) : 67 % puis 26 %. Les 100 meilleures de l'apprentissage perdent toutes à l'examen pour les cryptos, 89 sur 100 pour les memecoins.
+- **En portefeuille** (100 €, 10 lignes, médiane de 60 tirages par an) : acheter au bas de 7 jours et revendre au haut de 7 jours donne −65 % par an sur les cryptos (2018-2026) et −41 % sur les
+  memecoins (2022-2026). Sans jamais couper les pertes : 70 % de ventes gagnantes, mais −51 % et −40 % par an. Acheter au hasard : −38 % et −39 %.
+- **Les mieux classées, choisies en voyant l'examen, donc flatteuses :** attendre un rebond de 15 % avec Bitcoin à +10 % et un volume doublé, +17 % par an, pire année 66 €.
+  Pour les memecoins, aucune ne gagne d'argent sur 2022-2026.
+- **24 signes** (creux, sommets, RSI, Bollinger, double creux, marteau, moyennes, volume, nombre d'échanges) : depuis 2023, aucun ne gagne plus d'une fois sur deux.
+  Panique (−10 % et volume x3) : 14 points de moins que les autres cryptos à 30 jours depuis 2023. Volume ou nombre d'échanges x3 : environ 5 points de moins. Pour les memecoins, pas d'effet clair de la foule.
+- **Pas testé : les réseaux sociaux.** Aucun historique de messages (X, Telegram, TikTok, Reddit) n'est disponible ici. Le nombre d'échanges n'en est qu'une trace indirecte.
+
 **« Acheter au plus bas, vendre au plus haut » (trader Bas-Haut) :** sur la même année, 100 € deviennent 39 € sur les cryptos et 54 € sur
 les memecoins (35 € avec les deux). Il gagne une fois sur deux, mais ses pertes sont plus grosses que ses gains, car un prix bas continue souvent de
 baisser. Cinq variantes testées (attendre le rebond, bas du mois, vendre après 10 ou 15 % de baisse depuis le sommet) : aucune ne
