@@ -119,6 +119,17 @@ Demande du propriétaire (23/12/2026) : embaucher les meilleurs, toujours avec p
 - **En 3 mois :** 1 125 départs, 50 % en gain, 37 % en perte, record 233 €. Toutes cryptos confondues (596, 804 000 départs), en vendant au plus haut : record ×90 (DENT, janvier 2021),
   ×10 une fois sur 206, ×100 et ×2 000 jamais. Passer de 100 € à 200 000 € en 3 mois demande ×2 000.
 
+### 419 memecoins tirés au hasard
+
+Demande du propriétaire (23/12/2026) : « tous les memecoins, pas un seul ». Script : `memecoins.py`. 419 noms tirés au sort parmi les 5 816 connus de CoinGecko, un an de prix (décembre 2025 à décembre 2026).
+
+- **100 € gardés un an deviennent 33 €** (médiane des 248 suivis toute l'année), Bitcoin 54 €. 5 % finissent en gain, 13 % perdent 90 % ou plus, aucun ×10 (meilleur : ×6).
+- **La règle de Meute n'aide pas ici** (jetons échangeant au moins 20 000 $ par jour, 4 % de frais). 30 jours après : les 8 plus forts −22 % en moyenne, tous −12 %, les 8 plus faibles −2 % (médiane −14 %).
+  Avec Bitcoin à +10 % : −28 %, mais sur 56 jours seulement, en deux grandes périodes. Même sens avec un seuil de 100 000 $. À 500 000 $, pas de différence.
+- **Donc la note de Meute (10/20) est flatteuse :** elle vient de 25 memecoins devenus connus. Meute reste dans l'équipe avec de l'argent fictif, pour voir en direct sur les gros memecoins.
+- **Prix corrigés avant le calcul :** 226 jours où la source donne le prix en bitcoins au lieu de dollars (sans correction, les moyennes montaient à +6 000 %) et 23 prix aberrants. Achat possible seulement si le jeton s'échange ce jour-là.
+- **Limites :** une seule année, mauvaise pour tout le marché. Les memecoins retirés de CoinGecko manquent, donc la réalité est sans doute pire. Le dernier prix connu est gardé quand un jeton ne s'échange plus.
+
 ### Internet aide-t-il à prévoir les gains ?
 
 Demande du propriétaire (23/12/2026). Scripts : `presse.py` et `presse_etude.py`. Archive publique GDELT, presse et blogs du monde entier, un jour sur deux de 2018 à 2026 : 178 millions d'articles, dont 320 000 sur la crypto.

@@ -1,4 +1,5 @@
 # Memecoins tires au hasard parmi TOUS ceux connus de CoinGecko (pas seulement les gagnants), 365 jours de prix.
+# Achat possible seulement si le jeton s'echange assez ce jour-la et sur 7 jours. Prix en erreur corriges dans lire().
 # `python3 memecoins.py telecharger 420` (environ une heure, limite de l'API), puis `python3 memecoins.py`. Dossier memes/.
 import json,time,random,urllib.request,os,sys,glob,datetime as D
 import numpy as np
@@ -34,7 +35,20 @@ def lire():
             for t,x in d[k]:
                 q=n-1-(j1-int(t//864e5))
                 if 0<=q<n and x is not None:X[q,i]=x
-    return P[:,:-1],V[:,:-1],P[:,-1],F
+    B=P[:,-1];P=P[:,:-1];rep=ab=0
+    for i in range(len(F)):   # erreur de la source : certains jours, le prix est donne en bitcoins au lieu de dollars ; on le reconvertit
+        with np.errstate(all="ignore"):
+            for t in np.flatnonzero(P[:,i]>0):
+                z=P[max(0,t-15):t+16,i];z=z[z>0];m=z.max()/1000;r=np.median(z[z>=m]);u=P[max(0,t-15):t,i];w=P[t+1:t+16,i]
+                if (u>0).sum()>2 and not (u>=m).any() or (w>0).sum()>2 and not (w>=m).any():continue   # vrai changement de niveau, pas une erreur
+                if P[t,i]<r/1000 and 1/3<P[t,i]*B[t]/r<3:P[t,i]*=B[t];rep+=1
+        for t in np.flatnonzero(P[:,i]>0):   # prix aberrant : 10 fois plus haut ou plus bas que la semaine d'avant ET celle d'apres
+            u=P[max(0,t-7):t,i];w=P[t+1:t+8,i];u=u[u>0];w=w[w>0]
+            if len(u)>2 and len(w)>2:
+                x,y=P[t,i]/np.median(u),P[t,i]/np.median(w)
+                if min(x,y)>10 or max(x,y)<.1:P[t,i]=np.nan;ab+=1
+    print(rep,"prix reconvertis de bitcoins en dollars,",ab,"prix aberrants enleves, sur",int((P>0).sum()))
+    return P,V[:,:-1],B,F
 def etude():
     P,V,B,F=lire();n,N=P.shape;deb=np.array([np.argmax(~np.isnan(P[:,i])) if (~np.isnan(P[:,i])).any() else n for i in range(N)])
     for i in range(N):   # prix manquant : le jeton ne s'echange plus, on garde le dernier prix connu
@@ -47,7 +61,7 @@ def etude():
         for h in(7,30):
             R={"tous":[],"les 8 plus forts (Meute)":[],"les 8 plus faibles":[],"8 plus forts, Bitcoin >= +10 %":[]}
             for t in range(30,n-h):
-                u=np.flatnonzero((v7[t]>=mini)&(t-deb>=30)&~np.isnan(P[t])&~np.isnan(P[t-21]))
+                u=np.flatnonzero((np.minimum(v7[t],V[t])>=mini)&(t-deb>=30)&~np.isnan(P[t])&~np.isnan(P[t-21]))
                 if len(u)<16:continue
                 m=P[t,u]/P[t-21,u]-1;x=100*(P[t+h,u]/P[t,u]*.96-1);x=np.nan_to_num(x,nan=-100.);o=np.argsort(-m);f=o[:8][m[o[:8]]>0]
                 R["tous"]+=[x.mean()];R["les 8 plus faibles"]+=[x[o[-8:]].mean()]
