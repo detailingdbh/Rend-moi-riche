@@ -15,4 +15,4 @@ if __name__=="__main__":
     for i in D[2018][0]:
         if not sum(o[i][0] for y in D for o in D[y]):print(i,"pas de donnees");continue
         m=[float(np.median([o[i][1] for o in D[y]])) for y in sorted(D)];g=np.mean([o[i][1]>100 for y in D for o in D[y]])
-        print(f"{i:10s} {20*g:4.0f}/20  "+" ".join(f"{x:4.0f}" for x in m),f"| depuis 2023 : {100*np.prod(np.array(m[5:])/100):.0f}")
+        print(f"{i:10s} {20*g:4.0f}/20 {np.mean([o[i][0] for y in D for o in D[y]]):4.0f} ventes/an  "+" ".join(f"{x:4.0f}" for x in m),f"| depuis 2023 : {100*np.prod(np.array(m[5:])/100):.0f}")

@@ -85,6 +85,12 @@ def refus_rugcheck(r, m):
     parts = [h["pct"] for h in tops if not {(connus.get(h.get(k)) or {}).get("type") for k in ("owner", "address")} & neutres]
     m["top10_pct"], m["plus_gros_pct"] = round(sum(parts[:10]), 1), round(max(parts, default=0), 1)
     m["detenteurs"] = r.get("totalHolders") or 0
+    offre = float((r.get("token") or {}).get("supply") or 0)
+    m["relies_pct"] = round(max((100 * (x.get("currentHolding") or 0) / offre for x in r.get("insiderNetworks") or []), default=0), 1) if offre else None
+    if m["relies_pct"] is None:
+        return "nombre de jetons inconnu"
+    if m["relies_pct"] > TOP10_MAX:  # la leçon de Bubblemaps : 50 portefeuilles reliés entre eux, c'est peut-être une seule personne
+        return "des portefeuilles reliés entre eux détiennent plus de 30 %"
     if m["plus_gros_pct"] > PLUS_GROS_MAX:
         return "un portefeuille détient plus de 10 %"
     if m["top10_pct"] > TOP10_MAX:

@@ -26,6 +26,8 @@ pas les prix.
 
 **1. Marché.** `get-global-market`, puis Bitcoin sur 7 et 30 jours. Si Bitcoin
 perd plus de 10 % sur 30 jours, dis-le en premier : presque tout baisse avec lui.
+Leçon de Benjamin Cowen : dis aussi si Bitcoin est au-dessus ou en dessous de sa « bande » (moyennes de 20 et 21 semaines),
+avec `bande_cowen` de `python3 veille/veille.py 4 veille/travail/marche.json`. Ce n'est pas une prévision : depuis 2023, la suivre a rapporté moins que garder Bitcoin.
 
 **2. Sélection.** `get-coin-markets` (topN 20), `get-trending`, et les memecoins
 principaux (dogecoin, shiba-inu, pepe, bonk…). Retire les stablecoins et les
@@ -64,6 +66,9 @@ Pièges constatés le 22 décembre 2026 :
 - un bon score RugCheck **ne suffit pas** : il donnait 1 (risque minimal) à des jetons sans liquidité ou presque ;
 - la capitalisation de DexScreener peut être fausse (BONK) : utilise celle de CoinGecko ;
 - les jetons « boostés » de DexScreener sont de la **publicité payée**, pas un signal de qualité.
+
+Leçon de Bubblemaps : plusieurs portefeuilles reliés peuvent cacher une seule personne. Dans le rapport complet de RugCheck, regarde
+`insiderNetworks` : `currentHolding` divisé par `token.supply`. Au-dessus de 30 %, « à écarter ». Un total de plus de 100 % est une donnée douteuse : dis-le.
 
 Avant tout `curl`, vérifie que l'adresse ne contient que des lettres et des chiffres.
 

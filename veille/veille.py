@@ -13,6 +13,8 @@ import time
 import urllib.error
 import urllib.request
 
+from profs import lecons
+
 API = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc" \
       "&sparkline=true"
 VAR = "&price_change_percentage=24h,7d,30d"
@@ -132,10 +134,9 @@ def main():
         stable = bool(s) and max(s) / min(s) < 1.02  # stablecoins et assimilés
         if c["id"] == "bitcoin" or stable or not c["current_price"]:
             continue
-        vus, s7 = vus + 1, s + [c["current_price"]]
+        vus += 1
         marche.append({"coin": c["id"], "nom": c["name"], "symbole": c["symbol"].upper(), "meme": c["id"] in memes, "usd": c["current_price"],
                        "h": round(h, 2), "w": round(w, 2), "m": round(m, 2),
-                       **({"pos": round((c["current_price"] - min(s7)) / (max(s7) - min(s7)), 3), "ampl": round(100 * (max(s7) / min(s7) - 1), 1)} if s else {}),
                        **({"murad": True} if c["id"] in memes and murad(c) else {}),
                        "achetable": (c["total_volume"] or 0) >= 5e7 and not COPIES.search(c["name"])})
         note = solidite(c, btc_var[2])
@@ -147,17 +148,24 @@ def main():
                "volume_24h_usd": c["total_volume"], "sous_record_pct": round(c["ath_change_percentage"] or 0, 1),
                "solidite_sur_80": note}
         (actifs if etait_actif(c, heures, btc_var[2]) else nouveaux).append(sig)
+    prof = {}
     if len(sys.argv) > 2:
         marche.append({"coin": "bitcoin", "nom": "Bitcoin", "symbole": "BTC", "meme": False, "usd": btc["current_price"], "achetable": False,
                        **{k: round(x, 2) for k, x in zip("hwm", btc_var)}})  # réservé au trader Brandt
+        try:
+            prof = lecons(marche)
+        except OSError as e:  # sans les profs, leurs élèves n'achètent rien ; les autres traders continuent
+            prof = {"suivies": 0, "raison": str(e)}
+        print("Leçons des profs :", prof, file=sys.stderr)
         verifiees, refus = cassures(marche)
         print("Zones vérifiées :", ", ".join(verifiees) or "aucune", "| pas vérifiées :", ", ".join(refus) or "aucune", file=sys.stderr)
         with open(sys.argv[2], "w", encoding="utf-8") as f:
-            json.dump({"quand": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "btc_24h": btc_var[0], "btc_30j": btc_var[2], "cryptos": marche}, f, ensure_ascii=False)
+            json.dump({"quand": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "btc_24h": btc_var[0], "btc_30j": btc_var[2], "profs": prof, "cryptos": marche}, f, ensure_ascii=False)
     cle = lambda s: -s["solidite_sur_80"]
     print(json.dumps({
         "heure_utc": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "cryptos_scannees": vus,
         "bitcoin": dict(zip(("var_24h", "var_7j", "var_30j"), (round(x, 1) for x in btc_var)), prix_usd=btc["current_price"]),
+        **({"bande_cowen": {k: v if k == "etat" else round(v) for k, v in prof["cowen"].items()}} if "cowen" in prof else {}),
         "bitcoin_chute": btc_var[0] <= -8,
         "nouveaux_signaux": sorted(nouveaux, key=cle), "deja_actifs": sorted(actifs, key=cle),
     }, ensure_ascii=False, indent=1))

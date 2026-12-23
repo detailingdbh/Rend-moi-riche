@@ -37,29 +37,30 @@ def hasard(coin, jour):
 
 
 # `si(c, btc30)` dit quand acheter. c : h, w, m (variations 24 h, 7 j, 30 j), meme, neuf, coin, jour,
-# usd, cassure (voir veille.py), pos (0 = plus bas des 7 jours, 1 = plus haut), ampl (écart entre les deux, en %)
+# usd, cassure (voir veille.py). Un trader qui a un `prof` achète et vend selon ses leçons (voir profs.py).
 TRADERS = {
     "tendance": {"nom": "Tendance", "role": "Achète ce qui monte régulièrement, plus vite que Bitcoin.", "jours": 30, "perte": -20, "meteo": METEO,
                  "si": lambda c, b: not c["meme"] and regle(c["h"], c["w"], c["m"], b)},
     "prudent": {"nom": "Prudent", "role": "Comme Tendance, mais revend au bout de 14 jours.", "jours": 14, "perte": -20, "meteo": METEO,
                 "si": lambda c, b: not c["meme"] and regle(c["h"], c["w"], c["m"], b)},
-    "fusee": {"nom": "Fusée", "role": "Achète les fortes hausses : 30 % ou plus en un mois.", "jours": 30, "perte": -20, "meteo": METEO,
-              "si": lambda c, b: not c["meme"] and c["m"] >= 30 and c["w"] >= 10 and c["h"] < 20},
+    "fusee": {"nom": "Fusée", "role": "Élève de Mark Minervini : achète les plus fortes à leur nouveau sommet, et coupe vite si ça baisse.",
+              "jours": 90, "perte": -20, "meteo": METEO, "prof": "minervini"},
     "rebond": {"nom": "Rebond", "role": "Achète après une grosse baisse, quand le prix repart.", "jours": 14, "perte": -20, "meteo": METEO,
                "si": lambda c, b: not c["meme"] and c["w"] <= -15 and c["h"] > 0},
-    "bashaut": {"nom": "Bas-Haut", "role": "Achète au plus bas de la semaine et vend au plus haut.", "jours": 30, "perte": -20, "meteo": METEO, "sommet": True,
-                "si": lambda c, b: c.get("pos", 1) <= .1 and c["ampl"] >= 10},
+    "bashaut": {"nom": "Bas-Haut", "role": "Élève de Larry Connors : achète un creux dans une crypto en bonne santé, et revend dès que ça remonte.",
+                "jours": 30, "perte": -20, "meteo": METEO, "prof": "connors"},
     "brandt": {"nom": "Brandt", "role": "Copie Peter Brandt : achète quand le prix sort d'une longue zone calme, et coupe vite si ça retombe.",
                "jours": 90, "perte": -20, "figure": True,
                "si": lambda c, b: (g := c.get("cassure")) and g["plafond"] < c["usd"] < 2 * g["plafond"] - g["fond"]},
-    "memecoins": {"nom": "Memecoins", "role": "Suit la tendance des memecoins connus.", "jours": 30, "perte": -20, "meteo": METEO,
-                  "si": lambda c, b: c["meme"] and regle(c["h"], c["w"], c["m"], b)},
+    "memecoins": {"nom": "Memecoins", "role": "Élève des Tortues : achète un memecoin à son plus haut de 20 jours, et le revend à son plus bas de 10 jours.",
+                  "jours": 90, "perte": -20, "meteo": METEO, "prof": "tortues"},
     "murad": {"nom": "Murad", "role": "Copie Murad : achète des memecoins de plus de 6 mois, déjà tombés de 70 %, et les garde sans paniquer.",
               "jours": 90, "perte": -100, "petit": True, "si": lambda c, b: c.get("murad")},
     "nouveaux": {"nom": "Nouveaux", "role": "Achète les nouveaux memecoins Solana qui passent les contrôles.", "jours": 7, "perte": -50, "gain": 100},
     "hasard": {"nom": "Hasard", "role": "Achète au hasard. Un bon trader doit faire mieux que lui.", "jours": 30, "perte": -20, "temoin": True,
                "si": lambda c, b: hasard(c["coin"], c["jour"])},
 }
+VENTES = {"connors": "le prix est remonté", "minervini": "la hausse est finie", "tortues": "au plus bas de 10 jours"}
 moy = lambda x: sum(x) / len(x) if x else 0.0
 
 
@@ -128,7 +129,8 @@ def figure(p, x, t):
 def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
     """Ventes puis achats d'un trader. `prix` : {coin: €}. Un prix manquant bloque la vente, jamais inventé."""
     r, f, ops, garde = TRADERS[i], frais(i), [], []
-    pos = {c["coin"]: c.get("pos") for c in marche}
+    signaux = {c["coin"]: c.get("profs", {}).get(r.get("prof"), {}) for c in marche}
+    veut = lambda c: signaux[c["coin"]].get("achat") if r.get("prof") else r["si"](c, b30)
     for p in tr["positions"]:
         x = prix.get(p["coin"])
         if x is None:
@@ -139,7 +141,8 @@ def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
         p["prix_haut"] = max(x, p.get("prix_haut", p["prix_achat"]))
         raison = (f"perte de {-r['perte']} % ou plus" if p["gain"] <= r["perte"] else
                   s if r.get("figure") and (s := figure(p, x, t)) else
-                  "au plus haut de la semaine" if r.get("sommet") and (pos.get(p["coin"]) or 0) >= .9 else
+                  "le prix est repassé sous sa limite" if r.get("prof") and x <= p.get("prix_stop", 0) else
+                  VENTES[r["prof"]] if r.get("prof") and signaux.get(p["coin"], {}).get("vente") else
                   "le prix a doublé" if r.get("gain") and p["gain"] >= r["gain"] else
                   f"{r['jours']} jours écoulés" if age_h(p["quand"], t) >= 24 * r["jours"] else None)
         if raison:
@@ -149,7 +152,7 @@ def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
     tr["positions"] = garde
     tr["achats"] = [a for a in tr["achats"] if age_h(a["quand"], t) < 7 * 24]  # pas deux fois la même en 7 jours
     libres = ACHATS_JOUR - sum(age_h(a["quand"], t) < 23.5 for a in tr["achats"])
-    voulus = [c for c in marche if acheter and b30 >= r.get("meteo", -100) and (c.get("achetable", True) or r.get("figure") or r.get("petit")) and prix.get(c["coin"]) and (c.get("neuf") if i == "nouveaux" else not c.get("neuf") and r["si"](c, b30))]
+    voulus = [c for c in marche if acheter and b30 >= r.get("meteo", -100) and (c.get("achetable", True) or r.get("figure") or r.get("petit") or r.get("prof")) and prix.get(c["coin"]) and (c.get("neuf") if i == "nouveaux" else not c.get("neuf") and veut(c))]
     for c in sorted(voulus, key=lambda c: hashlib.sha256((c["coin"] + c["jour"]).encode()).digest()):
         mise = tr["depart"] / LIGNES
         if libres <= 0 or tr["especes"] < mise - 1e-9:
@@ -166,6 +169,8 @@ def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
             g, k = c["cassure"], x / c["usd"]
             p |= {"vu": iso(t)[:10], "prix_stop": k * min(g["veille"], g["plafond"] * .99), "prix_objectif": k * (2 * g["plafond"] - g["fond"]),
                   "prix_3j": [k * g["veille"], x]}
+        if "stop" in signaux.get(c["coin"], {}):
+            p["prix_stop"] = x / c["usd"] * signaux[c["coin"]]["stop"]
         tr["positions"].append(p)
         ops.append({"sens": "achat", "trader": i, "montant": mise, "raison": TRADERS[i]["role"], "nom": c["nom"],
                     "symbole": c["symbole"], "coin": c["coin"], "prix": x})

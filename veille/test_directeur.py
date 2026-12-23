@@ -1,13 +1,12 @@
-"""Vérifie le directeur. Avec un cache de prix, rejoue aussi une année avec 100 € fictifs.
+"""Vérifie le directeur, les leçons des profs et le contrôle des nouveaux memecoins.
 
-Usage : python3 veille/test_directeur.py [cache.json]   (cache créé par backtest.py)
+Usage : python3 veille/test_directeur.py   (les années rejouées sont dans veille/ecole/)
 """
-import json
-import statistics as st
-import sys
 from datetime import datetime, timedelta, timezone
 
 import directeur as d
+import profs
+from nouveaux import refus_rugcheck
 from veille import ZONE, cassure, murad
 
 T0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
@@ -40,12 +39,19 @@ def verifier():
     assert [(o["sens"], o["coin"], o["raison"]) for o in ops] == [("vente", tenus[0], "perte de 20 % ou plus")] * 2 and ops[0]["lecon"] == "Il n'est presque jamais monté, Bitcoin n'a presque pas bougé."
     assert proche(ops[0]["montant"], MISE * .994**2 * .8) and proche(pf["valeur"], total())
     assert {o["trader"] for o in d.passer(eq, pf, [c("z")], {**prix, "z": 1}, 12, j(3))[0]} == {"tendance", "prudent"}
-    # Bas-Haut : achète au plus bas de la semaine, vend au plus haut
-    bas = {**c("bas", w=-8), "pos": .05, "ampl": 20}
-    d.passer(eq, pf, [bas], {**prix, "bas": 1}, 12, j(3.1))
-    assert [p["coin"] for p in eq["bashaut"]["positions"]] == ["bas"]
-    d.passer(eq, pf, [{**bas, "pos": .95}], {**prix, "bas": 1.2}, -5, j(3.2))
+    # un élève suit son prof : achat au signal, limite de perte notée à l'achat, vente au signal ; sans leçon il ne fait rien
+    sig = lambda n, **k: {**c(n), "usd": 2.0, "achetable": False, "profs": {"connors": k}}
+    d.passer(eq, pf, [sig("bas", achat=True, vente=False), sig("non", achat=False, vente=False), c("rien")], {**prix, "bas": 1, "non": 1, "rien": 1}, 12, j(3.1))
+    assert [p["coin"] for p in eq["bashaut"]["positions"]] == ["bas"] and "prix_stop" not in eq["bashaut"]["positions"][0]
+    d.passer(eq, pf, [], {**prix, "bas": 1.1}, -5, j(3.15))
+    assert eq["bashaut"]["positions"]
+    d.passer(eq, pf, [sig("bas", achat=False, vente=True)], {**prix, "bas": 1.2}, -5, j(3.2))
     assert not eq["bashaut"]["positions"] and proche(eq["bashaut"]["g20"][-1], 100 * (1.2 * .994**2 - 1))
+    e2, p2 = d.creer(100, T0, ["fusee"])
+    m = {**c("m"), "usd": 2.0, "profs": {"minervini": {"achat": True, "vente": False, "stop": 1.84}}}
+    d.passer(e2, p2, [m], {"bitcoin": 100, "m": 1}, 12, T0)
+    assert proche(e2["fusee"]["positions"][0]["prix_stop"], .92) and not d.passer(e2, p2, [], {"bitcoin": 100, "m": .93}, 12, j(1))[0]
+    assert d.passer(e2, p2, [], {"bitcoin": 100, "m": .92}, 12, j(2))[0][0]["raison"] == "le prix est repassé sous sa limite"
     # Brandt : zone de 84 jours entre 0,8 et 1, sortie à 1,04 ; limite 0,95 (veille), objectif 1,2
     zone = [.8, 1.0, .9, .99] * (ZONE // 4 - 1) + [.8, .9, .9, .95]
     g = cassure(zone + [1.04])
@@ -109,40 +115,29 @@ def verifier():
     print("vérifications ok")
 
 
-def rejouer(chemin):
-    D = json.load(open(chemin))
-    n = min(map(len, D.values()))
-    D = {k: v[-n:] for k, v in D.items()}
-    B, var = D["bitcoin"], lambda s, t, k: 100 * (s[t] / s[t - k] - 1)
-    sem = lambda s, t: (lambda f: {"pos": (f[-1] - min(f)) / ((max(f) - min(f)) or 1), "ampl": 100 * (max(f) / min(f) - 1)})(s[t - 7:t + 1])
-    MK = [[c(k, var(s, t, 1), var(s, t, 7), var(s, t, 30), meme=k in MEMES, jour=str(t), usd=s[t], achetable=k != "bitcoin", cassure=None if k in MEMES else cassure(s[:t + 1]), **sem(s, t)) for k, s in D.items()] if t > 30 else [] for t in range(n)]
-
-    def partie(a, b, equipe=(), juger=True):
-        eq, pf = d.creer(B[a], T0 + timedelta(days=a), equipe)
-        G, dec = {i: ([], []) for i in eq}, []
-        for t in range(a, b):
-            avant = {i: x["termines"] for i, x in eq.items()}
-            dec += d.passer(eq, pf, MK[t], {k: s[t] for k, s in D.items()}, var(B, t, 30), T0 + timedelta(days=t), juger, var(B, t, 1) > -8)[1]
-            for i, x in eq.items():
-                if (k := x["termines"] - avant[i]) > 0:
-                    G[i][0].extend(x["g20"][-k:]), G[i][1].extend(x["b20"][-k:])
-        return eq, pf, G, dec
-    demi = (31 + n) // 2
-    for nom, a, b in (("année", 31, n), ("1re moitié", 31, demi), ("2e moitié", demi, n)):
-        eq, pf, G, _ = partie(a, b, juger=False)
-        print(f"--- {nom} ({b - a} jours), 100 € en Bitcoin deviennent {pf['valeur_btc']:.0f} €")
-        for i, (g, k) in G.items():
-            if g:
-                print(f"{eq[i]['nom']:10s} {len(g):3d} opérations, moyenne {d.moy(g):+5.1f} % (Bitcoin {d.moy(k):+5.1f} %), gagnantes {100 * sum(x > 0 for x in g) / len(g):.0f} %, 100 € deviennent {100 * eq[i]['valeur'] / eq[i]['depart']:.0f} €")
-    mauvaise = ("memecoins", "rebond", "fusee")
-    for nom, e, juger in (("équipe choisie", d.EQUIPE, True), ("équipe choisie, sans renvoi", d.EQUIPE, False), ("personne au départ, embauches au mérite", (), True),
-                          ("mauvaise équipe", mauvaise, True), ("mauvaise équipe, sans renvoi", mauvaise, False)):
-        _, pf, _, dec = partie(31, n, e, juger)
-        v = [partie(a, a + 240, e, juger)[1]["valeur"] for a in range(31, n - 240, 12)]
-        print(f"{nom} : {pf['valeur']:.0f} € en {n - 31} jours, {sum(x['sens'] == 'renvoi' for x in dec)} renvois ; {len(v)} départs de 240 jours : médiane {st.median(v):.0f} €, pire {min(v):.0f} €, meilleur {max(v):.0f} €")
+def verifier_profs():
+    monte = [100 * 1.004**i for i in range(400)]
+    # Connors : creux de 2 jours dans une crypto au-dessus de sa moyenne 200 jours
+    assert profs.connors(monte + [monte[-1] * .96, monte[-1] * .92]) == {"achat": True, "vente": False}
+    assert profs.connors(monte) == {"achat": False, "vente": True} and not profs.connors(monte[::-1])["achat"] and not profs.connors(monte[-150:] + [monte[-1] * .9])["achat"]
+    # Minervini : tendance d'un an, force relative, nouveau sommet, limite à 8 %
+    m = profs.minervini(monte, 80)
+    assert m["achat"] and not m["vente"] and abs(m["stop"] / monte[-1] - .92) < 1e-9
+    assert not any(profs.minervini(x, k)["achat"] for x, k in ((monte, 69), (monte, None), (monte[-300:], 99), (monte + [monte[-1] * .99], 99))) and profs.minervini(monte[::-1], 99)["vente"]
+    # Tortues : sommet de 20 jours, limite à deux mouvements moyens, sortie au plus bas de 10 jours
+    plat = [10.0, 11.0] * 20
+    h, b = [x + .5 for x in plat], [x - .5 for x in plat]
+    t = profs.tortues(h + [12.5], b + [10.9], plat + [12.0])
+    assert t["achat"] and not t["vente"] and abs(t["stop"] - (12 - 2 * (19 * 1.5 + 1.6) / 20)) < 1e-9
+    assert profs.tortues(h + [10.2], b + [9.0], plat + [9.5])["vente"] and not profs.tortues(h, b, plat)["achat"]
+    assert profs.cowen(monte)["etat"] == "au-dessus" and profs.cowen(monte[::-1])["etat"] == "en dessous"
+    # Bubblemaps : des portefeuilles reliés entre eux qui tiennent trop
+    ok = {"topHolders": [{"pct": 2.0, "owner": "a"}], "totalHolders": 5000, "token": {"supply": 1000}, "markets": [{"lp": {"quoteUSD": 1e5, "lpLockedPct": 100}}]}
+    assert refus_rugcheck(ok, {}) is None and refus_rugcheck({**ok, "insiderNetworks": [{"currentHolding": 300}]}, {}) is None
+    assert "reliés" in refus_rugcheck({**ok, "insiderNetworks": [{"currentHolding": 10}, {"currentHolding": 310}]}, {}) and refus_rugcheck({**ok, "token": None}, {}) == "nombre de jetons inconnu"
+    print("leçons des profs ok")
 
 
 if __name__ == "__main__":
     verifier()
-    if len(sys.argv) > 1:
-        rejouer(sys.argv[1])
+    verifier_profs()

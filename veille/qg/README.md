@@ -12,8 +12,8 @@ La page lit sa base en direct : dès qu'un agent écrit, le robot bouge. Heures 
 | `traders/<id>` | un trader du directeur : `statut` (`embauche`, `essai`, `vire`), argent, achats en cours, résultats. Écrit par `directeur.py` seulement |
 | `portefeuille/actuel` | `valeur`, `valeur_btc`, `caisse`, `depart`, `debut`, `maj`. Écrit par `directeur.py` seulement |
 | `operations/…`, `courbe/…` | décisions du directeur, et valeur à chaque passage. Écrits par `directeur.py` seulement |
-| `ecole/bulletin` | leçons et notes des traders, d'après `veille/ecole/`. Mis à jour seulement après une nouvelle session d'école |
-| `marche/actuel` | `quand`, `btc_prix`, `btc_24h`, `btc_30j`, `scannees` |
+| `ecole/bulletin` | leçons, profs et notes des traders, d'après `veille/ecole/`. Mis à jour seulement après une nouvelle session d'école |
+| `marche/actuel` | `quand`, `btc_prix`, `btc_24h`, `btc_30j`, `scannees`, et `cowen` (`au-dessus`, `en dessous` ou `dedans` : champ `etat` de `bande_cowen` affiché par `veille.py`, absent s'il manque) |
 
 Identifiants : `analyste-crypto`, `veilleur-crypto`, `veilleur-memecoins`, `alerteur-crypto`, `noteur-crypto`, `directeur-crypto`.
 Modifier un document existant demande sa version (`ifVersion`) : le lire juste avant.

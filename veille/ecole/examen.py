@@ -3,6 +3,7 @@ import sys,numpy as np,datetime as DT,re
 sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[1]))
 import directeur as d
 from veille import cassure,ZONE
+import profs as P,os
 z=np.load("prix.npz");C,Q,noms,j0=z["C"],z["Q"],list(z["noms"]),int(z["j0"]);T,N=C.shape
 base=[n.split("#")[0] for n in noms]
 FIAT={"USDC","TUSD","BUSD","PAX","USDS","USDSB","USDP","DAI","FDUSD","UST","USTC","SUSD","EUR","GBP","AUD","TRY","BRL","AEUR","EURI","XUSD","USD1","USDE","BFUSD","USDQ","USDR","RLUSD","U","PAXG","XAUT","WBTC","WBETH","BETH","BNSOL","BTCB","BTCST","WSTETH"}
@@ -14,17 +15,24 @@ cum=np.cumsum(np.vstack([np.zeros(N),Q]),0);vol=lambda t:(cum[t+1]-cum[max(0,t-2
 J=lambda t:DT.datetime(1970,1,1,tzinfo=DT.timezone.utc)+DT.timedelta(days=j0+t)
 idx=lambda a,m=1,j=1:(DT.date(a,m,j)-DT.date(1970,1,1)).days-j0
 CL=[C[:,i].tolist() for i in range(N)];deb=[int(np.argmax(~np.isnan(C[:,i]))) for i in range(N)]
+if os.path.exists("plus.npz"):   # ecrit par completer.py : plus hauts et plus bas, pour les lecons des profs
+    HL=[np.where(np.isnan(x),C,x) for x in(lambda z:(z["H"],z["L"]))(np.load("plus.npz"))]
+def lecons(t,dispo,v):
+    norm=[i for i in dispo if i!=btc and not meme[i] and t-deb[i]>=P.AGE][:P.UNIVERS];memes=[i for i in dispo if meme[i] and t-deb[i]>=P.AGE and v[i]>=P.VOLUME_MEME]
+    S={i:CL[i][max(deb[i],t-P.JOURS):t+1] for i in norm+memes};f={i:x for i in norm if (x:=P.force(S[i])) is not None};o={i:k for k,i in enumerate(sorted(f,key=f.get))}
+    R={i:{"connors":P.connors(S[i]),"minervini":P.minervini(S[i],100*o[i]/(len(o)-1) if i in o and len(o)>4 else None)} for i in norm}
+    return R|{i:{"tortues":P.tortues(HL[0][t-30:t+1,i].tolist(),HL[1][t-30:t+1,i].tolist(),S[i])} for i in memes}
 def marche(t,K=40):
     v=vol(t);v[~ok]=0;v[np.isnan(C[t])]=0;M=[]
     dispo=[i for i in np.argsort(-v) if v[i]>0 and t-deb[i]>=31]
-    pris=[i for i in dispo if i!=btc][:K]
+    pris=[i for i in dispo if i!=btc][:K];pr=lecons(t,dispo,v) if "HL" in globals() else {};pris+=[i for i in pr if i not in pris]
     for i in pris+[btc]:
         s=CL[i];x=s[t];w=s[t-7:t+1]
         if max(w)/min(w)<1.02 and i!=btc:continue
         f=lambda k:100*(x/s[t-k]-1)
         cs=cassure(s[max(deb[i],t-ZONE-1):t+1]) if not meme[i] else None
         M.append({"coin":noms[i],"nom":noms[i],"symbole":noms[i],"meme":bool(meme[i]),"jour":str(t),"usd":x,"h":f(1),"w":f(7),"m":f(30),"achetable":i!=btc,
-                  "cassure":cs,"pos":(x-min(w))/((max(w)-min(w)) or 1),"ampl":100*(max(w)/min(w)-1)})
+                  "cassure":cs,"profs":pr.get(i,{})})
     return M
 def jouer(a,b,emb=(),juger=True,MK=None):
     eq,pf=d.creer(CL[btc][a],J(a),emb);G={i:([],[]) for i in eq};dec=[]

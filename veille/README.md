@@ -85,7 +85,7 @@ Prix quotidiens d'une seule plateforme, frais de 1,2 % aller-retour. « Murad »
 
 ### Le bas, le haut et le graphique
 
-Scripts : `completer.py`, puis `signes.py`, `bas_haut.py` et `creux.py`. Cryptos : les 40 plus échangées à l'époque. Memecoins : 25 noms connus, sur Binance.
+Scripts : `completer.py` (avant `bulletin.py` aussi), puis `signes.py`, `bas_haut.py` et `creux.py`. Cryptos : les 40 plus échangées à l'époque. Memecoins : 25 noms connus, sur Binance.
 - **173 340 règles « acheter un creux, revendre plus haut » sur les cryptos** (762 millions d'opérations) : 53 % gagnent sur 2018-2022, 6 % sur 2023-2026. Memecoins, 33 840 règles
   (115 millions) : 67 % puis 26 %. Les 100 meilleures de l'apprentissage perdent toutes à l'examen pour les cryptos, 89 sur 100 pour les memecoins.
 - **En portefeuille** (100 €, 10 lignes, médiane de 60 tirages par an) : acheter au bas de 7 jours et revendre au haut de 7 jours donne −65 % par an sur les cryptos (2018-2026) et −41 % sur les
@@ -96,10 +96,31 @@ Scripts : `completer.py`, puis `signes.py`, `bas_haut.py` et `creux.py`. Cryptos
   Panique (−10 % et volume x3) : 14 points de moins que les autres cryptos à 30 jours depuis 2023. Volume ou nombre d'échanges x3 : environ 5 points de moins. Pour les memecoins, pas d'effet clair de la foule.
 - **Pas testé : les réseaux sociaux.** Aucun historique de messages (X, Telegram, TikTok, Reddit) n'est disponible ici. Le nombre d'échanges n'en est qu'une trace indirecte.
 
-**« Acheter au plus bas, vendre au plus haut » (trader Bas-Haut) :** sur la même année, 100 € deviennent 39 € sur les cryptos et 54 € sur
+### Les profs
+
+Des méthodes publiques, écrites en une seule version avant le test, sans réglage ensuite (`profs.py`). Le code en direct donne les mêmes signaux que le premier test
+(412 achats sur 412, 260 jours tirés au sort). Les élèves gardent la leçon n° 1 (Bitcoin à +10 % sur 30 jours).
+
+| Prof | Matière | Élève | Note avant → après | 100 € de 2023 à 2026, avant → après |
+|---|---|---|---|---|
+| Mark Minervini ([champion 2021, +334,8 %, argent réel](https://www.businesswire.com/news/home/20220124005241/en/2021-United-States-Investing-Championship-Winners-%E2%80%94-Minervini-Smashes-Record)) | Crypto | Fusée | 8 → 11 | 62 → 117 € |
+| Peter Brandt ([environ 41 % par an, audit cité](https://finnotes.org/people/peter-brandt)) | Crypto | Brandt | 12 | 139 € |
+| Larry Connors ([RSI 2 jours](https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/rsi-2)) | Achat et revente | Bas-Haut | 8 → 12 | 77 → 113 € |
+| Tortues de Richard Dennis ([règles](https://bitsgap.com/academy/strategies/turtle-trading.md)) | Memecoins | Memecoins | 8 → 8 | 65 → 147 € |
+| Benjamin Cowen ([sa bande](https://benzinga.com/z/45048427)) | Analyse crypto | Analyste | | |
+| Bubblemaps ([LIBRA et MELANIA](https://www.theblock.co/post/341238/bubblemaps-links-single-entity-to-libra-and-melania-memecoins)) | Analyse memecoins | Analyste, Veilleur | | |
+
+- **Pas retenus.** Ansem, le plus connu des memecoins : ses achats et ventes publics ont [perdu environ 470 000 $ en 8 mois](https://www.techflowpost.com/en-US/article/19892) (données incomplètes),
+  et une règle inspirée de lui fait 7/20 ici. GCR : très bien classé sur FTX, mais aucune règle publique à copier. Classements de portefeuilles (Kolscan) : les traders s'y inscrivent eux-mêmes.
+- **La bande de Cowen** sert à analyser, pas à acheter : pour choisir quand acheter une petite crypto, la leçon n° 1 fait mieux (40 % d'achats gagnants contre 36 % depuis 2023).
+- **Limites :** beaucoup du progrès vient du filtre Bitcoin, car même des achats au hasard avec ce filtre font 10/20. Les profs apportent surtout de plus petites baisses. Minervini et Connors viennent des actions.
+  L'équipe embauchée n'a pas changé : avec les profs à l'essai, elle fait 92 € depuis 2023 (95 € avant, l'écart est du bruit).
+- `nouveaux.py` écarte aussi un jeton si un réseau de portefeuilles reliés (donnée RugCheck) en détient plus de 30 %.
+
+**« Acheter au plus bas, vendre au plus haut » (première règle de Bas-Haut, remplacée par celle de Connors) :** sur la même année, 100 € deviennent 39 € sur les cryptos et 54 € sur
 les memecoins (35 € avec les deux). Il gagne une fois sur deux, mais ses pertes sont plus grosses que ses gains, car un prix bas continue souvent de
 baisser. Cinq variantes testées (attendre le rebond, bas du mois, vendre après 10 ou 15 % de baisse depuis le sommet) : aucune ne
-fait mieux que Tendance. Il reste à l'essai.
+fait mieux que Tendance.
 
 **« Copier Peter Brandt » (trader Brandt) :** à l'école, il finit en gain dans 59 % des tests et ses pires années restent au-dessus de 85 €, y compris de 2018 à 2025, qu'il n'avait jamais vues.
 C'est une version simplifiée de ses règles publiques, lues dans des résumés et non dans ses livres.
