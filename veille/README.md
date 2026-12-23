@@ -56,11 +56,12 @@ Refaire le test : `python3 veille/backtest.py` (une dizaine de minutes).
 ## Le directeur et ses 100 € fictifs
 
 Il ne suit pas les alertes : il a ses propres traders, chacun avec une règle fixe (voir `TRADERS` dans
-`directeur.py`). Trois places au maximum, un tiers de l'argent chacune. Les traders à l'essai s'entraînent à côté.
+`directeur.py`). Trois places au maximum, un tiers de l'argent chacune, gains remis en jeu. Équipe depuis le 23/12/2026 : Champion (8 cryptos), Meute (8 memecoins), Brandt. Les traders à l'essai s'entraînent à côté.
 « Hasard » achète au hasard : il sert de témoin et ne peut pas être embauché.
 
 - **Embauche :** place libre, 20 opérations terminées à l'essai, moyenne positive, meilleure que Bitcoin aux mêmes dates et que Hasard.
-- **Renvoi :** 25 % de perte, ou 20 opérations nettement moins bonnes que Bitcoin. Il peut revenir à l'essai après 30 jours.
+- **Renvoi :** 50 % de perte, rien d'autre (voir « Le concours d'embauche »). Il peut revenir à l'essai après 30 jours.
+- **Champion et Meute** revoient leur liste une fois par semaine (`revue`) : ils vendent ce qui n'est plus dans les 8 plus fortes, et tout si Bitcoin est sous +10 % sur 30 jours.
 
 ### L'école : 9 années de vrais prix
 
@@ -102,6 +103,21 @@ Scripts : `completer.py` (avant `bulletin.py` aussi), puis `signes.py`, `bas_hau
 - **24 signes** (creux, sommets, RSI, Bollinger, double creux, marteau, moyennes, volume, nombre d'échanges) : depuis 2023, aucun ne gagne plus d'une fois sur deux.
   Panique (−10 % et volume x3) : 14 points de moins que les autres cryptos à 30 jours depuis 2023. Volume ou nombre d'échanges x3 : environ 5 points de moins. Pour les memecoins, pas d'effet clair de la foule.
 - **Pas testé : les réseaux sociaux.** Aucun historique de messages (X, Telegram, TikTok, Reddit) n'est disponible ici. Le nombre d'échanges n'en est qu'une trace indirecte.
+
+### Le concours d'embauche et le défi 100 € → 200 000 €
+
+Demande du propriétaire (23/12/2026) : embaucher les meilleurs, toujours avec plusieurs cryptos et plusieurs memecoins, et viser 200 000 €. Scripts : `concours.py` et `defi.py`.
+
+- **1 800 candidats, 144 000 essais de 9 ans** (garder les 1 à 8 plus fortes sur 7 à 90 jours) : **un seul essai dépasse 200 000 €** (217 198 €, 2 lignes, sans suite : la médiane de sa règle est 1 484 €).
+- **Le record des révisions ne vaut rien.** Au premier tour (292 candidats), le meilleur de 2018-2022 fait 5 811 € avec un memecoin à la fois, puis 27 € à l'examen. Embaucher chaque année
+  le recordman : 100 → 80 € de 2020 à 2026. Embaucher le plus régulier (moyenne avec ses réglages voisins) : 100 → 846 €, Bitcoin 828 €.
+- **Champion** est ce choix régulier, fait sur 2018-2022 seulement : 8 cryptos les plus fortes sur 21 jours, une revue par semaine, Bitcoin à +10 %. Examen 2023-2026 : 151 €. **Meute** applique la même règle aux memecoins,
+  sans réglage : 160 €, mais très peu de memecoins existent dans les données avant 2024. L'idée est connue : [Liu, Tsyvinski et Wu, Journal of Finance 2022](https://www.nber.org/papers/w25882).
+- **Le directeur se perdait.** Sa règle « 20 opérations moins bonnes que Bitcoin = viré » faisait 10 à 13 renvois par période et coûtait environ deux tiers de l'argent. Sur 2018-2022, plus il est patient, mieux c'est :
+  461 € (renvoi à −25 %), 482 € (−35 %), 542 € (−50 %), 585 € (jamais). Gardé : −50 %.
+- **Équipe Champion, Meute, Brandt, 9 ans d'un trait :** 915 € (médiane de 64 tirages, de 133 à 2 841 €), Bitcoin gardé 391 €. **De 2023 à 2026 : 149 €**, l'ancienne équipe 95 €, Bitcoin 319 €. Presque tout le gain vient de 2020 et 2021.
+- **En 3 mois :** 1 125 départs, 50 % en gain, 37 % en perte, record 233 €. Toutes cryptos confondues (596, 804 000 départs), en vendant au plus haut : record ×90 (DENT, janvier 2021),
+  ×10 une fois sur 206, ×100 et ×2 000 jamais. Passer de 100 € à 200 000 € en 3 mois demande ×2 000.
 
 ### Les profs
 
