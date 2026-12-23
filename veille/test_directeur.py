@@ -21,7 +21,7 @@ def c(coin, h=1, w=10, m=20, **k):
 def verifier():
     proche = lambda a, b: abs(a - b) < 1e-6
     j = lambda n: T0 + timedelta(days=n)
-    eq, pf = d.creer(100, T0, d.EQUIPE)
+    eq, pf = d.creer(100, T0, ("tendance", "prudent"))
     total = lambda: pf["caisse"] + sum(x["valeur"] for x in eq.values() if x["statut"] == "embauche")
     assert proche(total(), 100) and [i for i in eq if eq[i]["statut"] == "embauche"] == ["tendance", "prudent"]
     # leçon n° 1 : sans Bitcoin à +10 % sur 30 jours, personne n'achète ; sinon 2 achats par jour au plus, frais comptés
@@ -100,16 +100,16 @@ def verifier():
     # nouveau memecoin devenu invendable : perte totale, jamais négative
     d.passer(eq, pf, [], {**prix, "neuf": 0.0}, 5, j(3.4))
     assert proche(eq["nouveaux"]["g20"][-1], -100) and eq["nouveaux"]["especes"] >= 0
-    # renvoi : −25 %, puis 20 opérations nettement sous Bitcoin ; l'argent revient dans la caisse
+    # renvoi : −50 % seulement ; l'argent revient dans la caisse
     p20 = {"g20": [-9.0, -11.0] * 10, "b20": [0.0] * 20}
-    eq["tendance"] |= p20
-    avant = pf["valeur"]
+    eq["tendance"] |= {**p20, "especes": eq["tendance"]["especes"] - 17}
+    avant = pf["valeur"] - 17
     _, dec = d.passer(eq, pf, [], prix, 5, j(4))
     assert [(x["sens"], x["trader"]) for x in dec] == [("renvoi", "tendance")] and eq["tendance"]["statut"] == "vire" and abs(pf["valeur"] - avant) < 1.5
     assert proche(pf["valeur"], total()) and not eq["tendance"]["positions"]
     # perdre comme Bitcoin n'est pas une raison de virer ; une mauvaise série trop courte non plus
     assert not d.a_virer({"valeur": 90, "depart": 100, "g20": [-10.0, -12.0] * 10, "b20": [-11.0] * 20})
-    assert not d.a_virer({"valeur": 90, "depart": 100, "g20": [-19.0] * 19, "b20": [0.0] * 19}) and d.a_virer({"valeur": 75, "depart": 100, "g20": [], "b20": []})
+    assert not d.a_virer({"valeur": 90, "depart": 100, "g20": [-19.0] * 19, "b20": [0.0] * 19}) and d.a_virer({"valeur": 50, "depart": 100, "g20": [], "b20": []})
     # embauche : bon essai oui, Hasard jamais, moins bon que Hasard non
     eq["hasard"] |= {"g20": [6.0] * 20, "b20": [0.0] * 20}
     eq["rebond"] |= {"g20": [5.0] * 20, "b20": [0.0] * 20}
@@ -122,6 +122,37 @@ def verifier():
     assert ("essai", "tendance") in [(x["sens"], x["trader"]) for x in dec] and not eq["tendance"]["g20"]
     assert d.net({"prix": 1.23456789012e-6, "valeur": 1.23456789})== {"prix": 1.2345679e-6, "valeur": 1.2346}
     print("vérifications ok")
+
+
+def verifier_recrues():
+    proche = lambda a, b: abs(a - b) < 1e-6
+    j = lambda n: T0 + timedelta(days=n)
+    k = lambda n, r, m=False: {**c(n), "meme": m, "usd": 1.0, "profs": {"champion": {"rang": r}}}
+    lot = [k(f"c{i}", i) for i in range(1, 9)] + [k("non", None), k("m1", 1, True), k("m2", 2, True)]
+    un = {"bitcoin": 100, **{x["coin"]: 1 for x in lot}}
+    e, p = d.creer(100, T0, d.EQUIPE)
+    assert not d.passer(e, p, [c("x")], un, 12, T0)[0] and "revue" not in e["champion"]  # pas de classement : la revue attend
+    assert not d.passer(e, p, lot, un, 9, T0)[0]  # Bitcoin pas en forme : rien, et la prochaine revue est dans 7 jours
+    assert not d.passer(e, p, lot, un, 12, j(6))[0]
+    ops, _ = d.passer(e, p, lot, un, 12, j(7))
+    tient = lambda i: sorted(x["coin"] for x in e[i]["positions"])
+    assert tient("champion") == [f"c{i}" for i in range(1, 9)] and tient("meute") == ["m1", "m2"] and len(ops) == 10
+    assert proche(e["champion"]["especes"], 0) and proche(e["meute"]["positions"][0]["mise"], MISE * 10 / 8) and proche(p["valeur"], sum(e[i]["valeur"] for i in d.EQUIPE))
+    # semaine suivante : c1 n'est plus dans la liste, « non » y entre avec l'argent libéré ; un prix absent bloque la vente
+    lot2 = [k("non", 1)] + lot[1:8] + [k("m2", 1, True)]
+    ops, _ = d.passer(e, p, lot2, {**{a: b for a, b in un.items() if a != "m1"}, "c1": 2}, 12, j(14))
+    assert [(o["sens"], o["coin"]) for o in ops] == [("vente", "c1"), ("achat", "non")] and ops[0]["raison"] == "elle n'est plus parmi les plus fortes" and "m1" in tient("meute")
+    assert proche(ops[1]["montant"], MISE * 10 / 8 * 2 * .994**2)
+    ops, _ = d.passer(e, p, lot2, un, 5, j(21))
+    assert len(ops) == 10 and not tient("champion") and not tient("meute") and ops[0]["raison"] == "Bitcoin n'est plus en forme"
+    # échange à la demande du propriétaire : l'argent passe d'un trader à l'autre, sans en créer
+    e, p = d.creer(100, T0, ("tendance", "prudent", "brandt"))
+    d.passer(e, p, [c("a")], {"bitcoin": 100, "a": 1}, 12, T0)
+    ops, dec = d.embaucher(e, "champion", "tendance", 100, j(1), "test")
+    d.passer(e, p, [], {"bitcoin": 100, "a": 1}, 12, j(1), acheter=False)
+    assert [o["sens"] for o in ops] == ["vente"] and [x["sens"] for x in dec] == ["embauche", "essai"] and e["champion"]["statut"] == "embauche" and e["tendance"]["statut"] == "essai"
+    assert proche(e["champion"]["valeur"], 100 / 3 - MISE * (1 - .994**2)) and proche(p["valeur"], sum(e[i]["valeur"] for i in ("champion", "prudent", "brandt")))
+    print("recrues ok")
 
 
 def verifier_profs():
@@ -149,4 +180,5 @@ def verifier_profs():
 
 if __name__ == "__main__":
     verifier()
+    verifier_recrues()
     verifier_profs()

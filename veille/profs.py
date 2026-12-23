@@ -24,6 +24,7 @@ SITE, ARCHIVE = "s3-ap-northeast-1.amazonaws.com", "/data.binance.vision/data/sp
 JOURS = 366  # Minervini regarde une année entière
 UNIVERS = 40  # cryptos les plus échangées sur 30 jours, comme à l'examen
 VOLUME_MEME = 5e5  # $ par jour sur 30 jours
+FORCE_J, FORTES = 21, 8  # réglages de Champion et de Meute, choisis au concours sur 2018-2022 seulement (veille/ecole/concours.py)
 AGE = 90  # jours de cotation au minimum
 HORS = re.compile(r"\bgold\b|\bstocks?\b|tokenized|xstock|\bpeg\b", re.I)  # or, actions en jetons et copies : écartés aussi à l'examen
 fil = threading.local()  # une connexion gardée ouverte par fil : bien plus rapide
@@ -67,6 +68,11 @@ def tortues(h, b, c):
     """h, b, c : plus hauts, plus bas et clôtures. Limite à deux fois le mouvement moyen d'une journée."""
     mouvement = sum(max(h[i], c[i - 1]) - min(b[i], c[i - 1]) for i in range(-20, 0)) / 20
     return {"achat": c[-1] > max(c[-21:-1]), "vente": c[-1] < min(c[-11:-1]), "stop": c[-1] - 2 * mouvement}
+
+
+def plus_fortes(f):
+    """Leçon du concours : les 8 plus fortes sur 21 jours, parmi celles qui montent. `f` : {coin: hausse}. Rend {coin: rang}."""
+    return {k: r for r, k in enumerate(sorted((k for k in f if f[k] > 0), key=lambda k: -f[k])[:FORTES], 1)}
 
 
 def cowen(c):
@@ -182,4 +188,10 @@ def lecons(marche, t=None):
         elif c["meme"] and volume[k] >= VOLUME_MEME:
             c["profs"] = {"tortues": tortues(hauts, bas, clotures)}
         suivies += "profs" in c
+    rangs = {}
+    for meme in (False, True):  # deux classements : les cryptos d'un côté, les memecoins de l'autre
+        rangs |= plus_fortes({c["coin"]: h[c["coin"]][-1][3] / h[c["coin"]][-1 - FORCE_J][3] - 1 for c in marche if "profs" in c and c["meme"] == meme})
+    for c in marche:
+        if "profs" in c:
+            c["profs"]["champion"] = {"rang": rangs.get(c["coin"])}
     return {"suivies": suivies, **({"cowen": cowen([x[3] for x in h["bitcoin"]])} if "bitcoin" in h else {})}

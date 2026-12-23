@@ -21,7 +21,14 @@ def lecons(t,dispo,v):
     norm=[i for i in dispo if i!=btc and not meme[i] and t-deb[i]>=P.AGE][:P.UNIVERS];memes=[i for i in dispo if meme[i] and t-deb[i]>=P.AGE and v[i]>=P.VOLUME_MEME]
     S={i:CL[i][max(deb[i],t-P.JOURS):t+1] for i in norm+memes};f={i:x for i in norm if (x:=P.force(S[i])) is not None};o={i:k for k,i in enumerate(sorted(f,key=f.get))}
     R={i:{"connors":P.connors(S[i]),"minervini":P.minervini(S[i],100*o[i]/(len(o)-1) if i in o and len(o)>4 else None)} for i in norm}
-    return R|{i:{"tortues":P.tortues(HL[0][t-30:t+1,i].tolist(),HL[1][t-30:t+1,i].tolist(),S[i])} for i in memes}
+    R|={i:{"tortues":P.tortues(HL[0][t-30:t+1,i].tolist(),HL[1][t-30:t+1,i].tolist(),S[i])} for i in memes}
+    f={i:S[i][-1]/S[i][-1-P.FORCE_J]-1 for i in R};k=classer(f,lambda i:meme[i])
+    for i in R:R[i]["champion"]={"rang":k.get(i),"f":f[i]}
+    return R
+def classer(f,m):return P.plus_fortes({i:x for i,x in f.items() if not m(i)})|P.plus_fortes({i:x for i,x in f.items() if m(i)})
+def tirer(M,garde,jour):   # une partie des cryptos seulement : le classement du Champion est refait entre elles
+    M=[{**c,"jour":jour} for c in M if c["coin"] in garde];mm={c["coin"] for c in M if c["meme"]};k=classer({c["coin"]:c["profs"]["champion"]["f"] for c in M if "champion" in c["profs"]},mm.__contains__)
+    return [{**c,"profs":{**c["profs"],"champion":{"rang":k.get(c["coin"])}}} if "champion" in c["profs"] else c for c in M]
 def marche(t,K=40):
     v=vol(t);v[~ok]=0;v[np.isnan(C[t])]=0;M=[]
     dispo=[i for i in np.argsort(-v) if v[i]>0 and t-deb[i]>=31]

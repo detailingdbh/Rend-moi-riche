@@ -1,6 +1,6 @@
 """Le directeur gère 100 € FICTIFS avec une équipe de traders : il embauche, il vire, selon des règles fixes.
 
-Usage : python3 veille/directeur.py DOSSIER
+Usage : python3 veille/directeur.py DOSSIER [--embaucher nouveau:ancien,nouveau:ancien]   (échange : seulement si le propriétaire le demande)
 Lit dans DOSSIER :
   marche.json        écrit par `veille.py 4 DOSSIER/marche.json` (le marché du passage)
   nouveaux.json      la sortie de nouveaux.py (facultatif)
@@ -11,7 +11,6 @@ Aucun ordre réel, aucun portefeuille réel.
 """
 import hashlib
 import json
-import statistics as st
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,12 +20,12 @@ from nouveaux import marches
 from veille import get, regle
 
 DEPART = 100.0  # € fictifs
-EQUIPE = ("prudent", "tendance")  # embauchés le premier jour, le 22/12/2026, avant l'école. Brandt les a rejoints le même jour.
+EQUIPE = ("champion", "meute", "brandt")  # choisis au concours du 23/12/2026. Avant : Tendance, Prudent et Brandt.
 PLACES = 3  # traders embauchés au maximum : chacun reçoit un tiers de l'argent
 LIGNES = 10  # achats en même temps par trader : chaque achat vaut un dixième de son argent
 ACHATS_JOUR = 2  # par trader et par 24 h, pour ne pas tout miser au même moment
-BILAN = 20  # opérations terminées avant de juger quelqu'un
-PERTE_MAX = -25  # % : renvoi immédiat
+BILAN = 20  # opérations terminées avant de pouvoir être embauché
+PERTE_MAX = -50  # % : renvoi. À −25 %, l'équipe gagnait deux fois moins sur 9 ans : elle virait ses meilleurs au pire moment (veille/ecole/patience.py)
 METEO = 10  # % : leçon n° 1 de l'école (veille/ecole.py). Ces traders n'achètent que si Bitcoin a pris au moins 10 % en 30 jours
 RETOUR_J = 30  # un trader viré peut refaire un essai après 30 jours
 
@@ -57,6 +56,10 @@ TRADERS = {
     "murad": {"nom": "Murad", "role": "Copie Murad : achète des memecoins de plus de 6 mois, déjà tombés de 70 %, et les garde sans paniquer.",
               "jours": 90, "perte": -100, "petit": True, "si": lambda c, b: c.get("murad")},
     "nouveaux": {"nom": "Nouveaux", "role": "Achète les nouveaux memecoins Solana qui passent les contrôles.", "jours": 7, "perte": -50, "gain": 100},
+    "champion": {"nom": "Champion", "role": "Chaque semaine, garde les 8 cryptos les plus fortes. Il vend tout si Bitcoin n'est pas en forme.",
+                 "revue": 7, "lignes": 8, "meteo": METEO, "rang": lambda c: None if c["meme"] else c.get("profs", {}).get("champion", {}).get("rang")},
+    "meute": {"nom": "Meute", "role": "Comme Champion, mais avec les 8 memecoins les plus forts.",
+              "revue": 7, "lignes": 8, "meteo": METEO, "rang": lambda c: c.get("profs", {}).get("champion", {}).get("rang") if c["meme"] else None},
     "hasard": {"nom": "Hasard", "role": "Achète au hasard. Un bon trader doit faire mieux que lui.", "jours": 30, "perte": -20, "temoin": True,
                "si": lambda c, b: hasard(c["coin"], c["jour"])},
 }
@@ -126,8 +129,45 @@ def figure(p, x, t):
     return None
 
 
+def revue(i, tr, marche, prix, btc, b30, t):
+    """Champion et Meute : une revue par semaine. Ils vendent ce qui n'est plus dans leur liste, puis partagent leur argent entre les places libres.
+    Les gains sont remis en jeu. Pas de limite de perte : c'est ainsi que leur règle a été testée."""
+    r, f, ops = TRADERS[i], frais(i), []
+    rangs = {c["coin"]: k for c in marche if not c.get("neuf") and (k := r["rang"](c))}
+    for p in tr["positions"]:
+        x = prix.get(p["coin"], p["prix"])
+        p["prix"], p["valeur"] = x, p["quantite"] * x * (1 - f)
+        p["gain"], p["prix_haut"] = 100 * (p["valeur"] / p["mise"] - 1), max(x, p.get("prix_haut", p["prix_achat"]))
+    pretes = any("champion" in c.get("profs", {}) for c in marche)
+    if pretes and (t.date() - datetime.fromisoformat(tr.get("revue", "2000-01-01")).date()).days >= r["revue"]:
+        tr["revue"] = iso(t)[:10]
+        voulus = {c["coin"]: c for c in sorted(marche, key=lambda c: rangs.get(c["coin"], 99)) if c["coin"] in rangs and prix.get(c["coin"])} if b30 >= r["meteo"] else {}
+        for p in [p for p in tr["positions"] if p["coin"] not in voulus and p["coin"] in prix]:
+            ops.append(vendre(i, tr, p, btc, t, "elle n'est plus parmi les plus fortes" if b30 >= r["meteo"] else "Bitcoin n'est plus en forme"))
+            tr["positions"].remove(p)
+        for coin, c in voulus.items():
+            libres = r["lignes"] - len(tr["positions"])
+            if libres <= 0 or tr["especes"] < .01:
+                break
+            if all(p["coin"] != coin for p in tr["positions"]):
+                mise = tr["especes"] / libres
+                tr["especes"] -= mise
+                tr["positions"].append(achat(c, mise, prix[coin], btc, f, t))
+                ops.append({"sens": "achat", "trader": i, "montant": mise, "raison": r["role"], "nom": c["nom"], "symbole": c["symbole"], "coin": coin, "prix": prix[coin]})
+    tr["valeur"] = tr["especes"] + sum(p["valeur"] for p in tr["positions"])
+    return ops
+
+
+def achat(c, mise, x, btc, f, t):
+    q = mise * (1 - f) / x
+    return {"coin": c["coin"], "nom": c["nom"], "symbole": c["symbole"], "quand": iso(t), "mise": mise, "quantite": q,
+            "prix_achat": x, "prix": x, "btc": btc, "valeur": q * x * (1 - f), "gain": 100 * ((1 - f) ** 2 - 1)}
+
+
 def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
     """Ventes puis achats d'un trader. `prix` : {coin: €}. Un prix manquant bloque la vente, jamais inventé."""
+    if "revue" in TRADERS[i]:
+        return revue(i, tr, marche, prix, btc, b30, t)
     r, f, ops, garde = TRADERS[i], frais(i), [], []
     signaux = {c["coin"]: c.get("profs", {}).get(r.get("prof"), {}) for c in marche}
     veut = lambda c: r["si"](c, b30) if "si" in r else signaux[c["coin"]].get("achat")
@@ -154,17 +194,15 @@ def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
     libres = ACHATS_JOUR - sum(age_h(a["quand"], t) < 23.5 for a in tr["achats"])
     voulus = [c for c in marche if acheter and b30 >= r.get("meteo", -100) and (c.get("achetable", True) or r.get("figure") or r.get("petit") or "si" not in r) and prix.get(c["coin"]) and (c.get("neuf") if i == "nouveaux" else not c.get("neuf") and veut(c))]
     for c in sorted(voulus, key=lambda c: hashlib.sha256((c["coin"] + c["jour"]).encode()).digest()):
-        mise = tr["depart"] / LIGNES
+        mise = tr["valeur"] / LIGNES  # les gains sont remis en jeu
         if libres <= 0 or tr["especes"] < mise - 1e-9:
             break
         if any(x["coin"] == c["coin"] for x in tr["achats"] + tr["positions"]):
             continue
         x, libres = prix[c["coin"]], libres - 1
-        q = mise * (1 - f) / x
         tr["especes"] -= mise
         tr["achats"].append({"coin": c["coin"], "quand": iso(t)})
-        p = {"coin": c["coin"], "nom": c["nom"], "symbole": c["symbole"], "quand": iso(t), "mise": mise, "quantite": q,
-             "prix_achat": x, "prix": x, "btc": btc, "valeur": q * x * (1 - f), "gain": 100 * ((1 - f) ** 2 - 1)}
+        p = achat(c, mise, x, btc, f, t)
         if r.get("figure"):
             g, k = c["cassure"], x / c["usd"]
             p |= {"vu": iso(t)[:10], "prix_stop": k * min(g["veille"], g["plafond"] * .99), "prix_objectif": k * (2 * g["plafond"] - g["fond"]),
@@ -179,14 +217,10 @@ def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
 
 
 def a_virer(tr):
-    """Raison du renvoi, ou None. Patient exprès : dans le test, virer dès la première mauvaise série coûtait cher."""
+    """Raison du renvoi, ou None. Patient exprès : virer aussi après 20 opérations moins bonnes que Bitcoin divisait les gains par deux ou trois
+    dans presque toutes les équipes testées (veille/ecole/patience.py) : on vire au pire moment, et le remplaçant n'est pas meilleur."""
     perte = 100 * (tr["valeur"] / tr["depart"] - 1)
-    if perte <= PERTE_MAX:
-        return f"il a perdu {-perte:.0f} % de son argent"
-    ecarts = [g - b for g, b in zip(tr["g20"], tr["b20"])]
-    if len(ecarts) >= BILAN and moy(ecarts) + st.stdev(ecarts) / len(ecarts) ** .5 < 0:
-        return f"ses {BILAN} dernières opérations font nettement moins bien que Bitcoin ({moy(ecarts):.1f} points en moyenne)"
-    return None
+    return f"il a perdu {-perte:.0f} % de son argent" if perte <= PERTE_MAX else None
 
 
 def decider(equipe, caisse, btc, t):
@@ -213,10 +247,24 @@ def decider(equipe, caisse, btc, t):
         if not libres or caisse < 1:
             break
         argent, tr = caisse / libres, equipe[i]
+        tr.pop("revue", None)
         caisse -= argent
         tr |= {**compte(argent), "statut": "embauche", "depuis": iso(t), "achats": []}
         dec.append({"sens": "embauche", "trader": i, "raison": f"ses {BILAN} dernières opérations d'essai gagnent {moy(tr['g20']):.1f} % en moyenne"})
     return dec, caisse
+
+
+def embaucher(equipe, nouveau, ancien, btc, t, raison):
+    """Embauche exceptionnelle, seulement à la demande du propriétaire : `nouveau` prend la place et l'argent de `ancien`, qui retourne à l'essai."""
+    a, n = equipe[ancien], equipe[nouveau]
+    if a["statut"] != "embauche" or n["statut"] != "essai" or n["temoin"]:
+        sys.exit(f"Échange impossible : {ancien} est « {a['statut']} », {nouveau} est « {n['statut']} ».")
+    ops = [vendre(ancien, a, p, btc, t, f"il laisse sa place à {n['nom']}") for p in a["positions"]]
+    argent = a["especes"]
+    n.pop("revue", None)
+    n |= {**compte(argent), "statut": "embauche", "depuis": iso(t), "achats": []}
+    a |= {**compte(DEPART / PLACES), "statut": "essai", "depuis": iso(t), "achats": []}
+    return ops, [{"sens": "embauche", "trader": nouveau, "raison": raison}, {"sens": "essai", "trader": ancien, "raison": f"il laisse sa place à {n['nom']}"}]
 
 
 def creer(btc, t, embauches=()):
@@ -291,6 +339,7 @@ def cours(m, tenus):
 
 def main():
     dossier, premier = Path(sys.argv[1]), "--premier" in sys.argv
+    echanges = [e.split(":") for e in sys.argv[sys.argv.index("--embaucher") + 1].split(",")] if "--embaucher" in sys.argv else []
     m = json.loads((dossier / "marche.json").read_text())
     t = datetime.now(timezone.utc)
     if age_h(m["quand"], t) > 1:
@@ -302,11 +351,12 @@ def main():
         equipe = pf = None
     else:
         docs, base = documents(dossier / "traders.json"), documents(dossier / "portefeuille.json")
-        if set(docs) != set(TRADERS) or "actuel" not in base:
+        recrues = {n for n, _ in echanges} - set(docs)  # un nouveau trader n'a pas encore de document
+        if set(docs) | recrues != set(TRADERS) or "actuel" not in base:
             sys.exit(f"Base incomplète : traders {sorted(docs)}, portefeuille {sorted(base)}. Rien n'est fait.")
-        equipe, pf = {i: docs[i][1] for i in TRADERS}, base["actuel"][1]
-        versions = {f"traders/{i}": docs[i][0] for i in TRADERS} | {"portefeuille/actuel": base["actuel"][0]}
-        if age_h(pf["maj"], t) < 1:
+        equipe, pf = {i: docs[i][1] if i in docs else nouveau_trader(i, "essai", t) for i in TRADERS}, base["actuel"][1]
+        versions = {f"traders/{i}": docs[i][0] for i in docs} | {"portefeuille/actuel": base["actuel"][0]}
+        if age_h(pf["maj"], t) < 1 and not echanges:
             sys.exit("Le directeur a déjà travaillé il y a moins d'une heure. Rien n'est fait.")
     tenus = {p["coin"]: i == "nouveaux" for i, tr in (equipe or {}).items() for p in tr["positions"]} | {n["adresse"]: True for n in neufs}
     prix = cours(m, tenus)
@@ -315,9 +365,16 @@ def main():
     jour = t.strftime("%Y-%m-%d")
     marche = [{**c, "jour": jour} for c in m["cryptos"]]
     marche += [{"coin": n["adresse"], "nom": n["nom"], "symbole": n["symbole"], "neuf": True, "jour": jour} for n in neufs]
-    ops, dec = passer(equipe, pf, marche, prix, m["btc_30j"], t, acheter=m["btc_24h"] > -8)
+    if echanges:  # l'échange seul : les achats attendent le prochain passage
+        ops, dec = [], []
+        for n, a in echanges:
+            o, x = embaucher(equipe, n, a, prix["bitcoin"], t, "un des meilleurs du concours, testé sur 9 ans de vrais prix")
+            ops, dec = ops + o, dec + x
+        passer(equipe, pf, [], prix, m["btc_30j"], t, acheter=False)
+    else:
+        ops, dec = passer(equipe, pf, marche, prix, m["btc_30j"], t, acheter=m["btc_24h"] > -8)
     if premier:
-        dec = [{"sens": "embauche", "trader": i, "raison": "meilleur que Bitcoin et que le hasard sur un an de prix passés"} for i in EQUIPE] + dec
+        dec = [{"sens": "embauche", "trader": i, "raison": "un des meilleurs du concours, testé sur 9 ans de vrais prix"} for i in EQUIPE] + dec
     jeton = t.strftime("%Y%m%d-%H%M")
     docs = {f"traders/{i}": tr for i, tr in equipe.items()} | {"portefeuille/actuel": pf}
     docs[f"courbe/{jeton}"] = {"quand": iso(t), "valeur": pf["valeur"], "btc": pf["valeur_btc"]}

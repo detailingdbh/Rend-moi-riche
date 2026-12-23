@@ -7,8 +7,8 @@ R=int(sys.argv[1]) if len(sys.argv)>1 else 40
 def annee(a):
     A=max(idx(a),100);B=min(idx(a+1),T);random.seed(a);M0={t:marche(t,60) for t in range(A,B)};o=[]
     for r in range(R):
-        garde={n for n in noms if random.random()<.6}|{"BTC"};MK={t:[{**c,"jour":f"{t}-{r}"} for c in M if c["coin"] in garde] for t,M in M0.items()}
-        eq,pf,G,_=jouer(A,B,juger=False,MK=MK);o.append({i:(len(g),100*eq[i]["valeur"]/eq[i]["depart"]) for i,(g,_k) in G.items()}|{"bitcoin":(1,pf["valeur_btc"])})
+        garde={n for n in noms if random.random()<.6}|{"BTC"};MK={t:tirer(M,garde,f"{t}-{r}") for t,M in M0.items()}
+        eq,pf,G,_=jouer(A+r%7,B,juger=False,MK=MK);o.append({i:(len(g),100*eq[i]["valeur"]/eq[i]["depart"]) for i,(g,_k) in G.items()}|{"bitcoin":(1,pf["valeur_btc"])})
     return a,o
 if __name__=="__main__":
     with Pool(4) as p:D=dict(p.map(annee,range(2018,2027),chunksize=1))
