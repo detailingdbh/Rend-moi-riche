@@ -102,7 +102,7 @@ Scripts : `completer.py` (avant `bulletin.py` aussi), puis `signes.py`, `bas_hau
   Pour les memecoins, aucune ne gagne d'argent sur 2022-2026.
 - **24 signes** (creux, sommets, RSI, Bollinger, double creux, marteau, moyennes, volume, nombre d'échanges) : depuis 2023, aucun ne gagne plus d'une fois sur deux.
   Panique (−10 % et volume x3) : 14 points de moins que les autres cryptos à 30 jours depuis 2023. Volume ou nombre d'échanges x3 : environ 5 points de moins. Pour les memecoins, pas d'effet clair de la foule.
-- **Pas testé : les réseaux sociaux.** Aucun historique de messages (X, Telegram, TikTok, Reddit) n'est disponible ici. Le nombre d'échanges n'en est qu'une trace indirecte.
+- **Les réseaux sociaux :** voir « Internet aide-t-il ? ». Aucun historique de messages (X, Facebook, Instagram, Telegram, TikTok, Reddit) n'est lisible ici.
 
 ### Le concours d'embauche et le défi 100 € → 200 000 €
 
@@ -118,6 +118,26 @@ Demande du propriétaire (23/12/2026) : embaucher les meilleurs, toujours avec p
 - **Équipe Champion, Meute, Brandt, 9 ans d'un trait :** 915 € (médiane de 64 tirages, de 133 à 2 841 €), Bitcoin gardé 391 €. **De 2023 à 2026 : 149 €**, l'ancienne équipe 95 €, Bitcoin 319 €. Presque tout le gain vient de 2020 et 2021.
 - **En 3 mois :** 1 125 départs, 50 % en gain, 37 % en perte, record 233 €. Toutes cryptos confondues (596, 804 000 départs), en vendant au plus haut : record ×90 (DENT, janvier 2021),
   ×10 une fois sur 206, ×100 et ×2 000 jamais. Passer de 100 € à 200 000 € en 3 mois demande ×2 000.
+
+### Internet aide-t-il à prévoir les gains ?
+
+Demande du propriétaire (23/12/2026). Scripts : `presse.py` et `presse_etude.py`. Archive publique GDELT, presse et blogs du monde entier, un jour sur deux de 2018 à 2026 : 178 millions d'articles, dont 320 000 sur la crypto.
+Part des achats gagnants 7 jours après (frais compris), 2018-2022 puis 2023-2026 :
+
+| Une semaine où… | Cryptos | Memecoins |
+|---|---|---|
+| toutes les semaines | 44 % puis 40 % | 39 % puis 37 % |
+| personne n'en parle | 44 % puis 39 % | 39 % puis 36 % |
+| on en parle beaucoup (20 articles et plus) | 41 % puis 39 % | 29 % puis 34 % |
+| les articles s'emballent (x3) | 41 % puis 38 % | 29 % puis 32 % |
+| les articles s'emballent et le prix a déjà pris 5 % | 39 % puis 35 % | 24 % puis 27 % |
+
+- **Faire la une n'annonce pas une hausse.** Quand le prix a déjà monté, l'emballement est même un mauvais signe dans les quatre cas, mais il est rare (de 54 à 394 cas, souvent les mêmes jetons).
+- **4 filtres essayés sur Champion et Meute** (éviter ce qui s'emballe, ce dont on parle beaucoup, ce dont on ne parle pas…) : aucun n'aide nettement. Champion passe de 138 à 145 € au mieux depuis 2023, Meute de 152 à 156 €. Pas ajoutés.
+- **Twitter, d'après une étude publiée** ([Merkley et al., Review of Accounting Studies 2024](https://ideas.repec.org/a/spr/reaccs/v29y2024i3d10.1007_s11142-024-09838-4.html), 36 000 messages de 180 influenceurs) :
+  +1,8 % le premier jour, puis [−6,5 % en moyenne un mois après](https://www.futurity.org/crypto-influencer-advice-investment-3260122).
+- **Pas testés :** Facebook, Instagram, TikTok et Telegram (aucune archive accessible), Google Trends et Reddit (bloqués par le réseau de l'environnement).
+- **Limites :** seules les adresses des articles sont lues, et quelques noms sont ambigus (EOS, KAVA). La plupart des petits memecoins n'ont jamais d'article.
 
 ### Les profs
 
