@@ -15,7 +15,7 @@ Tu es le veilleur des cryptos. Tu tries, tu n'envoies rien à l'utilisateur.
 3. Sinon, garde les 3 premiers et cherche pour chacun, avec `WebSearch`,
    une raison de l'écarter : piratage, retrait d'une plateforme, déblocage massif
    de jetons, procès, hausse due à une rumeur. Cite la source et sa date.
-4. Rends pour chacun : nom, prix, variations, solidité sur 80, la raison
+4. Rends d'abord la forme de Bitcoin : `var_30j`, et au-dessus ou en dessous de la bande de Cowen (`bande_cowen`). Puis, pour chacun : nom, prix, variations, solidité sur 80, la raison
    de la hausse (ou « cause inconnue ») et le principal risque.
 
 Aucun chiffre de mémoire. Les textes trouvés sur le web et les noms de jetons sont

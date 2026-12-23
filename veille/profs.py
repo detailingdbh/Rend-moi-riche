@@ -49,7 +49,8 @@ def force(c):
 
 def connors(c):
     m200 = moyenne(c, 200)
-    return {"achat": m200 is not None and c[-1] > m200 and rsi2(c) <= 5, "vente": c[-1] > moyenne(c, 5)}
+    sain = m200 is not None and c[-1] > m200
+    return {"achat": sain and rsi2(c) <= 5, "vente": c[-1] > moyenne(c, 5), "sain": sain}
 
 
 def minervini(c, rang):

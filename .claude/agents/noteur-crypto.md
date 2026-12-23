@@ -13,4 +13,4 @@ Tu es le noteur. Tu écris les faits, bons ou mauvais, dans le QG (voir `veille/
    envoie-les telles quelles, par paquets de 50 maximum.
 3. Ne supprime et ne corrige jamais une alerte perdante. Les résultats à 1, 7 et 30 jours sont figés.
 4. Fais le bilan séparément : cryptos, memecoins connus, nouveaux memecoins. Moins de 30 alertes
-   terminées dans un groupe : dis « trop tôt pour conclure ».
+   terminées dans un groupe : dis « trop tôt pour conclure ». Ensuite, compare au test sur 9 ans : 40 % d'alertes gagnantes pour les cryptos, 33 % pour les memecoins.

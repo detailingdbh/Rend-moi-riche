@@ -47,6 +47,15 @@ def verifier():
     assert eq["bashaut"]["positions"]
     d.passer(eq, pf, [sig("bas", achat=False, vente=True)], {**prix, "bas": 1.2}, -5, j(3.2))
     assert not eq["bashaut"]["positions"] and proche(eq["bashaut"]["g20"][-1], 100 * (1.2 * .994**2 - 1))
+    # Tendance et Rebond gardent leur façon d'acheter ; le prof leur apprend à vendre, ou à refuser une crypto malade
+    e2, p2 = d.creer(100, T0, ["tendance", "rebond"])
+    lec = lambda n, **k: {**c(n, **k.pop("var", {})), "usd": 2.0, "profs": k}
+    mi, chute = {"achat": False, "vente": False, "stop": 1.84}, {"h": 1, "w": -20, "m": 5}
+    lot = [lec("hausse", minervini=mi), {**lec("petite", minervini=mi), "achetable": False}, lec("saine", var=chute, connors={"sain": True}), lec("malade", var=chute, connors={"sain": False})]
+    un = {"bitcoin": 100, "hausse": 1, "petite": 1, "saine": 1, "malade": 1}
+    ops, _ = d.passer(e2, p2, lot, un, 12, T0)
+    assert sorted((o["trader"], o["coin"]) for o in ops) == [("rebond", "saine"), ("tendance", "hausse")] and proche(e2["tendance"]["positions"][0]["prix_stop"], .92)
+    assert d.passer(e2, p2, [lec("hausse", minervini={**mi, "vente": True})], un, 12, j(1))[0][0]["raison"] == "la hausse est finie"
     e2, p2 = d.creer(100, T0, ["fusee"])
     m = {**c("m"), "usd": 2.0, "profs": {"minervini": {"achat": True, "vente": False, "stop": 1.84}}}
     d.passer(e2, p2, [m], {"bitcoin": 100, "m": 1}, 12, T0)
@@ -118,8 +127,8 @@ def verifier():
 def verifier_profs():
     monte = [100 * 1.004**i for i in range(400)]
     # Connors : creux de 2 jours dans une crypto au-dessus de sa moyenne 200 jours
-    assert profs.connors(monte + [monte[-1] * .96, monte[-1] * .92]) == {"achat": True, "vente": False}
-    assert profs.connors(monte) == {"achat": False, "vente": True} and not profs.connors(monte[::-1])["achat"] and not profs.connors(monte[-150:] + [monte[-1] * .9])["achat"]
+    assert profs.connors(monte + [monte[-1] * .96, monte[-1] * .92]) == {"achat": True, "vente": False, "sain": True}
+    assert profs.connors(monte) == {"achat": False, "vente": True, "sain": True} and not profs.connors(monte[::-1])["sain"] and not profs.connors(monte[::-1])["achat"] and not profs.connors(monte[-150:] + [monte[-1] * .9])["achat"]
     # Minervini : tendance d'un an, force relative, nouveau sommet, limite à 8 %
     m = profs.minervini(monte, 80)
     assert m["achat"] and not m["vente"] and abs(m["stop"] / monte[-1] - .92) < 1e-9

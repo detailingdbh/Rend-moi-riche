@@ -37,16 +37,16 @@ def hasard(coin, jour):
 
 
 # `si(c, btc30)` dit quand acheter. c : h, w, m (variations 24 h, 7 j, 30 j), meme, neuf, coin, jour,
-# usd, cassure (voir veille.py). Un trader qui a un `prof` achète et vend selon ses leçons (voir profs.py).
+# usd, cassure (voir veille.py). Un trader qui a un `prof` vend selon ses leçons (voir profs.py), et achète aussi selon elles s'il n'a pas de `si`.
 TRADERS = {
-    "tendance": {"nom": "Tendance", "role": "Achète ce qui monte régulièrement, plus vite que Bitcoin.", "jours": 30, "perte": -20, "meteo": METEO,
+    "tendance": {"nom": "Tendance", "role": "Achète ce qui monte régulièrement, plus vite que Bitcoin. Minervini lui apprend à vendre tôt.", "jours": 30, "perte": -20, "meteo": METEO, "prof": "minervini",
                  "si": lambda c, b: not c["meme"] and regle(c["h"], c["w"], c["m"], b)},
-    "prudent": {"nom": "Prudent", "role": "Comme Tendance, mais revend au bout de 14 jours.", "jours": 14, "perte": -20, "meteo": METEO,
+    "prudent": {"nom": "Prudent", "role": "Achète ce qui monte régulièrement, plus vite que Bitcoin, et revend au bout de 14 jours.", "jours": 14, "perte": -20, "meteo": METEO,
                 "si": lambda c, b: not c["meme"] and regle(c["h"], c["w"], c["m"], b)},
     "fusee": {"nom": "Fusée", "role": "Élève de Mark Minervini : achète les plus fortes à leur nouveau sommet, et coupe vite si ça baisse.",
               "jours": 90, "perte": -20, "meteo": METEO, "prof": "minervini"},
-    "rebond": {"nom": "Rebond", "role": "Achète après une grosse baisse, quand le prix repart.", "jours": 14, "perte": -20, "meteo": METEO,
-               "si": lambda c, b: not c["meme"] and c["w"] <= -15 and c["h"] > 0},
+    "rebond": {"nom": "Rebond", "role": "Achète après une grosse baisse, si la crypto est en bonne santé, comme Larry Connors.", "jours": 14, "perte": -20, "meteo": METEO, "prof": "connors",
+               "si": lambda c, b: not c["meme"] and c["w"] <= -15 and c["h"] > 0 and c.get("profs", {}).get("connors", {}).get("sain")},
     "bashaut": {"nom": "Bas-Haut", "role": "Élève de Larry Connors : achète un creux dans une crypto en bonne santé, et revend dès que ça remonte.",
                 "jours": 30, "perte": -20, "meteo": METEO, "prof": "connors"},
     "brandt": {"nom": "Brandt", "role": "Copie Peter Brandt : achète quand le prix sort d'une longue zone calme, et coupe vite si ça retombe.",
@@ -130,7 +130,7 @@ def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
     """Ventes puis achats d'un trader. `prix` : {coin: €}. Un prix manquant bloque la vente, jamais inventé."""
     r, f, ops, garde = TRADERS[i], frais(i), [], []
     signaux = {c["coin"]: c.get("profs", {}).get(r.get("prof"), {}) for c in marche}
-    veut = lambda c: signaux[c["coin"]].get("achat") if r.get("prof") else r["si"](c, b30)
+    veut = lambda c: r["si"](c, b30) if "si" in r else signaux[c["coin"]].get("achat")
     for p in tr["positions"]:
         x = prix.get(p["coin"])
         if x is None:
@@ -152,7 +152,7 @@ def trader_passe(i, tr, marche, prix, btc, b30, t, acheter=True):
     tr["positions"] = garde
     tr["achats"] = [a for a in tr["achats"] if age_h(a["quand"], t) < 7 * 24]  # pas deux fois la même en 7 jours
     libres = ACHATS_JOUR - sum(age_h(a["quand"], t) < 23.5 for a in tr["achats"])
-    voulus = [c for c in marche if acheter and b30 >= r.get("meteo", -100) and (c.get("achetable", True) or r.get("figure") or r.get("petit") or r.get("prof")) and prix.get(c["coin"]) and (c.get("neuf") if i == "nouveaux" else not c.get("neuf") and veut(c))]
+    voulus = [c for c in marche if acheter and b30 >= r.get("meteo", -100) and (c.get("achetable", True) or r.get("figure") or r.get("petit") or "si" not in r) and prix.get(c["coin"]) and (c.get("neuf") if i == "nouveaux" else not c.get("neuf") and veut(c))]
     for c in sorted(voulus, key=lambda c: hashlib.sha256((c["coin"] + c["jour"]).encode()).digest()):
         mise = tr["depart"] / LIGNES
         if libres <= 0 or tr["especes"] < mise - 1e-9:

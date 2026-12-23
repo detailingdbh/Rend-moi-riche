@@ -20,12 +20,19 @@ solidité d'au moins 45 sur 80.
 jumeaux, pas de création ni de gel possible, pas de taxe, pas en chute. Ces seuils sont des
 choix de bon sens, **jamais testés sur le passé** : seul le carnet du QG dira ce qu'ils valent.
 
-## Le test sur un an (décembre 2025 à décembre 2026)
+## Les phrases à mettre dans les alertes
 
-**Phrases à mettre dans les alertes :**
+Elles remplacent celles du test sur un an. Test sur 9 ans (2018 à 2026), frais compris, avec les cryptos les plus échangées à l'époque, même disparues depuis
+(`veille/ecole/alertes.py`). Prends la phrase qui correspond à `var_30j` de Bitcoin :
 
-- Cryptos : « Test sur un an : 224 signaux, 48 % gagnants après 30 jours. Plus d'un sur deux a perdu. »
-- Memecoins : « Test sur un an : 89 signaux, 34 % gagnants après 30 jours, −9,6 % en moyenne, frais compris. »
+- Cryptos, Bitcoin à +10 % ou plus sur 30 jours : « Test sur 9 ans : dans ce cas, 45 % des alertes ont gagné après 30 jours. Plus d'une sur deux a perdu. » (1 071 alertes)
+- Cryptos, Bitcoin entre −10 et +10 % : « Test sur 9 ans : dans ce cas, 37 % des alertes ont gagné après 30 jours. Près de deux sur trois ont perdu. » (1 226 alertes)
+- Cryptos, Bitcoin à −10 % ou moins : « Bitcoin est faible. Test sur 9 ans : dans ce cas, 30 % seulement des alertes ont gagné après 30 jours. » (224 alertes)
+- Memecoins, toujours : « Test sur 9 ans : 33 % des alertes ont gagné après 30 jours. Deux sur trois ont perdu. » (464 alertes)
+
+Depuis 2023, c'est moins bon : 36 % pour les cryptos, 32 % pour les memecoins. Les filtres de solidité et le tri des veilleurs ne sont pas testés.
+
+## Le premier test, sur un an (décembre 2025 à décembre 2026)
 
 | Achat puis revente après 30 jours, frais de 1,2 % inclus | Moyenne | Médiane | Gagnants | Pire | Meilleur |
 |---|---|---|---|---|---|
@@ -104,8 +111,10 @@ Des méthodes publiques, écrites en une seule version avant le test, sans régl
 | Prof | Matière | Élève | Note avant → après | 100 € de 2023 à 2026, avant → après |
 |---|---|---|---|---|
 | Mark Minervini ([champion 2021, +334,8 %, argent réel](https://www.businesswire.com/news/home/20220124005241/en/2021-United-States-Investing-Championship-Winners-%E2%80%94-Minervini-Smashes-Record)) | Crypto | Fusée | 8 → 11 | 62 → 117 € |
+| Mark Minervini (seulement ses ventes) | Crypto | Tendance | 9 → 10 | 58 → 88 € |
 | Peter Brandt ([environ 41 % par an, audit cité](https://finnotes.org/people/peter-brandt)) | Crypto | Brandt | 12 | 139 € |
 | Larry Connors ([RSI 2 jours](https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/rsi-2)) | Achat et revente | Bas-Haut | 8 → 12 | 77 → 113 € |
+| Larry Connors (tri des cryptos en bonne santé, et ses ventes) | Achat et revente | Rebond | 6 → 4 | 65 → 87 € |
 | Tortues de Richard Dennis ([règles](https://bitsgap.com/academy/strategies/turtle-trading.md)) | Memecoins | Memecoins | 8 → 8 | 65 → 147 € |
 | Benjamin Cowen ([sa bande](https://benzinga.com/z/45048427)) | Analyse crypto | Analyste | | |
 | Bubblemaps ([LIBRA et MELANIA](https://www.theblock.co/post/341238/bubblemaps-links-single-entity-to-libra-and-melania-memecoins)) | Analyse memecoins | Analyste, Veilleur | | |
@@ -114,7 +123,10 @@ Des méthodes publiques, écrites en une seule version avant le test, sans régl
   et une règle inspirée de lui fait 7/20 ici. GCR : très bien classé sur FTX, mais aucune règle publique à copier. Classements de portefeuilles (Kolscan) : les traders s'y inscrivent eux-mêmes.
 - **La bande de Cowen** sert à analyser, pas à acheter : pour choisir quand acheter une petite crypto, la leçon n° 1 fait mieux (40 % d'achats gagnants contre 36 % depuis 2023).
 - **Limites :** beaucoup du progrès vient du filtre Bitcoin, car même des achats au hasard avec ce filtre font 10/20. Les profs apportent surtout de plus petites baisses. Minervini et Connors viennent des actions.
-  L'équipe embauchée n'a pas changé : avec les profs à l'essai, elle fait 92 € depuis 2023 (95 € avant, l'écart est du bruit).
+  L'équipe embauchée fait environ 100 € depuis 2023 (95 € avant : l'écart peut être du bruit). Bitcoin seul : 319 €.
+- **Tendance, Prudent, Rebond.** Une seule version par élève, gardée si elle fait mieux en 2018-2022, en 2023-2026 et dans la pire année. Tendance : 863 → 1 134 €, 58 → 88 €, pire année 62 → 72 €. Rebond : 72 → 91 €, 65 → 87 €,
+  67 → 92 € ; il finit moins souvent en gain (6 → 4 sur 20) mais perd beaucoup moins, surtout parce qu'il achète deux fois moins. Prudent avec Minervini : 1 079 → 922 €, 84 → 86 €, donc il garde sa règle.
+  Ce choix a été fait en voyant les résultats de l'examen : il les embellit. Murad et Nouveaux n'ont pas d'anciens prix, donc pas d'examen possible.
 - `nouveaux.py` écarte aussi un jeton si un réseau de portefeuilles reliés (donnée RugCheck) en détient plus de 30 %.
 
 **« Acheter au plus bas, vendre au plus haut » (première règle de Bas-Haut, remplacée par celle de Connors) :** sur la même année, 100 € deviennent 39 € sur les cryptos et 54 € sur
