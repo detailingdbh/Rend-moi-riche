@@ -29,8 +29,9 @@ def etude(dossier,fois=5):
     for k,L in R.items():
         if not L:continue
         a=np.array([x[:4] for x in L],float);w=lambda i:100*a[:,i]*FRAIS
-        print(f"-- achat {5*k} minutes apres : 100 EUR deviennent (mediane | moyenne | part en gain)")
-        for i,n in enumerate(("vendu 1 h apres","vendu 24 h apres","vendu a x2 ou a -50 %")):print(f"   {n:24s} {np.median(w(i)):6.0f} | {w(i).mean():6.0f} | {100*(w(i)>100).mean():3.0f} %")
+        print(f"-- achat {5*k} minutes apres : 100 EUR deviennent (mediane | moyenne | moyenne sans les 5 meilleurs | part en gain)")
+        for i,n in enumerate(("vendu 1 h apres","vendu 24 h apres","vendu a x2 ou a -50 %")):print(f"   {n:24s} {np.median(w(i)):6.0f} | {w(i).mean():6.0f} | {np.sort(w(i))[:-5].mean():6.0f} | {100*(w(i)>100).mean():3.0f} %")
+        g=np.random.default_rng(1).choice(w(1),(20000,10)).mean(1);print(f"   10 achats de 10 EUR vendus 24 h apres : {np.median(g):.0f} EUR au milieu, {100*(g>100).mean():.0f} % finissent en gain ; x42 ou plus au meilleur moment : {(a[:,3]>=42).sum()} sur {len(a)}")
         print(f"   au mieux en 24 h : x2 pour {100*(a[:,3]>=2).mean():.0f} %, x5 pour {100*(a[:,3]>=5).mean():.0f} %, x10 pour {100*(a[:,3]>=10).mean():.0f} % ; ont perdu 90 % en 24 h : {100*(a[:,1]<=.1).mean():.0f} % ; sans aucun echange a l'achat : {sum(not x[4] for x in L)}")
     return R
 if __name__=="__main__":

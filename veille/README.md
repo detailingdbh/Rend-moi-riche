@@ -130,6 +130,25 @@ Demande du propriétaire (23/12/2026) : « tous les memecoins, pas un seul ». S
 - **Prix corrigés avant le calcul :** 226 jours où la source donne le prix en bitcoins au lieu de dollars (sans correction, les moyennes montaient à +6 000 %) et 23 prix aberrants. Achat possible seulement si le jeton s'échange ce jour-là.
 - **Limites :** une seule année, mauvaise pour tout le marché. Les memecoins retirés de CoinGecko manquent, donc la réalité est sans doute pire. Le dernier prix connu est gardé quand un jeton ne s'échange plus.
 
+### Acheter un memecoin qui explose
+
+Le propriétaire a fait 20 € → 844 € en une soirée (×42) et dit que l'équipe apprenait mal : elle n'avait jamais testé les memecoins tout neufs. Script : `explosions.py` (28/12/2026).
+450 memecoins Solana de 5 à 175 jours tirés au sort parmi 1 234 trouvés sur DexScreener, prix toutes les 5 minutes pendant leurs 82 premières heures. Explosion : ×5 en une heure au plus, avec 10 000 $ d'échanges en 15 minutes. 111 explosions trouvées. Frais : 4 %.
+
+100 € investis deviennent, 24 heures après l'achat :
+
+| Achat après le départ | Cas du milieu | Moyenne | Moyenne sans les 5 meilleurs | En gain |
+|---|---|---|---|---|
+| 5 minutes | 52 € | 186 € | 107 € | 31 % |
+| 30 minutes | 54 € | 235 € | 112 € | 32 % |
+| 60 minutes | 69 € | 181 € | 89 € | 32 % |
+
+- **Le plus souvent on perd, mais quelques énormes gagnants tirent la moyenne.** Achat à 30 minutes : 5 jetons sur 111 font plus de la moitié du total. En 24 heures, 10 % ont touché ×10 et 2 sur 111 ont touché ×42, au meilleur moment possible.
+- **L'échantillon est flatteur.** La recherche de DexScreener s'arrête à 30 résultats par mot, sans doute les plus actifs d'abord. Parmi les 54 explosés qui ne s'échangent presque plus aujourd'hui (moins de 100 $ par jour), la moyenne tombe à 101, 124 et 92 € : à peu près zéro gain. Dans la réalité, ces jetons morts sont sans doute bien plus nombreux.
+- **Vendre après 1 heure, ou à ×2 / −50 %, ne change pas la leçon :** cas du milieu entre 52 et 96 €, moyenne entre 98 et 127 €. Avec un départ à ×3 (185 explosions), même tableau.
+- **Conclusion : ni prouvé, ni écarté.** Sur les petits memecoins, c'est la première piste testée ici où la moyenne n'est pas clairement perdante, mais elle dépend de quelques coups rares.
+- **Limites :** prix à 5 minutes près, 82 premières heures seulement (ANSEM, parti au 11e jour, n'y serait pas), et acheter au prix affiché n'est pas garanti en pleine explosion. L'équipe passe toutes les 4 heures : elle ne peut pas attraper ces départs aujourd'hui.
+
 ### Internet aide-t-il à prévoir les gains ?
 
 Demande du propriétaire (23/12/2026). Scripts : `presse.py` et `presse_etude.py`. Archive publique GDELT, presse et blogs du monde entier, un jour sur deux de 2018 à 2026 : 178 millions d'articles, dont 320 000 sur la crypto.
