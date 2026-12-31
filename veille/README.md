@@ -155,7 +155,9 @@ Demandé par le propriétaire le 31/12/2026. Script : `naissances.py`. But : enl
 Le programme note chaque memecoin pump.fun à sa naissance (environ 15 par minute), par séances de deux heures à des moments différents, puis compte **tous** les jetons, morts compris.
 Règles fixées avant le premier résultat : explosion ×5 en une heure au plus avec 10 000 $ d'échanges en 15 minutes, dans les 6 premières heures ; achat 30 minutes après (aussi 5 et 60) ; vente 24 heures après ; 4 % de frais.
 Limite connue d'avance : quelques jours seulement, pendant les fêtes du Nouvel An.
-Séance 1 (31/12, 06:24 à 08:16 UTC) : 1 682 naissances notées. 25 lectures sur 399 ont un trou, donc quelques naissances manquent (a priori au hasard, pas vérifié). Copie des listes : `ecole/naissances/` (à décompresser dans `travail/direct/` si besoin).
+Séance 1 (31/12, 06:24 à 08:16 UTC) : 1 682 naissances notées. 25 lectures sur 399 ont un trou, donc quelques naissances manquent (a priori au hasard, pas vérifié). 105 jetons sur 1 698 ont dépassé 5 000 $ d'échanges.
+Séance 2 (31/12, 19:41 à 21:31 UTC) : 1 775 naissances, 41 trous sur 340 lectures.
+Copie des listes : `ecole/naissances/` (à décompresser dans `travail/direct/` si besoin).
 
 ### Internet aide-t-il à prévoir les gains ?
 
