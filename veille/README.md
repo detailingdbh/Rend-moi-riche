@@ -149,6 +149,13 @@ Le propriétaire a fait 20 € → 844 € en une soirée (×42) et dit que l'é
 - **Conclusion : ni prouvé, ni écarté.** Sur les petits memecoins, c'est la première piste testée ici où la moyenne n'est pas clairement perdante, mais elle dépend de quelques coups rares.
 - **Limites :** prix à 5 minutes près, 82 premières heures seulement (ANSEM, parti au 11e jour, n'y serait pas), et acheter au prix affiché n'est pas garanti en pleine explosion. L'équipe passe toutes les 4 heures : elle ne peut pas attraper ces départs aujourd'hui.
 
+### Le même test en direct (en cours)
+
+Demandé par le propriétaire le 31/12/2026. Script : `naissances.py`. But : enlever le défaut de l'étude précédente, qui contenait sans doute trop de jetons ayant réussi.
+Le programme note chaque memecoin pump.fun à sa naissance (environ 20 par minute), par séances de deux heures à des moments différents, puis compte **tous** les jetons, morts compris.
+Règles fixées avant le premier résultat : explosion ×5 en une heure au plus avec 10 000 $ d'échanges en 15 minutes, dans les 6 premières heures ; achat 30 minutes après (aussi 5 et 60) ; vente 24 heures après ; 4 % de frais.
+Limite connue d'avance : quelques jours seulement, pendant les fêtes du Nouvel An.
+
 ### Internet aide-t-il à prévoir les gains ?
 
 Demande du propriétaire (23/12/2026). Scripts : `presse.py` et `presse_etude.py`. Archive publique GDELT, presse et blogs du monde entier, un jour sur deux de 2018 à 2026 : 178 millions d'articles, dont 320 000 sur la crypto.

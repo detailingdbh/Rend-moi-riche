@@ -14,13 +14,13 @@ def depart(p,v,o,fois):
     for t in range(len(p)):
         b=np.min(p[max(0,t-12):t+1]);b=min(b,o) if t<=12 else b
         if b>0 and p[t]/b>=fois and v[max(0,t-2):t+1].sum()>=1e4:return t
-def etude(dossier,fois=5):
+def etude(dossier,fois=5,fenetre=82):
     F=sorted(glob.glob(dossier+"/*.json"));R={1:[],6:[],12:[]};lus=vus=exp=0
     for f in F:
         d=json.load(open(f));c=[x for x in d["c"] or [] if x[4] and x[4]>0];lus+=1
         if len(c)<3:continue
         vus+=1;p,v,o=serie(c);t=depart(p,v,o,fois)
-        if t is None or c[0][0]+(t+12+JOUR)*300>d["ne"]+82*3600:continue
+        if t is None or c[0][0]+(t+12+JOUR)*300>d["ne"]+fenetre*3600:continue
         exp+=1;p=np.concatenate([p,np.full(JOUR+13,p[-1])])   # plus aucun echange : dernier prix connu
         for k in R:
             e=p[t+k];s=p[t+k+1:t+k+1+JOUR]/e;q=np.flatnonzero((s>=2)|(s<=.5))
