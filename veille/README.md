@@ -157,7 +157,7 @@ Règles fixées avant le premier résultat : explosion ×5 en une heure au plus 
 Limite connue d'avance : quelques jours seulement, pendant les fêtes du Nouvel An.
 Séance 1 (31/12, 06:24 à 08:16 UTC) : 1 682 naissances notées. 25 lectures sur 399 ont un trou, donc quelques naissances manquent (a priori au hasard, pas vérifié). 105 jetons sur 1 698 ont dépassé 5 000 $ d'échanges.
 Séance 2 (31/12, 19:41 à 21:31 UTC) : 1 775 naissances, 41 trous sur 340 lectures.
-Premier chiffre, **provisoire** (1/1/2027, séance 1 seule) : 1 698 naissances, 10 explosions ×5. 100 € achetés 30 minutes après et vendus 24 heures après deviennent 44 € (cas du milieu) et 49 € en moyenne, 0 gagnant sur 10. À 5 minutes : 23 et 21 € ; à 60 minutes : 68 et 58 €. 15 jetons morts en moins de 3 bougies de 5 minutes et 2 autres sans assez de prix ne sont pas comptés.
+Premier chiffre, **provisoire** (1/1/2027, séance 1 seule) : 1 698 naissances, 10 explosions ×5. 100 € achetés 30 minutes après et vendus 24 heures après deviennent 44 € (cas du milieu) et 49 € en moyenne, 0 gagnant sur 10. À 5 minutes : 23 et 21 € ; à 60 minutes : 68 et 58 €. 17 jetons qui n'ont eu qu'une ou deux bougies de 5 minutes ne sont pas comptés comme explosions ; au moins un d'eux (×28 dans la bougie) en était peut-être une.
 Copie des listes : `ecole/naissances/` (à décompresser dans `travail/direct/` si besoin).
 
 ### Internet aide-t-il à prévoir les gains ?
