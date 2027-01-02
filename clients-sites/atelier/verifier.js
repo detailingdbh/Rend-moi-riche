@@ -1,6 +1,6 @@
 // node verifier.js demos.json [dossier]   demos.json = [{nom, metier, ville, adresse, tel, ...fiche démo}]
 // Contrôle les champs, fabrique chaque maquette (sans photo) et fait une capture téléphone par style.
-const {maquette, METIERS, PALETTES} = require('./maquette.js'), fs = require('fs'), path = require('path');
+const {maquette, METIERS, PALETTES, VISUELS} = require('./maquette.js'), fs = require('fs'), path = require('path');
 const D = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), out = process.argv[3] || path.dirname(process.argv[2]);
 const entre = (s, a, b) => typeof s === 'string' && s.trim().length >= a && s.length <= b;
 function fautes(d) {
@@ -8,7 +8,8 @@ function fautes(d) {
   t(METIERS[d.metier], 'métier inconnu : ' + d.metier);
   t(PALETTES[d.palette], 'palette inconnue : ' + d.palette);
   t(Array.isArray(d.titre) && d.titre.length >= 1 && d.titre.length <= 4 && d.titre.every(x => entre(x, 1, 14)), 'titre : 1 à 4 lignes de 14 caractères au plus');
-  t(Array.isArray(d.titre) && d.titre.join(' ').replace(/\s+/g, ' ').toLowerCase() === String(d.nom).replace(/\s+/g, ' ').toLowerCase(), 'titre : ne redonne pas le nom exact');
+  t(Array.isArray(d.titre) && d.titre.join(' ').replace(/- /g, '-').replace(/\s+/g, ' ').toLowerCase() === String(d.nom).replace(/\s+/g, ' ').toLowerCase(), 'titre : ne redonne pas le nom exact');
+  t(!d.visuel || VISUELS.includes(d.visuel), 'visuel inconnu : ' + d.visuel);
   t(entre(d.accroche, 15, 110), 'accroche : 15 à 110 caractères');
   t(entre(d.accueil, 8, 60), 'accueil : 8 à 60 caractères');
   t(entre(d.phrase, 8, 60), 'phrase : 8 à 60 caractères');
