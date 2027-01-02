@@ -14,7 +14,7 @@ function maquette(d,r={},x={}){
  const nom=L.map(ES).join('<br>'),opt=li(d.options).map((o,i)=>`<label><input type="checkbox" ${i<2?'checked':''}><span>${ES(o)}</span></label>`).join('');
  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Maquette proposée à ${ES(d.nom)}</title><style>
 ${ff('anton',400)}${ff('young',400)}${ff('inter','100 900')}
-:root{--f:${p[0]};--c:${p[1]};--a:${p[2]};--h:${p[0]};--m:${p[1]};--t:anton,Impact,sans-serif;--g:400;--u:uppercase;--s:${Math.min(27,186/n).toFixed(1)}vw;--sm:${Math.min(250,1500/n).toFixed(0)}px;--l:1.02;--e:0}
+:root{--f:${p[0]};--c:${p[1]};--a:${p[2]};--h:${p[0]};--m:${p[1]};--t:anton,Impact,sans-serif;--g:400;--u:uppercase;--s:${Math.min(27,186/n).toFixed(1)}vw;--sm:${Math.min(250,1500/n).toFixed(0)}px;--l:${L.slice(1).some(m=>/[éèêëàâäîïôöùûü]/i.test(m))?1.22:1.02};--e:0}
 body:has(#s2:checked){--h:${p[1]};--m:${p[0]};--t:young,Georgia,serif;--u:none;--s:${Math.min(19,148/n).toFixed(1)}vw;--sm:${Math.min(170,1150/n).toFixed(0)}px;--l:1.05;--e:-.02em}
 body:has(#s3:checked){--h:${p[2]};--m:#fff;--t:inter,Arial,sans-serif;--g:850;--u:none;--s:${Math.min(20,140/n).toFixed(1)}vw;--sm:${Math.min(180,1100/n).toFixed(0)}px;--l:.98;--e:-.045em}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:#fff;color:#1a1a1a;font:17px/1.55 inter,"Helvetica Neue",Arial,sans-serif;color-scheme:light;overflow-x:clip}
